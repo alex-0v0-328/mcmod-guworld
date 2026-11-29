@@ -27,7 +27,7 @@ import org.jetbrains.annotations.NotNull;
  *       河谷的水不归这里管；路由里找不到湖成形函数的维度直接跳过。</li>
  *   <li>材质按地面高度（{@code OCEAN_FLOOR_WG} 最高实心块）定，见 {@link Ground#at}：水线上下的一环（y
  *       {@value #BEACH_LOW}–{@value #BEACH_HIGH}）是沙滩，夹少量砾石，换顶上两格；浅水（到 y {@value #SHALLOW_LOW}）砾石
- *       夹沙；更深以黏土为主，砾石成大片相间，偶有泥，各换顶上一格（斑块 {@value #PATCH} 格尺度，太碎看着像湖底深浅不平）。小岛的水边也在这个高度，所以也有沙环。只换泥土类、
+ *       夹沙；更深是黏土，约一成是砾石斑，各换顶上一格（斑块 {@value #PATCH} 格尺度；两种材质对半相间时颜色发花，看着像湖底深浅不平）。小岛的水边也在这个高度，所以也有沙环。只换泥土类、
  *       基岩石类与沙砾黏土，矿石与方块实体不动。</li>
  *   <li>植物：贴水的沙滩或草地（顶面恰在水面那一格）种甘蔗当芦苇；浅滩水面放睡莲；水下长海草，够深处偶有高海草。
  *       概率见各常量，随机数用地物自带的那一份。</li>
@@ -46,8 +46,7 @@ public final class BlissfulLandShore extends Feature<NoneFeatureConfiguration> {
     private static final double PATCH = 16.0;
     private static final double BEACH_GRAVEL = 0.6;
     private static final double SHALLOW_SAND = 0.1;
-    private static final double BED_CLAY = -0.15;
-    private static final double BED_MUD = -0.6;
+    private static final double BED_GRAVEL = 0.5;
     private static final float REED = 0.18F;
     private static final float LILY = 0.05F;
     private static final float SEAGRASS = 0.12F;
@@ -161,15 +160,14 @@ public final class BlissfulLandShore extends Feature<NoneFeatureConfiguration> {
         KEEP,
         SAND,
         GRAVEL,
-        CLAY,
-        MUD;
+        CLAY;
 
         static Ground at(int floor, long seed, int x, int z) {
             if (floor > BEACH_HIGH) return KEEP;
             double patch = getPatch(seed, x / PATCH, z / PATCH);
             if (floor >= BEACH_LOW) return patch > BEACH_GRAVEL ? GRAVEL : SAND;
             if (floor >= SHALLOW_LOW) return patch > SHALLOW_SAND ? SAND : GRAVEL;
-            return patch > BED_CLAY ? CLAY : patch < BED_MUD ? MUD : GRAVEL;
+            return patch > BED_GRAVEL ? GRAVEL : CLAY;
         }
 
         Block getBlock() {
@@ -178,7 +176,6 @@ public final class BlissfulLandShore extends Feature<NoneFeatureConfiguration> {
                 case SAND -> Blocks.SAND;
                 case GRAVEL -> Blocks.GRAVEL;
                 case CLAY -> Blocks.CLAY;
-                case MUD -> Blocks.MUD;
             };
         }
 

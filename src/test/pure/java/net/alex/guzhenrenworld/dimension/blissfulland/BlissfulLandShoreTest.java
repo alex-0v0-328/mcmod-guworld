@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * 湖岸湖底材质按地面高度分带的测试：水线上方不换；水线一环只有沙与砾石且以沙为主；浅水只有砾石与沙；深处以黏土为主夹砾石，
- * 至多再有泥；同一位置结果不变。
+ * 湖岸湖底材质按地面高度分带的测试：水线上方不换；水线一环只有沙与砾石且以沙为主；浅水只有砾石与沙；深处黏土为主、
+ * 少量砾石；同一位置结果不变。
  */
 class BlissfulLandShoreTest {
 
@@ -30,8 +30,9 @@ class BlissfulLandShoreTest {
         assertEquals(Set.of(Ground.SAND, Ground.GRAVEL), sample(BlissfulLandShore.SHALLOW_LOW));
         Set<Ground> bed = sample(BlissfulLandShore.SHALLOW_LOW - 1);
         assertTrue(bed.contains(Ground.CLAY) && bed.contains(Ground.GRAVEL), "the bed mixes clay and gravel: " + bed);
-        assertTrue(Set.of(Ground.CLAY, Ground.MUD, Ground.GRAVEL).containsAll(bed), "nothing else on the bed: " + bed);
-        assertTrue(count(BlissfulLandShore.SHALLOW_LOW - 1, Ground.CLAY) > SIDE * SIDE / 2, "the bed is mostly clay");
+        assertEquals(Set.of(Ground.CLAY, Ground.GRAVEL), bed);
+        assertTrue(count(BlissfulLandShore.SHALLOW_LOW - 1, Ground.CLAY) > SIDE * SIDE * 3 / 4,
+                "the bed is mostly clay");
     }
 
     @Test
