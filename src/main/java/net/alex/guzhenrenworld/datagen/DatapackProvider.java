@@ -13,6 +13,7 @@ import net.alex.guzhenrenworld.dimension.Regions;
 import net.alex.guzhenrenworld.dimension.TreasureYellowHeaven;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandBiomes;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandFoxImmortal;
+import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandRegistration;
 import net.alex.guzhenrenworld.dimension.region.Region;
 import net.alex.guzhenrenworld.dimension.region.RegionBootstraps;
 import net.alex.guzhenrenworld.dimension.southernborder.BambooSeaRegistration;
@@ -87,12 +88,14 @@ public class DatapackProvider extends DatapackBuiltinEntriesProvider {
                 SpiritSpring.registerConfiguredFeature(context);
                 IntimateGrass.registerConfiguredFeature(context);
                 WaterwaysRegistration.registerConfiguredFeature(context);
+                BlissfulLandRegistration.registerConfiguredFeatures(context);
                 Ports.registerConfiguredFeatures(context);
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 SpiritSpring.registerPlacedFeature(context);
                 IntimateGrass.registerPlacedFeature(context);
                 WaterwaysRegistration.registerPlacedFeature(context);
+                BlissfulLandRegistration.registerPlacedFeatures(context);
                 Ports.registerPlacedFeatures(context);
                 BambooSeaRegistration.registerPlacedFeatures(context);
             })
@@ -104,6 +107,7 @@ public class DatapackProvider extends DatapackBuiltinEntriesProvider {
                 WaterwaysRegistration.registerBiomeModifier(context, Stream.concat(Regions.ALL.stream()
                         .flatMap(region -> region.biomes().roster().stream()),
                         BlissfulLandBiomes.ROSTER.stream()).toList());
+                BlissfulLandRegistration.registerBiomeModifiers(context);
             });
 
     public DatapackProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

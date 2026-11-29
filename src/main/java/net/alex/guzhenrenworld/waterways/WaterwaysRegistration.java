@@ -55,6 +55,15 @@ public final class WaterwaysRegistration {
     private static final ResourceKey<PlacedFeature> PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, ID);
     private static final ResourceKey<BiomeModifier> BIOME_MODIFIER =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ID);
+    private static final ResourceLocation FLORA_ID = GuWorld.id(WaterwaysFlora.ID);
+    private static final DeferredHolder<Feature<?>, WaterwaysFlora> FLORA =
+            DeferredHolder.create(Registries.FEATURE, FLORA_ID);
+    private static final ResourceKey<ConfiguredFeature<?, ?>> CONFIGURED_FLORA =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, FLORA_ID);
+    private static final ResourceKey<PlacedFeature> PLACED_FLORA =
+            ResourceKey.create(Registries.PLACED_FEATURE, FLORA_ID);
+    private static final ResourceKey<BiomeModifier> FLORA_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, FLORA_ID);
 
     private WaterwaysRegistration() {}
 
@@ -63,26 +72,32 @@ public final class WaterwaysRegistration {
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(WaterwaysDensity.ID),
                 () -> WaterwaysDensity.MAP_CODEC);
         event.register(Registries.FEATURE, ID, WaterwaysFeature::new);
+        event.register(Registries.FEATURE, FLORA_ID, WaterwaysFlora::new);
     }
 
     public static void registerConfiguredFeature(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         context.register(CONFIGURED_FEATURE, new ConfiguredFeature<>(FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
+        context.register(CONFIGURED_FLORA, new ConfiguredFeature<>(FLORA.get(), NoneFeatureConfiguration.INSTANCE));
     }
 
     public static void registerPlacedFeature(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
         context.register(PLACED_FEATURE,
                 new PlacedFeature(configuredFeatures.getOrThrow(CONFIGURED_FEATURE), List.of()));
+        context.register(PLACED_FLORA,
+                new PlacedFeature(configuredFeatures.getOrThrow(CONFIGURED_FLORA), List.of()));
     }
 
     public static void registerBiomeModifier(BootstrapContext<BiomeModifier> context,
             Collection<ResourceKey<Biome>> biomes) {
         HolderGetter<Biome> lookup = context.lookup(Registries.BIOME);
-        context.register(BIOME_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.stream().distinct().sorted(Comparator.comparing(ResourceKey::location))
-                        .map(lookup::getOrThrow).toList()),
-                HolderSet.direct(context.lookup(Registries.PLACED_FEATURE).getOrThrow(PLACED_FEATURE)),
-                GenerationStep.Decoration.RAW_GENERATION));
+        HolderSet<Biome> roster = HolderSet.direct(biomes.stream().distinct()
+                .sorted(Comparator.comparing(ResourceKey::location)).map(lookup::getOrThrow).toList());
+        HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
+        context.register(BIOME_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(roster,
+                HolderSet.direct(placed.getOrThrow(PLACED_FEATURE)), GenerationStep.Decoration.RAW_GENERATION));
+        context.register(FLORA_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(roster,
+                HolderSet.direct(placed.getOrThrow(PLACED_FLORA)), GenerationStep.Decoration.VEGETAL_DECORATION));
     }
 
     @SubscribeEvent

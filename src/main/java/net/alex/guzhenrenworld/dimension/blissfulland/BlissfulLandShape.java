@@ -4,10 +4,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
+import java.util.Optional;
+import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseChunk;
+import net.minecraft.world.level.levelgen.NoiseRouter;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -25,6 +29,8 @@ import org.jetbrains.annotations.NotNull;
  *       (湖顶 − y)；水线内湖顶下 {@link BlissfulLandTerrain#FILL} 格以上直接取顶面，原地形比湖底低的坑也填平（只削
  *       时湖底深浅斑驳），更深处不动，洞穴照旧。{@link Kind#INITIAL}：一律 {@code min}，湖顶再低
  *       {@link BlissfulLandTerrain#LAKE_FLAG} 格并加上 {@link BlissfulLandTerrain#PRELIMINARY}。</li>
+ *   <li>{@link #find} 从路由里取出已带种子的本类实例，{@link #getInside} 给一列到水线的距离（水线内为正；不在低地
+ *       或离湖太远为 NaN），湖岸地物用它认湖。</li>
  *   <li>⚠ {@link #getCap} 把“填”与“只削”编进同一个数：只削的湖顶加了 {@link #CUT}，取用时先拆开。</li>
  *   <li>为什么写成一个类：同样的式子用原版密度函数拼，二维辅助函数共用的子树在建噪声区块时会逐个展开映射， Tectonic 的
  *       偏移样条每区块要重复映射十来次，实测噪声填充从 34 慢到 84 ms/区块；这里偏移样条和原路由各只引用一次。</li>
@@ -141,11 +147,7 @@ public final class BlissfulLandShape implements DensityFunction {
         double lowland = getRamp(estimate, BlissfulLandTerrain.LOWLAND_FADE, BlissfulLandTerrain.LOWLAND_TOP);
         if (lowland <= 0) return Double.POSITIVE_INFINITY;
 
-        double value = getField(x, z);
-        double slope = Math.max(BlissfulLandTerrain.MIN_GRADIENT, Math.hypot(
-                getField(x + BlissfulLandTerrain.PROBE, z) - value,
-                getField(x, z + BlissfulLandTerrain.PROBE) - value) / BlissfulLandTerrain.PROBE);
-        double inside = (value - BlissfulLandTerrain.LAKE_EDGE) / slope;
+        double inside = getDistance(x, z);
         if (inside <= -BlissfulLandTerrain.BANK) return Double.POSITIVE_INFINITY;
 
         double open = estimate + BlissfulLandTerrain.SHORE + BlissfulLandTerrain.SHORE_RISE;
@@ -154,6 +156,31 @@ public final class BlissfulLandShape implements DensityFunction {
             target -= BlissfulLandTerrain.LAKE_FLAG * lowland * getRamp(inside, -BlissfulLandTerrain.BANK / 2, 0);
         }
         return inside >= 0 && lowland >= 1 ? target : target + CUT;
+    }
+
+    public static Optional<BlissfulLandShape> find(NoiseRouter router) {
+        DensityFunction function = WaterwaysDensity.find(router).map(WaterwaysDensity::argument)
+                .orElse(router.finalDensity());
+        while (function instanceof DensityFunctions.HolderHolder(var held)) {
+            function = held.value();
+        }
+        return function instanceof BlissfulLandShape shape ? Optional.of(shape) : Optional.empty();
+    }
+
+    public double getInside(int x, int z) {
+        if (lakes.getValue(x, 0, z) < BlissfulLandTerrain.LAKE_EDGE - BlissfulLandTerrain.LAKE_REACH) return Double.NaN;
+
+        double estimate = BlissfulLandTerrain.OFFSET_ZERO + BlissfulLandTerrain.BLOCKS_PER_OFFSET
+                * offset.compute(new DensityFunction.SinglePointContext(x, 0, z));
+        return estimate > BlissfulLandTerrain.LOWLAND_TOP ? Double.NaN : getDistance(x, z);
+    }
+
+    private double getDistance(int x, int z) {
+        double value = getField(x, z);
+        double slope = Math.max(BlissfulLandTerrain.MIN_GRADIENT, Math.hypot(
+                getField(x + BlissfulLandTerrain.PROBE, z) - value,
+                getField(x, z + BlissfulLandTerrain.PROBE) - value) / BlissfulLandTerrain.PROBE);
+        return (value - BlissfulLandTerrain.LAKE_EDGE) / slope;
     }
 
     private double getField(int x, int z) {
