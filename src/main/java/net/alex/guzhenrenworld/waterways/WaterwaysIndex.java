@@ -20,7 +20,11 @@ import org.jetbrains.annotations.Nullable;
  *       流交汇口必定挖通）：落入河宽内时返回抛物线河底高度，落入岸带内时按 Smoothstep 从水面平滑抬升至原地面上方
  *       {@link Waterways#BANK_MARGIN} 格。</li>
  *   <li>河底横截面（{@link #getBottom}）在河岸边缘处对齐顶层水块底面（{@code ceil(level) - 1}，保证边缘至少有 1 格水
- *       深），向河道中线按抛物线加深至 {@link Waterways#getDepth}。</li>
+ *       深），向内按抛物线加深至 {@link Waterways#getDepth}；弯度够大的线段内弯一侧垫浅（
+ *       {@link Channel#shoal()}），{@link #getShoal} 给内岸贴水一带的水位（别处 NaN）。岸带宽随下切加宽，要先读到
+ *       地面高才知道，所以岸带列按最宽的可能进桶、取地面后再裁；岸坡近水处抬得快、往外放缓。
+ *       ⚠ 噪声每 4 格取一次再插值：截面几格内落差大、或贴水的岸抬得慢，实际地面都会比设计低一两格，水就放不
+ *       下或漏出河道（试过外弯加深与平滑起坡，漏出河道的水块多了两倍）。</li>
  *   <li>{@link #getChannel} 查询某水平点命中的河道参数：取所有覆盖线段的最低河底；在干旱域中仅河宽 ≥
  *       {@link Waterways#DRY_WIDTH}的线段视为有水，交汇处优先取有水线段的最低水位。</li>
  *   <li>线段字段数组支持通过 {@link #save} 与 {@link #load} 以原始浮点位模式序列化到维度存档，加载时自动校验数值有限性
@@ -30,9 +34,10 @@ import org.jetbrains.annotations.Nullable;
 
 public final class WaterwaysIndex {
 
-    private static final String[] FIELDS = Stream.concat(Stream.of("x0", "z0", "x1", "z1", "width0", "width1"),
+    private static final String[] FIELDS = Stream.concat(Stream.of("x0", "z0", "x1", "z1", "width0", "width1", "bend"),
             IntStream.rangeClosed(0, Waterways.KNOTS).mapToObj(knot -> "level" + knot)).toArray(String[]::new);
-    private static final int LEVELS = 6;
+    private static final int BEND = 6;
+    private static final int LEVELS = 7;
 
     private final Waterways.Region region;
     private final float[][] fields;
@@ -92,6 +97,7 @@ public final class WaterwaysIndex {
                 fields[3][segment] = (float) course.z()[point + 1];
                 fields[4][segment] = (float) course.width()[point];
                 fields[5][segment] = (float) course.width()[point + 1];
+                fields[BEND][segment] = (float) ((course.bend()[point] + course.bend()[point + 1]) / 2);
                 fields[LEVELS][segment] = profile.level(reach, point);
                 fields[LEVELS + 1][segment] = profile.level(reach, point + 1);
             }
@@ -159,6 +165,10 @@ public final class WaterwaysIndex {
         return fields[5][segment];
     }
 
+    public float bend(int segment) {
+        return fields[BEND][segment];
+    }
+
     public float level(int segment, int knot) {
         return fields[LEVELS + knot][segment];
     }
@@ -181,15 +191,19 @@ public final class WaterwaysIndex {
             double width = width0(segment) + along * (width1(segment) - width0(segment));
             double half = width / 2;
             double bank = Waterways.getBank(width);
-            if (distance >= half + bank) continue;
+            double widest = Math.max(bank, Waterways.BANK_MAX);
+            if (distance >= half + widest) continue;
             double level = getLevel(segment, along);
+            double inner = getInner(segment, x, z);
             double target;
             if (distance <= half) {
-                target = getBottom(level, width, distance / half);
+                target = getBottom(level, width, inner * distance / half, Math.abs(bend(segment)));
             } else {
                 if (Double.isNaN(groundHeight)) groundHeight = ground.applyAsDouble(level + Waterways.INCISION);
-                double share = (distance - half) / bank;
-                double rise = share * share * (3 - 2 * share);
+                double reach = Math.clamp(Waterways.BANK_SLOPE * (groundHeight - level), bank, widest);
+                double share = (distance - half) / reach;
+                if (share >= 1) continue;
+                double rise = share * (2 - share);
                 target = level + rise * (groundHeight + Waterways.BANK_MARGIN - level);
             }
             surface = Math.min(surface, target);
@@ -201,6 +215,7 @@ public final class WaterwaysIndex {
         double bottom = Double.POSITIVE_INFINITY;
         double wetLevel = Double.POSITIVE_INFINITY;
         double dryLevel = Double.POSITIVE_INFINITY;
+        boolean shoal = false;
         for (int member = start[bucket]; member < start[bucket + 1]; member++) {
             int segment = members[member];
             double along = getAlong(segment, x, z);
@@ -208,7 +223,12 @@ public final class WaterwaysIndex {
             double distance = getDistance(segment, along, x, z);
             if (distance > width / 2) continue;
             double level = getLevel(segment, along);
-            bottom = Math.min(bottom, getBottom(level, width, distance / (width / 2)));
+            double lateral = getInner(segment, x, z) * distance / (width / 2);
+            double floor = getBottom(level, width, lateral, Math.abs(bend(segment)));
+            if (floor < bottom) {
+                bottom = floor;
+                shoal = Math.abs(bend(segment)) >= Waterways.SHOAL && lateral > Waterways.SHOAL;
+            }
             if (!region.dry() || width >= Waterways.DRY_WIDTH) {
                 wetLevel = Math.min(wetLevel, level);
             } else {
@@ -217,11 +237,35 @@ public final class WaterwaysIndex {
         }
         if (bottom == Double.POSITIVE_INFINITY) return null;
         boolean wet = wetLevel != Double.POSITIVE_INFINITY;
-        return new Channel(wet ? wetLevel : dryLevel, bottom, wet);
+        return new Channel(wet ? wetLevel : dryLevel, bottom, wet, shoal);
     }
 
-    private static double getBottom(double level, double width, double share) {
-        return Math.ceil(level) - 1 - (Waterways.getDepth(width) - 1) * (1 - share * share);
+    public double getShoal(int bucket, double x, double z) {
+        double shoal = Double.NaN;
+        for (int member = start[bucket]; member < start[bucket + 1]; member++) {
+            int segment = members[member];
+            double along = getAlong(segment, x, z);
+            double half = (width0(segment) + along * (width1(segment) - width0(segment))) / 2;
+            double distance = getDistance(segment, along, x, z);
+            if (distance <= half) return Double.NaN;
+            if (distance > half + Waterways.SHOAL_BANK || Math.abs(bend(segment)) < Waterways.SHOAL
+                    || getInner(segment, x, z) <= 0 || region.dry() && 2 * half < Waterways.DRY_WIDTH) {
+                continue;
+            }
+            double level = getLevel(segment, along);
+            shoal = Double.isNaN(shoal) ? level : Math.min(shoal, level);
+        }
+        return shoal;
+    }
+
+    private static double getBottom(double level, double width, double lateral, double bend) {
+        double filled = bend >= Waterways.SHOAL && lateral > 0 ? Waterways.SHOAL_FILL * bend * lateral : 0;
+        return Math.ceil(level) - 1 - (Waterways.getDepth(width) - 1) * (1 - lateral * lateral) * (1 - filled);
+    }
+
+    private double getInner(int segment, double x, double z) {
+        double side = (x1(segment) - x0(segment)) * (z - z0(segment)) - (z1(segment) - z0(segment)) * (x - x0(segment));
+        return Math.signum(side) * (bend(segment) < 0 ? -1 : 1);
     }
 
     private double getLevel(int segment, double along) {
@@ -247,7 +291,7 @@ public final class WaterwaysIndex {
 
     private double getReach(int segment) {
         double width = Math.max(width0(segment), width1(segment));
-        return width / 2 + Waterways.getBank(width) + Waterways.MEANDER + 1;
+        return width / 2 + Math.max(Waterways.getBank(width), Waterways.BANK_MAX) + Waterways.MEANDER + 1;
     }
 
     private int bucketOf(double coordinate) {
@@ -258,5 +302,5 @@ public final class WaterwaysIndex {
         return plan.isStream(cell, plan.region().minCatchment()) && plan.receiver(cell) >= 0;
     }
 
-    public record Channel(double level, double bottom, boolean wet) {}
+    public record Channel(double level, double bottom, boolean wet, boolean shoal) {}
 }

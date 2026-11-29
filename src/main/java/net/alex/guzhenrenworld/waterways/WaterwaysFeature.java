@@ -32,6 +32,10 @@ import net.neoforged.neoforge.common.Tags;
  *   <li>若河底方块为可替换实心方块（非矿石、非方块实体）且其下方能托住重力方块，则将其替换为本域配置的河床方块（
  *       {@link WaterwaysCarver#getBed}）；有水河道随后从河底上方填充水源至水面，干涸河道则仅铺设河床；若探测停止在原有
  *       水体（海洋或含水层）上，则直接以该水体为底。</li>
+ *   <li>内弯滩：弯道内侧的浅水河床（{@link WaterwaysIndex.Channel#shoal()}）与内岸贴水一带（
+ *       {@link WaterwaysCarver#getShoal}）铺沙，不用本域河床方块。内岸那一带在这里整到与水面齐平：高一格的削掉
+ *       一格（旁边有更高一级的水时不削，那是给上游水垫的岸）、矮一格的补上，再高再矮的不动；齐平了岸边植被的甘蔗才种得上。不在刻河时削，是因为噪声每 4 格取一
+ *       次再插值，2–3 格宽的平岸会被旁边的河槽拉低，水就漫到岸上。</li>
  *   <li>垫岸：顶层水块四邻里河道外的列，若该格开放而下一格是可替换实心方块（岸恰好矮一格），就把下一格的方块照样垫上
  *       一格。水面每降一格的台阶处，岸是按它自己那一截的水位削的，比上游紧邻的水块低一格，不垫水就从侧面漏出河道；
  *       矮两格以上的不垫，照旧流下去（崖边）。⚠ 会写到相邻区块的列，只能在可写邻区块的地物阶段里调用。</li>
@@ -88,7 +92,10 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
     private static void fill(WaterwaysCarver carver, int x, int z, BlockGetter level,
             BiConsumer<BlockPos, BlockState> setter, List<BlockPos> water) {
         WaterwaysIndex.Channel channel = carver.getChannel(x, z);
-        if (channel == null) return;
+        if (channel == null) {
+            paveShoal(carver, x, z, level, setter);
+            return;
+        }
         int top = Mth.ceil(channel.level()) - 1;
         BlockPos.MutableBlockPos column = new BlockPos.MutableBlockPos(x, top, z);
         int floor = top;
@@ -97,7 +104,7 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
         if (floor >= top || floor < Mth.ceil(channel.bottom()) - 2 || isOpen(bed)) return;
         if (isReplaceable(bed) && isOpen(level.getBlockState(column.setY(floor + 1)))
                 && !FallingBlock.isFree(level.getBlockState(column.setY(floor - 1)))) {
-            setter.accept(column.setY(floor), carver.getBed(x, z));
+            setter.accept(column.setY(floor), channel.shoal() ? Blocks.SAND.defaultBlockState() : carver.getBed(x, z));
         }
         if (!channel.wet()) return;
         if (bed.getFluidState().is(FluidTags.WATER)) water.add(column.setY(floor).immutable());
@@ -107,6 +114,25 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
             water.add(source);
         }
         raiseBanks(carver, column.setY(top).immutable(), level, setter);
+    }
+
+    private static void paveShoal(WaterwaysCarver carver, int x, int z, BlockGetter level,
+            BiConsumer<BlockPos, BlockState> setter) {
+        double shoal = carver.getShoal(x, z);
+        if (Double.isNaN(shoal)) return;
+        BlockPos top = new BlockPos(x, Mth.ceil(shoal) - 1, z);
+        BlockState state = level.getBlockState(top);
+        BlockState above = level.getBlockState(top.above());
+        if (!isReplaceable(state) && !isOpen(state) || !isReplaceable(level.getBlockState(top.below()))) return;
+        if (isReplaceable(above) && isOpen(level.getBlockState(top.above(2)))) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                if (level.getFluidState(top.above().relative(direction)).is(FluidTags.WATER)) return;
+            }
+            setter.accept(top.above(), Blocks.AIR.defaultBlockState());
+        } else if (!isOpen(above)) {
+            return;
+        }
+        setter.accept(top, Blocks.SAND.defaultBlockState());
     }
 
     private static void raiseBanks(WaterwaysCarver carver, BlockPos top, BlockGetter level,

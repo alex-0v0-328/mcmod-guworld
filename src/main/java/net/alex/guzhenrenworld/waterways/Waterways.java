@@ -27,6 +27,10 @@ import org.jetbrains.annotations.NotNull;
  *   <li>水文几何：汇流面积达到 {@link #MIN_CATCHMENT} 格起形成溪流，河宽随汇流面积平方根从 {@link #WIDTH_SCALE} 增长至
  *       上限{@link #MAX_WIDTH}；深度不超过 {@link #LAKE_DEPTH} 格的封闭洼地填平为浅湖并刻穿，更深的洼地则在谷底设为汇点
  *       （{@code SINK}）作为内流河终点。</li>
+ *   <li>岸与弯：岸带宽随下切加宽（每切深 1 格宽 {@link #BANK_SLOPE} 格，至多 {@link #BANK_MAX}），平地上岸坡更缓；
+ *       弯度（{@link WaterwaysCourse} 按转弯半径给，−1 到 1）不小于 {@link #SHOAL} 的弯道，内弯一侧的河底垫浅
+ *       （至多垫去 {@link #SHOAL_FILL} 的水深），内岸贴水 {@link #SHOAL_BANK} 格由 {@link WaterwaysFeature} 削到与水面
+ *       齐平并铺沙；汇入水体的最后一段展宽成喇叭口，至多 {@link #MOUTH_WIDTH} 格。</li>
  *   <li>剖面与横截面：水面至少低于两岸地面 {@link #INCISION} 格且向流向单调不升（{@link WaterwaysProfile} 在每段取
  *       {@link #KNOTS} + 1 个节点采样并跳过深于 {@link #MAX_DIP} 格的窄裂缝）；河底保证全宽至少 1 格水深、中线水深在
  *       {@link #MIN_DEPTH} 至 {@link #MAX_DEPTH} 间插值，两岸平滑过渡带宽 {@link #getBank} 并抬升至扫描地面上方
@@ -64,12 +68,18 @@ public final class Waterways {
     public static final double BANK_MIN = 5.0;
     public static final double BANK_FACTOR = 2.0;
     public static final double BANK_MARGIN = 3.0;
+    public static final double BANK_SLOPE = 3.0;
+    public static final double BANK_MAX = 12.0;
+    public static final double MOUTH_WIDTH = 10.0;
+    public static final double SHOAL = 0.35;
+    public static final double SHOAL_BANK = 2.5;
+    public static final double SHOAL_FILL = 0.8;
     public static final double MEANDER = 2.5;
     public static final double SWAY = 0.4;
     public static final int KNOTS = 1;
     public static final double MAX_DIP = 4.0;
     public static final double DRY_WIDTH = 5.0;
-    public static final double KEEP_OUT_REACH = MAX_WIDTH / 2 + Math.max(BANK_MIN, BANK_FACTOR * MAX_WIDTH)
+    public static final double KEEP_OUT_REACH = MOUTH_WIDTH / 2 + Math.max(BANK_MAX, BANK_FACTOR * MOUTH_WIDTH)
             + MEANDER * Math.sqrt(2) + 8.0;
     public static final ResourceKey<NormalNoise.NoiseParameters> MEANDER_NOISE =
             GuWorld.key(Registries.NOISE, "waterways/meander");
@@ -77,11 +87,13 @@ public final class Waterways {
     private static final double MEANDER_OFFSET = 4096.0;
     private static final double CLAY = 0.4;
     private static final double SANDY = 0.2;
-    public static final String PARAMETERS = String.join("/", "v4", String.valueOf(CELL), String.valueOf(JITTER),
+    public static final String PARAMETERS = String.join("/", "v5", String.valueOf(CELL), String.valueOf(JITTER),
             String.valueOf(MIN_CATCHMENT), String.valueOf(WIDTH_SCALE), String.valueOf(MAX_WIDTH),
             String.valueOf(LAKE_DEPTH), String.valueOf(INCISION), String.valueOf(MEANDER),
             String.valueOf(MEANDER_OCTAVE), String.valueOf(KNOTS), String.valueOf(MAX_DIP), String.valueOf(SWAY),
-            String.valueOf(WaterwaysProfile.STATION), WaterwaysCourse.PARAMETERS);
+            String.valueOf(WaterwaysProfile.STATION), String.valueOf(BANK_SLOPE), String.valueOf(BANK_MAX),
+            String.valueOf(MOUTH_WIDTH), String.valueOf(SHOAL), String.valueOf(SHOAL_BANK), String.valueOf(SHOAL_FILL),
+            WaterwaysCourse.PARAMETERS);
 
     private Waterways() {}
 

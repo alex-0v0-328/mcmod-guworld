@@ -9,7 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * 小网格上河道整形的测试：一条干流带一条支流的 Y 形河网分成三段，支流与干流上游止于同一点并顺干流方向并入；整形后没有
- * 硬折角、线段不超长；同一规划结果不变；一侧地面更低时河道挪向低处；干旱域不变宽，其余域河宽夹在源头宽与顶宽之间。
+ * 硬折角、线段不超长；同一规划结果不变；一侧地面更低时河道挪向低处；干旱域不变宽，其余域河宽夹在源头宽与河口宽之间；
+ * 入水的那段末端展宽，拐进干流的支流记出弯度。
  */
 class WaterwaysCourseTest {
 
@@ -18,6 +19,7 @@ class WaterwaysCourseTest {
     private static final int JUNCTION = 6;
     private static final int MOUTH = 14;
     private static final float GROUND = 70F;
+    private static final int SEA = 69;
 
     @Test
     void tributaryAndTrunkEndAtOnePointAndFlowOnTogether() {
@@ -82,7 +84,7 @@ class WaterwaysCourseTest {
         boolean varied = false;
         for (WaterwaysCourse.Reach course : WaterwaysCourse.of(plan(false), (x, z, guess) -> (int) GROUND)) {
             for (int point = 0; point < course.points(); point++) {
-                assertTrue(course.width()[point] >= source && course.width()[point] <= Waterways.MAX_WIDTH);
+                assertTrue(course.width()[point] >= source && course.width()[point] <= Waterways.MOUTH_WIDTH);
                 varied |= point > 0 && course.width()[point] < course.width()[point - 1];
             }
         }
@@ -93,6 +95,24 @@ class WaterwaysCourseTest {
                         "a dry region keeps the planned width, which only grows downstream");
             }
         }
+    }
+
+    @Test
+    void mouthFlaresAndBendsAreMarked() {
+        List<WaterwaysCourse.Reach> reaches = WaterwaysCourse.of(plan(false), (x, z, guess) -> (int) GROUND);
+        int below = find(reaches, cell(JUNCTION, ROW));
+        double[] width = reaches.get(below).width();
+        assertTrue(width[width.length - 1] > 1.5 * width[width.length / 2] && width[width.length - 1]
+                <= Waterways.MOUTH_WIDTH, "the reach that ends in water flares out: " + width[width.length / 2] + " -> "
+                + width[width.length - 1]);
+        double sharpest = 0;
+        for (WaterwaysCourse.Reach course : reaches) {
+            for (double bend : course.bend()) {
+                assertTrue(bend >= -1 && bend <= 1, "bend " + bend);
+                if (course.head() == cell(JUNCTION, 2)) sharpest = Math.max(sharpest, Math.abs(bend));
+            }
+        }
+        assertTrue(sharpest >= Waterways.SHOAL, "the tributary turning into the trunk is a marked bend: " + sharpest);
     }
 
     private static WaterwaysPlan plan(boolean dry) {
@@ -130,7 +150,7 @@ class WaterwaysCourseTest {
             filled[cell] = height + ROW - row;
         }
         kind[cell(MOUTH, ROW)] = WaterwaysPlan.Kind.WATER;
-        return new WaterwaysPlan(region, 63, 12345L, x, z, ground, filled, receiver, catchment, kind);
+        return new WaterwaysPlan(region, SEA, 12345L, x, z, ground, filled, receiver, catchment, kind);
     }
 
     private static int cell(int column, int row) {

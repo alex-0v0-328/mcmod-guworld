@@ -23,6 +23,11 @@ import java.util.List;
  *   <li>收尾：再切角两轮，然后按弯曲程度取点（偏离连线不过 {@value #BEND} 格的点并掉，一段至多
  *       {@value #MAX_PIECE} 格，弯处密、直处疏）；同一段上两点近到两河宽以内、沿河却绕了更远的，截掉中间的圈；河宽乘一层
  *       {@value #PINCH_WAVE} 格尺度的噪声（±{@value #PINCH}，夹在源头宽与顶宽之间），干旱域不变宽以免有水段断续。</li>
+ *   <li>河口与弯度：止于水或河口的段（干旱域除外）最后 {@value #FLARE_CELLS} 个网格逐渐展宽到 {@value #FLARE} 倍
+ *       （这一段规划地面除去入水的 {@value #FLARE_STEP} 格落差，坡度超过 {@value #FLARE_GRADE} 就不展：
+ *       陡岸上展宽会把更低的地面圈进河道，水放不下），
+ *       至多 {@link Waterways#MOUTH_WIDTH} 格；每点的弯度取前后各两点的转角除以走过的长度，转弯半径
+ *       {@value #BEND_RADIUS} 格及以内记满（±1），供刻河做内弯浅滩。</li>
  *   <li>噪声只用世界种子与格点下标散列，同一规划整形结果不变；影响结果的常量都拼进 {@link #PARAMETERS}。</li>
  * </ul>
  */
@@ -54,11 +59,20 @@ final class WaterwaysCourse {
     private static final int Z = 1;
     private static final int WIDTH = 2;
     private static final int PLANNED = 3;
+    private static final int BENDS = 4;
+    static final double FLARE = 2.0;
+    static final double FLARE_GRADE = 0.04;
+    static final double FLARE_STEP = 2.0;
+    static final double FLARE_CELLS = 1.5;
+    static final double BEND_RADIUS = 10.0;
     static final String PARAMETERS = String.join("/", String.valueOf(PIECE), String.valueOf(MAX_PIECE),
             String.valueOf(BEND), String.valueOf(ROUNDS),
             String.valueOf(PIN), String.valueOf(STEEP), String.valueOf(CLEARANCE), String.valueOf(PERCH),
             String.valueOf(CONFINE_EVERY),
-            String.valueOf(PINCH), Arrays.toString(WAVES));
+            String.valueOf(PINCH), Arrays.toString(WAVES), String.valueOf(FLARE),
+            String.valueOf(FLARE_GRADE), String.valueOf(FLARE_STEP),
+            String.valueOf(FLARE_CELLS),
+            String.valueOf(BEND_RADIUS));
 
     private WaterwaysCourse() {}
 
@@ -83,9 +97,11 @@ final class WaterwaysCourse {
         WaterwaysPool.forEach(bases.length, reach -> {
             int[] chain = chains.get(reach);
             int end = chain[chain.length - 1];
-            double[][] curve = shape(plan, bases[reach], room[reach], chain[0], ground);
+            boolean mouth = !plan.region().dry() && (plan.kind(end) == WaterwaysPlan.Kind.WATER
+                    || plan.kind(end) == WaterwaysPlan.Kind.OUTLET);
+            double[][] curve = shape(plan, bases[reach], room[reach], chain[0], ground, mouth);
             reaches[reach] = new Reach(chain[0], end, WaterwaysIndex.isSegment(plan, end) ? reachOf[end] : -1,
-                    curve[X], curve[Z], curve[WIDTH], curve[PLANNED]);
+                    curve[X], curve[Z], curve[WIDTH], curve[PLANNED], curve[BENDS]);
         });
         return List.of(reaches);
     }
@@ -292,7 +308,8 @@ final class WaterwaysCourse {
         return getColumn(region, size, z) * size + getColumn(region, size, x);
     }
 
-    private static double[][] shape(WaterwaysPlan plan, double[][] base, double[] room, int head, Ground ground) {
+    private static double[][] shape(WaterwaysPlan plan, double[][] base, double[] room, int head, Ground ground,
+            boolean mouth) {
         int points = base[X].length;
         double[] push = new double[points];
         double[][] curve = base;
@@ -309,7 +326,41 @@ final class WaterwaysCourse {
                         Waterways.MAX_WIDTH);
             }
         }
-        return curve;
+        if (mouth) flare(curve, plan.region().cell());
+        return new double[][]{curve[X], curve[Z], curve[WIDTH], curve[PLANNED], getBends(curve)};
+    }
+
+    private static void flare(double[][] curve, int cell) {
+        double[] along = getLengths(curve);
+        double total = along[along.length - 1];
+        double span = Math.min(total, FLARE_CELLS * cell);
+        if (span <= 0) return;
+        int from = 0;
+        while (from < along.length - 1 && along[from + 1] < total - span) from++;
+        if (curve[PLANNED][from] - curve[PLANNED][along.length - 1] > FLARE_GRADE * span + FLARE_STEP) return;
+        for (int index = 0; index < along.length; index++) {
+            double share = Math.clamp((along[index] - (total - span)) / span, 0.0, 1.0);
+            curve[WIDTH][index] = Math.min(Waterways.MOUTH_WIDTH,
+                    curve[WIDTH][index] * (1 + (FLARE - 1) * share * share));
+        }
+    }
+
+    private static double[] getBends(double[][] curve) {
+        int points = curve[X].length;
+        double[] bends = new double[points];
+        for (int index = 1; index < points - 1; index++) {
+            int before = Math.max(0, index - 2);
+            int after = Math.min(points - 1, index + 2);
+            double inX = curve[X][index] - curve[X][before];
+            double inZ = curve[Z][index] - curve[Z][before];
+            double outX = curve[X][after] - curve[X][index];
+            double outZ = curve[Z][after] - curve[Z][index];
+            double walked = Math.hypot(inX, inZ) + Math.hypot(outX, outZ);
+            if (walked < 1e-6) continue;
+            double turn = Math.atan2(inX * outZ - inZ * outX, inX * outX + inZ * outZ);
+            bends[index] = Math.clamp(BEND_RADIUS * turn / (walked / 2), -1.0, 1.0);
+        }
+        return bends;
     }
 
     private static double[][] sway(WaterwaysPlan plan, double[][] base, double[] room, int head, double[] push) {
@@ -458,9 +509,10 @@ final class WaterwaysCourse {
 
     /**
      * 一条河段：{@code head} 起头格，{@code end} 末格（汇流格或终点格），{@code downstream} 是 {@code end} 起头的下游
-     * 段下标（终点为 -1）；各点有坐标、河宽与规划地面高，末点与下游段首点重合。
+     * 段下标（终点为 -1）；各点有坐标、河宽、规划地面高与弯度（−1 到 1，正负是转向哪一侧），末点与下游段首点重合。
      */
-    record Reach(int head, int end, int downstream, double[] x, double[] z, double[] width, double[] planned) {
+    record Reach(int head, int end, int downstream, double[] x, double[] z, double[] width, double[] planned,
+            double[] bend) {
 
         int points() {
             return x.length;
