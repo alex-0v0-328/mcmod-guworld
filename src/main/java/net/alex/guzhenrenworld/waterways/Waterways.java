@@ -20,10 +20,10 @@ import org.jetbrains.annotations.NotNull;
  *   <li>算法基于 Davis 板块局部河流生成论文（arXiv:2610.00301，参考实现采用 CC BY 4.0 协议），将 8192×8192 格的有限域
  *       整体视作单个水文板块一次性规划水网。</li>
  *   <li>全流程串联参数：{@link WaterwaysPlanner} 在带随机抖动（≤ {@link #JITTER} 格）的 {@link #CELL} 格网格上构建水文
- *       规划{@link WaterwaysPlan}，{@link WaterwaysIndex} 将其转换为分桶线段索引，{@link WaterwaysDensity} 包裹域最终密
- *       度并委托{@link WaterwaysCarver} 在地形上刻出河槽，最后由 {@link WaterwaysFeature} 填充水体与河床方块
- *       （{@link Bed}）；所有影响规划结果的常量拼入版本串 {@link #PARAMETERS}，供 {@link WaterwaysData} 校验存档索引是
- *       否失效。</li>
+ *       规划{@link WaterwaysPlan}，{@link WaterwaysCourse} 把格点折线整形成弯曲河段，{@link WaterwaysIndex} 将其转换
+ *       为分桶线段索引，{@link WaterwaysDensity} 包裹域最终密度并委托{@link WaterwaysCarver} 在地形上刻出河槽，最后由
+ *       {@link WaterwaysFeature} 填充水体与河床方块（{@link Bed}）；所有影响规划结果的常量拼入版本串
+ *       {@link #PARAMETERS}，供 {@link WaterwaysData} 校验存档索引是否失效。</li>
  *   <li>水文几何：汇流面积达到 {@link #MIN_CATCHMENT} 格起形成溪流，河宽随汇流面积平方根从 {@link #WIDTH_SCALE} 增长至
  *       上限{@link #MAX_WIDTH}；深度不超过 {@link #LAKE_DEPTH} 格的封闭洼地填平为浅湖并刻穿，更深的洼地则在谷底设为汇点
  *       （{@code SINK}）作为内流河终点。</li>
@@ -31,8 +31,10 @@ import org.jetbrains.annotations.NotNull;
  *       {@link #KNOTS} + 1 个节点采样并跳过深于 {@link #MAX_DIP} 格的窄裂缝）；河底保证全宽至少 1 格水深、中线水深在
  *       {@link #MIN_DEPTH} 至 {@link #MAX_DEPTH} 间插值，两岸平滑过渡带宽 {@link #getBank} 并抬升至扫描地面上方
  *       {@link #BANK_MARGIN} 格以吸收离散扫描误差。</li>
- *   <li>河道中心线受摆动噪声 {@link #MEANDER_NOISE} 驱动，在 X/Z 轴产生至多 {@link #MEANDER} 格的蜿蜒偏移；同时该噪声实
- *       例在运行时兼作 {@link WaterwaysRuntime} 识别所属维度 {@code RandomState} 的唯一身份键。</li>
+ *   <li>河道大弯由 {@link WaterwaysCourse} 在建图时定：横向摆动至多网格边长的 {@link #SWAY} 倍
+ *       （{@link Region#sway()}）。取块时再叠一层细抖动：摆动噪声 {@link #MEANDER_NOISE} 在 X/Z 轴各偏至多
+ *       {@link #MEANDER} 格；该噪声实例在运行时兼作 {@link WaterwaysRuntime} 识别所属维度 {@code RandomState} 的唯一
+ *       身份键。</li>
  *   <li>干旱域（{@link Region#dry()} 为 {@code true}，如西漠）同样刻出全套河槽并铺设河床，但仅在河宽达到
  *       {@link #DRY_WIDTH} 格的主干河道中注水，其余支流保持为干涸河谷。</li>
  *   <li>网格边长按区域给（{@link Region#cell()}，默认 {@link #CELL}）：抖动随之放大，成河的汇流格数按面积换算
@@ -40,8 +42,8 @@ import org.jetbrains.annotations.NotNull;
  *   <li>禁区与墙（狐仙福地用）：{@link Region#keepOut()} 大于 0 时，离禁区中心（{@link #getKeepOutCentre}：生成器实现
  *       {@link KeepOutAnchor} 时由它给出，狐仙福地是荡魂山山心；否则为原点）不到这么多格的网格是墙；
  *       {@link Region#walled()} 时最外一圈也是墙而非出口。墙不进填洼、不收汇流，溪流绕开禁区，也不流向疆域断面；
- *       {@link #KEEP_OUT_REACH} 为河道半宽、岸带与两轴摆动之和再留 8 格，禁区内更深处碰不到任何线段（随河宽或岸带联
- *       动）。</li>
+ *       {@link #KEEP_OUT_REACH} 为河道半宽、岸带与两轴细抖动之和再留 8 格，加上 {@link Region#sway()} 后，禁区内更深
+ *       处碰不到任何线段（随河宽或岸带联动）。</li>
  *   <li>数据包里的区域边长与禁区半径上限为 {@link #MAX_BORDER_SIZE}：规划按网格数平方开数组，边长再大会让 int 溢出、
  *       内存失控（现有最大的狐仙福地 19,584 格）。</li>
  * </ul>
@@ -63,7 +65,8 @@ public final class Waterways {
     public static final double BANK_FACTOR = 2.0;
     public static final double BANK_MARGIN = 3.0;
     public static final double MEANDER = 2.5;
-    public static final int KNOTS = 3;
+    public static final double SWAY = 0.4;
+    public static final int KNOTS = 1;
     public static final double MAX_DIP = 4.0;
     public static final double DRY_WIDTH = 5.0;
     public static final double KEEP_OUT_REACH = MAX_WIDTH / 2 + Math.max(BANK_MIN, BANK_FACTOR * MAX_WIDTH)
@@ -74,10 +77,11 @@ public final class Waterways {
     private static final double MEANDER_OFFSET = 4096.0;
     private static final double CLAY = 0.4;
     private static final double SANDY = 0.2;
-    public static final String PARAMETERS = String.join("/", "v3", String.valueOf(CELL), String.valueOf(JITTER),
+    public static final String PARAMETERS = String.join("/", "v4", String.valueOf(CELL), String.valueOf(JITTER),
             String.valueOf(MIN_CATCHMENT), String.valueOf(WIDTH_SCALE), String.valueOf(MAX_WIDTH),
             String.valueOf(LAKE_DEPTH), String.valueOf(INCISION), String.valueOf(MEANDER),
-            String.valueOf(MEANDER_OCTAVE), String.valueOf(KNOTS), String.valueOf(MAX_DIP));
+            String.valueOf(MEANDER_OCTAVE), String.valueOf(KNOTS), String.valueOf(MAX_DIP), String.valueOf(SWAY),
+            String.valueOf(WaterwaysProfile.STATION), WaterwaysCourse.PARAMETERS);
 
     private Waterways() {}
 
@@ -157,6 +161,10 @@ public final class Waterways {
 
         public int jitter() {
             return JITTER * cell / CELL;
+        }
+
+        public double sway() {
+            return SWAY * cell;
         }
 
         public int minCatchment() {

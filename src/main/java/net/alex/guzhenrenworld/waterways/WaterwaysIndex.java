@@ -1,5 +1,6 @@
 package net.alex.guzhenrenworld.waterways;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -8,10 +9,11 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * 由 {@link WaterwaysPlan} 构建的水系河道线段空间索引：将每个达标溪流格与其下游接收格连接为有向河道线段。
+ * 由 {@link WaterwaysPlan} 构建的水系河道线段空间索引：规划经 {@link WaterwaysCourse} 整形成弯曲河段，段上相邻两点
+ * 连成一条有向短线段（至多 {@value WaterwaysCourse#MAX_PIECE} 格）。
  * <ul>
- *   <li>每条线段保存首尾两端的河宽（下游格未成河时沿用上游宽度）以及由 {@link WaterwaysProfile} 计算的
- *       {@link Waterways#KNOTS} + 1 个等距节点水位；初始化时按区域网格（{@link Waterways.Region#cell()}）建立空间分桶，
+ *   <li>每条线段保存首尾两端的河宽以及由 {@link WaterwaysProfile} 计算的首尾水位（{@link Waterways#KNOTS} + 1 个节
+ *       点）；初始化时按区域网格（{@link Waterways.Region#cell()}）建立空间分桶，
  *       将每条线段注册到其河宽、岸带与蜿蜒偏移（{@link #getReach}）所能触及的全部网格桶中，使单列查询只需遍历所在桶的紧
  *       凑数组。</li>
  *   <li>{@link #getSurface} 对桶内各线段计算刻河目标高度并取最小值（不同于论文公式 31 的反距离加权，取最小值可确保干支
@@ -73,26 +75,26 @@ public final class WaterwaysIndex {
     }
 
     public static WaterwaysIndex of(WaterwaysPlan plan, GroundHeights ground, NormalNoise meander) {
-        WaterwaysProfile profile = WaterwaysProfile.of(plan, ground, meander);
+        List<WaterwaysCourse.Reach> reaches = WaterwaysCourse.of(plan, ground::sample);
+        WaterwaysProfile profile = WaterwaysProfile.of(plan, reaches, ground, meander);
         int count = 0;
-        for (int cell = 0; cell < plan.count(); cell++) {
-            if (isSegment(plan, cell)) count++;
+        for (WaterwaysCourse.Reach reach : reaches) {
+            count += reach.points() - 1;
         }
         float[][] fields = new float[FIELDS.length][count];
         int segment = 0;
-        for (int cell = 0; cell < plan.count(); cell++) {
-            if (!isSegment(plan, cell)) continue;
-            int receiver = plan.receiver(cell);
-            fields[0][segment] = plan.x(cell);
-            fields[1][segment] = plan.z(cell);
-            fields[2][segment] = plan.x(receiver);
-            fields[3][segment] = plan.z(receiver);
-            fields[4][segment] = (float) plan.width(cell, plan.region().minCatchment());
-            fields[5][segment] = (float) getEndWidth(plan, cell);
-            for (int knot = 0; knot <= Waterways.KNOTS; knot++) {
-                fields[LEVELS + knot][segment] = profile.level(cell, knot);
+        for (int reach = 0; reach < reaches.size(); reach++) {
+            WaterwaysCourse.Reach course = reaches.get(reach);
+            for (int point = 0; point < course.points() - 1; point++, segment++) {
+                fields[0][segment] = (float) course.x()[point];
+                fields[1][segment] = (float) course.z()[point];
+                fields[2][segment] = (float) course.x()[point + 1];
+                fields[3][segment] = (float) course.z()[point + 1];
+                fields[4][segment] = (float) course.width()[point];
+                fields[5][segment] = (float) course.width()[point + 1];
+                fields[LEVELS][segment] = profile.level(reach, point);
+                fields[LEVELS + 1][segment] = profile.level(reach, point + 1);
             }
-            segment++;
         }
         return new WaterwaysIndex(plan.region(), fields);
     }
@@ -254,12 +256,6 @@ public final class WaterwaysIndex {
 
     static boolean isSegment(WaterwaysPlan plan, int cell) {
         return plan.isStream(cell, plan.region().minCatchment()) && plan.receiver(cell) >= 0;
-    }
-
-    static double getEndWidth(WaterwaysPlan plan, int cell) {
-        int receiver = plan.receiver(cell);
-        int threshold = plan.region().minCatchment();
-        return plan.width(plan.isStream(receiver, threshold) ? receiver : cell, threshold);
     }
 
     public record Channel(double level, double bottom, boolean wet) {}

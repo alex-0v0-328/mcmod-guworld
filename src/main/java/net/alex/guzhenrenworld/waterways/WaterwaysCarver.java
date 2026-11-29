@@ -33,8 +33,9 @@ import org.slf4j.Logger;
  *       抛出 {@link CancellationException} 停下，回退为空索引且不写存档，免得单人退回标题后旧世界的建图继续占满线程、重
  *       进时再起第二份。</li>
  *   <li>禁区内的列不等索引：离禁区中心（{@link Waterways#getKeepOutCentre}，首次用到时取一次）不到
- *       {@link Waterways.Region#keepOut()} 减 {@link Waterways#KEEP_OUT_REACH} 格的列一定不刻河、不放水，直接返回。主模
- *       组在主线程上同步生成荡魂山起点区块与正南 160 格的入口区块，等福地建图（几十秒）会被看门狗判卡死。</li>
+ *       {@link Waterways.Region#keepOut()} 减 {@link Waterways#KEEP_OUT_REACH} 与 {@link Waterways.Region#sway()} 格
+ *       的列一定不刻河、不放水，直接返回。主模组在主线程上同步生成荡魂山起点区块与正南 160 格的入口区块，等福地建图
+ *       （几十秒）会被看门狗判卡死。</li>
  *   <li>远离开河网格桶的水平列只需一次桶数组判空即可快速跳过；落入有效桶的列先叠加 {@link Waterways#MEANDER} 蜿蜒偏移，
  *       仅当落入岸带过渡区时才通过 {@link GroundHeights} 从水面加下切深度处采样原地面高度（在噪声区块内直接复用传入的本
  *       区块地形副本）。</li>
@@ -72,7 +73,7 @@ public final class WaterwaysCarver {
             return index;
         }, () -> WaterwaysIndex.empty(region));
         this.meander = random.getOrCreateNoise(Waterways.MEANDER_NOISE);
-        double reach = region.keepOut() - Waterways.KEEP_OUT_REACH;
+        double reach = region.keepOut() - Waterways.KEEP_OUT_REACH - region.sway();
         this.keptOut = region.keepOut() > 0 && reach > 0 ? reach * reach : -1.0;
         this.centre = Suppliers.memoize(() -> Waterways.getKeepOutCentre(generator, random));
     }

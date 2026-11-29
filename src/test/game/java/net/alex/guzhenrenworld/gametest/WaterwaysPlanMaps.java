@@ -22,8 +22,10 @@ import net.alex.guzhenrenworld.dimension.easternsea.EasternSea;
 import net.alex.guzhenrenworld.dimension.northernplains.NorthernPlains;
 import net.alex.guzhenrenworld.dimension.southernborder.SouthernBorder;
 import net.alex.guzhenrenworld.dimension.westerndesert.WesternDesert;
+import net.alex.guzhenrenworld.waterways.GroundHeights;
 import net.alex.guzhenrenworld.waterways.Waterways;
 import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
+import net.alex.guzhenrenworld.waterways.WaterwaysIndex;
 import net.alex.guzhenrenworld.waterways.WaterwaysPlan;
 import net.alex.guzhenrenworld.waterways.WaterwaysPlanner;
 import net.minecraft.gametest.framework.GameTestGenerator;
@@ -38,7 +40,8 @@ import org.slf4j.Logger;
  * 水系规划的可选俯视图。
  * <ul>
  *   <li>仅当 GameTest 服务端带 {@code -Dguworld.waterwaysMaps=<directory>} 时单独成批；读区域或写图出错才失败。</li>
- *   <li>四域与狐仙福地各经 {@link RegionProbe}（种子 12345）建一次规划，记建图耗时，水、出口、边缘与墙格占比。</li>
+ *   <li>四域与狐仙福地各经 {@link RegionProbe}（种子 12345）建一次规划，记建图耗时，水、出口、边缘与墙格占比；再由规划
+ *       整形并建索引（{@link WaterwaysIndex#of}），记耗时与线段数。</li>
  *   <li>{@link #THRESHOLDS} 各汇流阈值（按 16 格网格计，粗网格按面积换算）记河段格数与总长、河道刻去的区域占比、每侧
  *       {@code max(5, 2w)} 格岸带碰到的占比、湖中河段格数及最深者、溪流终止的汇点数。</li>
  *   <li>写 {@code <region>.png}（1024 像素对应全区边长）：地面晕渲，水蓝，出口青（干旱区域土黄），墙灰，
@@ -80,6 +83,11 @@ public final class WaterwaysPlanMaps {
             double seconds = (System.nanoTime() - started) / 1e9;
             LOGGER.info("waterways plan {}: {} s, sea level {}, {}\n  {}", region.name(), "%.1f".formatted(seconds),
                     plan.seaLevel(), kinds(plan), String.join("\n  ", thresholds(plan)));
+            long shaping = System.nanoTime();
+            WaterwaysIndex index = WaterwaysIndex.of(plan, new GroundHeights(probe.getRouter(), Region.MIN_Y,
+                    Region.MIN_Y + Region.HEIGHT), probe.getRandomState().getOrCreateNoise(Waterways.MEANDER_NOISE));
+            LOGGER.info("waterways index {}: {} s, {} segments", region.name(),
+                    "%.1f".formatted((System.nanoTime() - shaping) / 1e9), index.segments());
             write(plan, directory.resolve(region.name() + ".png"));
         }
         helper.succeed();

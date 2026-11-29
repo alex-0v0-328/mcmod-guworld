@@ -57,7 +57,7 @@ public final class WaterwaysPlanner {
         WaterwaysFlood.fill(kind, ground, filled, order, size);
         int[] receiver = WaterwaysFlood.getReceivers(kind, filled, x, z, size);
         int[] catchment = WaterwaysFlood.getCatchments(receiver, order);
-        return new WaterwaysPlan(region, seaLevel, x, z, ground, filled, receiver, catchment, kind);
+        return new WaterwaysPlan(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind);
     }
 
     private static void sample(Waterways.Region region, NoiseBasedChunkGenerator generator, RandomState random,

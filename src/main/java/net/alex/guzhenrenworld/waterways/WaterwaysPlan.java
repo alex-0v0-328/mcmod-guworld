@@ -1,7 +1,8 @@
 package net.alex.guzhenrenworld.waterways;
 
 /**
- * 单个域的水文网格规划结果数据载体，由 {@link WaterwaysPlanner} 构建并交由 {@link WaterwaysIndex} 转化为河道线段。
+ * 单个域的水文网格规划结果数据载体，由 {@link WaterwaysPlanner} 构建，经 {@link WaterwaysCourse} 整形后交由
+ * {@link WaterwaysIndex} 转化为河道线段；带世界种子供整形取噪声。
  * <ul>
  *   <li>将整个域划分为区域网格边长（{@link Waterways.Region#cell()}，默认 {@link Waterways#CELL} 格）的方形网格（按 X
  *       轴逐行展平为一维数组），每个网格记录抖动后的采样点坐标、原始地面高度、Priority-Flood 填洼后高度、下游接收格下
@@ -20,6 +21,7 @@ public final class WaterwaysPlan {
     private final Waterways.Region region;
     private final int size;
     private final int seaLevel;
+    private final long seed;
     private final int[] x;
     private final int[] z;
     private final float[] ground;
@@ -28,11 +30,12 @@ public final class WaterwaysPlan {
     private final int[] catchment;
     private final Kind[] kind;
 
-    WaterwaysPlan(Waterways.Region region, int seaLevel, int[] x, int[] z, float[] ground, double[] filled,
-            int[] receiver, int[] catchment, Kind[] kind) {
+    WaterwaysPlan(Waterways.Region region, int seaLevel, long seed, int[] x, int[] z, float[] ground,
+            double[] filled, int[] receiver, int[] catchment, Kind[] kind) {
         this.region = region;
         this.size = region.cells();
         this.seaLevel = seaLevel;
+        this.seed = seed;
         this.x = x;
         this.z = z;
         this.ground = ground;
@@ -56,6 +59,10 @@ public final class WaterwaysPlan {
 
     public int seaLevel() {
         return seaLevel;
+    }
+
+    public long seed() {
+        return seed;
     }
 
     public int x(int cell) {
