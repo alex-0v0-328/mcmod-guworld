@@ -32,8 +32,10 @@ class SoulsunderShapeTest {
             int count = shape.getSpanCount(column);
             if (count == 0) continue;
 
-            double dx = column % SIZE + 0.5 - shape.getCentre();
-            double dz = column / SIZE + 0.5 - shape.getCentre();
+            int x = column % SIZE;
+            int z = column / SIZE;
+            double dx = x + 0.5 - shape.getCentre();
+            double dz = z + 0.5 - shape.getCentre();
             assertTrue(dx * dx + dz * dz <= 80 * 80, "column " + column + " lies outside the 80-block disc");
             highest = Math.max(highest, shape.getTop(column, count - 1));
         }

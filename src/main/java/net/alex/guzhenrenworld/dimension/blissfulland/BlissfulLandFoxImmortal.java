@@ -15,7 +15,6 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.block.Blocks;
@@ -73,7 +72,6 @@ public final class BlissfulLandFoxImmortal {
     private static final boolean AQUIFERS = true;
     private static final boolean ORE_VEINS = true;
     private static final boolean LEGACY_RANDOM_SOURCE = false;
-    private static final int FOG_COLOR = 0xC0D8FF;
     private static final double OCEAN_OFFSET = -0.1;
     private static final double VERTICAL_SCALE = 0.8;
     private static final double KEEP_OUT = 256;

@@ -22,6 +22,8 @@ import org.jetbrains.annotations.Nullable;
  *   <li>主模组按 ID 取本结构集的放置器，在原点 ±33 区块内扫 {@link #isStructureChunk} 找山心（{@code SecretRealms}），
  *       不引本类。</li>
  *   <li>原版 {@code /locate structure} 与探险地图只认同心环和随机散布两种放置，找不到荡魂山；只影响显示。</li>
+ *   <li>五参构造器的形参由原版 {@code placementCodec} 定死（{@code Optional<ExclusionZone>}，排除区在原版已弃用），只供
+ *       编解码用。</li>
  * </ul>
  */
 
@@ -30,7 +32,7 @@ public final class GentleSitePlacement extends StructurePlacement {
     public static final MapCodec<GentleSitePlacement> CODEC = RecordCodecBuilder.mapCodec(instance ->
             placementCodec(instance).apply(instance, GentleSitePlacement::new));
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings({ "deprecation", "OptionalUsedAsFieldOrParameterType" })
     public GentleSitePlacement(Vec3i locateOffset, FrequencyReductionMethod frequencyReductionMethod, float frequency,
             int salt, Optional<ExclusionZone> exclusionZone) {
         super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone);

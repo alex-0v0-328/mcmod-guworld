@@ -160,7 +160,7 @@ class WaterwaysBuildTest {
             public void run() {
                 started.countDown();
                 try {
-                    open.await(SECONDS, TimeUnit.SECONDS);
+                    if (!open.await(SECONDS, TimeUnit.SECONDS)) throw new AssertionError("the gate stayed shut");
                 } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                 }

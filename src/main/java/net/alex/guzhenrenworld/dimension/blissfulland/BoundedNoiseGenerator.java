@@ -43,8 +43,9 @@ import org.jetbrains.annotations.Nullable;
  *   <li>界外区块的高度查询（{@code getBaseHeight}）仍按噪声返回，只影响结构放置判断，福地除荡魂山外没有结构。</li>
  *   <li>荡魂山落位（{@link #getSite}）：每个 {@link RandomState}（一个维度一份）记一次 {@link BlissfulLandSite#pick} 的
  *       结果，多线程首次同时取时只算一次、其余等它；{@link #createState}（建维度时原版调用）先把该 {@link RandomState}
- *       登记给本生成器（{@link #of}，结构放置器 {@code guworld:gentle_site} 只拿得到结构状态，经它找回生成器），再在后台
- *       线程开算，起服后第一次取通常已算完。两张表都按 {@link RandomState} 弱引用，换存档后随维度回收。</li>
+ *       登记给本生成器（{@link #of}，结构放置器 {@code guworld:gentle_site} 只拿得到结构状态，经它找回生成器），再在原版
+ *       共用后台线程池（{@code Util.backgroundExecutor()}，归原版关闭）开算，起服后第一次取通常已算完。两张表都按
+ *       {@link RandomState} 弱引用，换存档后随维度回收。</li>
  *   <li>水系禁区以荡魂山山心为中心（{@link Waterways.KeepOutAnchor}）。</li>
  *   <li>断面封成断崖（Alex 定）：噪声填充后，紧挨界外的区块里朝界外那一排边缘列中的流体（含水层的河、湖、洞穴水和
  *       深处岩浆）换成默认方块；装饰阶段 {@link BoundedLevel} 也把写进边缘列的含流体方块换成默认方块，所以没有流体挨着
@@ -96,6 +97,7 @@ public final class BoundedNoiseGenerator extends NoiseBasedChunkGenerator implem
     public static @Nullable BoundedNoiseGenerator of(RandomState random) { return GENERATORS.get(random); }
 
     @Override
+    @SuppressWarnings("resource")
     public @NotNull ChunkGeneratorStructureState createState(@NotNull HolderLookup<StructureSet> structureSets,
             @NotNull RandomState random, long seed) {
         GENERATORS.put(random, this);

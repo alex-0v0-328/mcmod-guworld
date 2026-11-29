@@ -66,7 +66,7 @@ public final class BoundedLevel {
                         if (method.isDefault()) return InvocationHandler.invokeDefault(proxy, method, arguments);
                 }
             }
-            if (method.getName().equals("setBlock") && arguments[1] instanceof BlockState state
+            if (method.getName().equals("setBlock") && arguments != null && arguments[1] instanceof BlockState state
                     && !state.getFluidState().isEmpty() && edge.test((BlockPos) arguments[0])) {
                 arguments[1] = solid;
             }

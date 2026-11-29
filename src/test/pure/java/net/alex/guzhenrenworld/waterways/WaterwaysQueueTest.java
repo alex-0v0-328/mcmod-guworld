@@ -212,7 +212,7 @@ class WaterwaysQueueTest {
             gate.job = job(() -> {
                 started.countDown();
                 try {
-                    gate.open.await(SECONDS, TimeUnit.SECONDS);
+                    if (!gate.open.await(SECONDS, TimeUnit.SECONDS)) throw new AssertionError("the gate stayed shut");
                 } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                 }
