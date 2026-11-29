@@ -32,6 +32,7 @@ import net.alex.guzhenrenworld.waterways.WaterwaysFeature;
 import net.alex.guzhenrenworld.waterways.WaterwaysIndex;
 import net.alex.guzhenrenworld.waterways.WaterwaysRuntime;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -79,7 +80,8 @@ import org.slf4j.Logger;
  *       蓝为刻后水面。</li>
  *   <li>放水：窗口区块挂雕刻器重填，逐个跑 {@link WaterwaysFeature#fill(WaterwaysCarver, ChunkPos, BlockGetter, java.util.function.BiConsumer)} 并计时；不跑表层规则，故河床替换石头。</li>
  *   <li>记河道列（湿河道分有水、缺水、溢出，溢出指底低于刻河河底而留干；干沟另计）、海平面以上河道外水列、水深、
- *       窗口内海平面及以上侧面挨空格的水块（地物在此排流体刻：台阶、矮岸与溢出）、河床方块直方图。</li>
+ *       窗口内海平面及以上侧面挨空格的水块（地物在此排流体刻：台阶、矮岸与溢出；其中空格在河道外的另记，
+ *       即漏出河道的）、河床方块直方图。</li>
  *   <li>写 {@code <region>-water.png}：每格 1 像素，地面晕渲，水蓝且越深越暗，干沟沙色，露空水面红，河道外水品红；
  *       另记按宽度分档的线段长度及 3 到 7 格宽的累计长度；只在文件写不出时失败。</li>
  * </ul>
@@ -254,6 +256,7 @@ public final class WaterwaysCarveMaps {
         int dry = 0;
         int strays = 0;
         int uncontained = 0;
+        int leaks = 0;
         int deepest = 0;
         long depthSum = 0;
         int watered = 0;
@@ -276,6 +279,7 @@ public final class WaterwaysCarveMaps {
                     if (y >= sea && blocks.touchesOpen(wx, y, wz)) {
                         uncontained++;
                         open[column] = true;
+                        if (blocks.leaksPastBank(carver, wx, y, wz)) leaks++;
                     }
                 }
                 WaterwaysIndex.Channel channel = carver.getChannel(wx, wz);
@@ -313,9 +317,10 @@ public final class WaterwaysCarveMaps {
                 .limit(BED_LIST).map(entry -> entry.getKey() + "=" + entry.getValue())
                 .collect(Collectors.joining(", ", "{", "}"));
         LOGGER.info("waterways water {}: window x {} z {}, fill {} ms per chunk, channel {}, wet {} (missing {}, "
-                        + "spilled {}), dry {}, stray {}, depth max {} mean {}, open {}, beds {}", name, window.x(),
+                        + "spilled {}), dry {}, stray {}, depth max {} mean {}, open {} ({} past the bank), beds {}",
+                name, window.x(),
                 window.z(), "%.2f".formatted(millis), channels, wet, missing, spilled, dry, strays, deepest,
-                "%.2f".formatted(watered > 0 ? (double) depthSum / watered : 0.0), uncontained, histogram);
+                "%.2f".formatted(watered > 0 ? (double) depthSum / watered : 0.0), uncontained, leaks, histogram);
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
         for (int i = 0; i < columns; i++) {
@@ -679,6 +684,17 @@ public final class WaterwaysCarveMaps {
 
         private boolean touchesOpen(int x, int y, int z) {
             return WaterwaysFeature.touchesOpen(this, new BlockPos(x, y, z));
+        }
+
+        private boolean leaksPastBank(WaterwaysCarver carver, int x, int y, int z) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos side = new BlockPos(x, y, z).relative(direction);
+                if (WaterwaysFeature.isOpen(getBlockState(side))
+                        && carver.getChannel(side.getX(), side.getZ()) == null) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         @Override

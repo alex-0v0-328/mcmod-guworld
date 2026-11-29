@@ -32,6 +32,9 @@ import net.neoforged.neoforge.common.Tags;
  *   <li>若河底方块为可替换实心方块（非矿石、非方块实体）且其下方能托住重力方块，则将其替换为本域配置的河床方块（
  *       {@link WaterwaysCarver#getBed}）；有水河道随后从河底上方填充水源至水面，干涸河道则仅铺设河床；若探测停止在原有
  *       水体（海洋或含水层）上，则直接以该水体为底。</li>
+ *   <li>垫岸：顶层水块四邻里河道外的列，若该格开放而下一格是可替换实心方块（岸恰好矮一格），就把下一格的方块照样垫上
+ *       一格。水面每降一格的台阶处，岸是按它自己那一截的水位削的，比上游紧邻的水块低一格，不垫水就从侧面漏出河道；
+ *       矮两格以上的不垫，照旧流下去（崖边）。⚠ 会写到相邻区块的列，只能在可写邻区块的地物阶段里调用。</li>
  *   <li>新放置或充当底面的水源方块若水平四邻接存在开放方块（如顺流而下的河道台阶），会立即调度一次水流体刻，使区块加载
  *       后水流自然衔接。</li>
  * </ul>
@@ -102,6 +105,18 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
             BlockPos source = column.setY(y).immutable();
             setter.accept(source, Blocks.WATER.defaultBlockState());
             water.add(source);
+        }
+        raiseBanks(carver, column.setY(top).immutable(), level, setter);
+    }
+
+    private static void raiseBanks(WaterwaysCarver carver, BlockPos top, BlockGetter level,
+            BiConsumer<BlockPos, BlockState> setter) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockPos bank = top.relative(direction);
+            if (!isOpen(level.getBlockState(bank))) continue;
+            BlockState ground = level.getBlockState(bank.below());
+            if (!isReplaceable(ground) || carver.getChannel(bank.getX(), bank.getZ()) != null) continue;
+            setter.accept(bank, ground);
         }
     }
 
