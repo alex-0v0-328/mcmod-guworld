@@ -16,9 +16,9 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  * 福地的噪声路由：本福地的 Tectonic 副本（原版群系那一版）外面包一层湖，最外层是水系刻河；全域都是天然地形，不围绕荡魂
  * 山整形（荡魂山自己挑缓地落位，见 {@link BlissfulLandSite}）。湖的算术在 {@link BlissfulLandShape}，本类放数值并接线。
  * <ul>
- *   <li>湖：湖泊噪声高于 {@link #LAKE_FROM} 的斑块，在低地（Tectonic 偏移估出的地面不高于 {@link #LOWLAND_TOP}）挖到
- *       {@link #LAKE_BED}，水来自原版含水层。</li>
- *   <li>湖岸的顶面随湖系数变小抬高 {@link #SHORE_RISE} 格，斑块边缘比原地形高，不削出台阶。</li>
+ *   <li>湖：湖泊噪声（叠细节后）高于 {@link #LAKE_EDGE} 的斑块，在低地（Tectonic 偏移估出的地面不高于
+ *       {@link #LOWLAND_TOP}）先浅滩后深水挖到 {@link #LAKE_BED}，水面 {@link #WATERLINE}，水来自原版含水层。</li>
+ *   <li>岸坡最外缘的顶面比估出的地面高 {@link #SHORE} + {@link #SHORE_RISE} 格，比原地形高，不削出台阶。</li>
  *   <li>Tectonic 深度为 {@code (128 − y) / 128} 加偏移，故偏移 {@code v} 处地面约在 {@code y = 128 + 128v}
  *       （{@link #OFFSET_ZERO} 与 {@link #BLOCKS_PER_OFFSET}）。</li>
  *   <li>偏干：路由的湿度整体减 {@link #DRYNESS}，原版表里偏湿的森林、针叶林、黑森林一档档让给平原与草甸（草原地貌，
@@ -32,9 +32,23 @@ public final class BlissfulLandTerrain {
 
     static final double SLOPE = 1.0 / 16;
     static final double PRELIMINARY = 0.390625;
+    static final double WATERLINE = 63.0;
     static final double LAKE_BED = 55.0;
-    static final double LAKE_FROM = 0.45;
-    static final double LAKE_FULL = 0.6;
+    static final double LAKE_EDGE = 0.52;
+    static final double LAKE_REACH = 0.3;
+    static final double DETAIL = 0.16;
+    static final double DETAIL_FINE = 0.08;
+    static final int PROBE = 4;
+    static final double MIN_GRADIENT = 0.002;
+    static final double BANK = 14.0;
+    static final double SHELF = 8.0;
+    static final double SHELF_DEPTH = 2.0;
+    static final double DROP = 12.0;
+    static final double FILL = 8.0;
+    static final double ISLET_INSET = 24.0;
+    static final double ISLET_FROM = 0.5;
+    static final double ISLET_FULL = 0.62;
+    static final double ISLET_TOP = 65.5;
     static final double LAKE_FLAG = 10.0;
     static final double LOWLAND_TOP = 75.0;
     static final double LOWLAND_FADE = 80.0;

@@ -12,11 +12,20 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * 福地路由的湖（{@code guworld:blissful_shape}）：一个类按 {@link Kind} 包住路由的最终密度与初估密度，把湖斑块里的地形
- * 压到只随水平位置变的湖顶面以下，数值见 {@link BlissfulLandTerrain}。
+ * 压到只随水平位置变的湖顶面，数值见 {@link BlissfulLandTerrain}。
  * <ul>
- *   <li>{@link Kind#FINAL}、{@link Kind#INITIAL}：{@code min(原值, 顶面)}，顶面 = {@link BlissfulLandTerrain#SLOPE} ×
- *       (湖顶 − y)；湖外不改原值。初估密度的湖顶再低 {@link BlissfulLandTerrain#LAKE_FLAG} 格，且加上
- *       {@link BlissfulLandTerrain#PRELIMINARY}。</li>
+ *   <li>湖形：湖泊噪声叠两层细节（{@link BlissfulLandTerrain#DETAIL}、{@link BlissfulLandTerrain#DETAIL_FINE}，波长
+ *       各为一半、四分之一），等于 {@link BlissfulLandTerrain#LAKE_EDGE} 处是水线，细节让水线出湾和岬。</li>
+ *   <li>剖面按到水线的距离定（噪声值之差除以梯度，梯度由 {@link BlissfulLandTerrain#PROBE} 格外两点差分；水线附近准，
+ *       远处只偏大偏小不变号）：水线外 {@link BlissfulLandTerrain#BANK} 格内是岸坡，从不削的高度降到水面；水线内
+ *       {@link BlissfulLandTerrain#SHELF} 格是浅滩，深 0 到 {@link BlissfulLandTerrain#SHELF_DEPTH} 格；再往里
+ *       {@link BlissfulLandTerrain#DROP} 格降到 {@link BlissfulLandTerrain#LAKE_BED}，之后是平底。深水处小岛噪声高的
+ *       地方抬出水面（{@link BlissfulLandTerrain#ISLET_TOP}）。</li>
+ *   <li>{@link Kind#FINAL}：水线外 {@code min(原值, 顶面)} 只削不填，顶面 = {@link BlissfulLandTerrain#SLOPE} ×
+ *       (湖顶 − y)；水线内湖顶下 {@link BlissfulLandTerrain#FILL} 格以上直接取顶面，原地形比湖底低的坑也填平（只削
+ *       时湖底深浅斑驳），更深处不动，洞穴照旧。{@link Kind#INITIAL}：一律 {@code min}，湖顶再低
+ *       {@link BlissfulLandTerrain#LAKE_FLAG} 格并加上 {@link BlissfulLandTerrain#PRELIMINARY}。</li>
+ *   <li>⚠ {@link #getCap} 把“填”与“只削”编进同一个数：只削的湖顶加了 {@link #CUT}，取用时先拆开。</li>
  *   <li>为什么写成一个类：同样的式子用原版密度函数拼，二维辅助函数共用的子树在建噪声区块时会逐个展开映射， Tectonic 的
  *       偏移样条每区块要重复映射十来次，实测噪声填充从 34 慢到 84 ms/区块；这里偏移样条和原路由各只引用一次。</li>
  *   <li>列缓存：一区块 16×16 列各占一槽，存湖顶；原版按单元逐格填，相邻两格不在同一列，只记上一列命中不了。</li>
@@ -29,6 +38,9 @@ public final class BlissfulLandShape implements DensityFunction {
 
     public static final String ID = "blissful_shape";
     private static final double LIMIT = 2048.0;
+    private static final double CUT = 4096.0;
+    private static final double DETAIL_SLICE = 517.0;
+    private static final double ISLET_SLICE = 2063.0;
     private static final int COLUMN_BITS = 4;
     private static final int COLUMNS = 1 << (2 * COLUMN_BITS);
     private static final int COLUMN_MASK = (1 << COLUMN_BITS) - 1;
@@ -90,11 +102,14 @@ public final class BlissfulLandShape implements DensityFunction {
     }
 
     private double shape(double value, FunctionContext context) {
-        double capLevel = context instanceof NoiseChunk ? getCachedCap(context) : getCap(context);
-        if (capLevel == Double.POSITIVE_INFINITY) return value;
+        double packed = context instanceof NoiseChunk ? getCachedCap(context) : getCap(context);
+        if (packed == Double.POSITIVE_INFINITY) return value;
 
+        boolean filled = packed < CUT / 2;
+        double capLevel = filled ? packed : packed - CUT;
         double threshold = kind == Kind.INITIAL ? BlissfulLandTerrain.PRELIMINARY : 0.0;
-        return Math.min(value, BlissfulLandTerrain.SLOPE * (capLevel - context.blockY()) + threshold);
+        double top = BlissfulLandTerrain.SLOPE * (capLevel - context.blockY()) + threshold;
+        return filled && context.blockY() > capLevel - BlissfulLandTerrain.FILL ? top : Math.min(value, top);
     }
 
     private double getCachedCap(FunctionContext context) {
@@ -116,18 +131,53 @@ public final class BlissfulLandShape implements DensityFunction {
     }
 
     private double getCap(FunctionContext context) {
-        double blobs = getRamp(lakes.getValue(context.blockX(), 0, context.blockZ()), BlissfulLandTerrain.LAKE_FROM,
-                BlissfulLandTerrain.LAKE_FULL);
-        if (blobs <= 0) return Double.POSITIVE_INFINITY;
-
+        int x = context.blockX();
+        int z = context.blockZ();
+        if (lakes.getValue(x, 0, z) < BlissfulLandTerrain.LAKE_EDGE - BlissfulLandTerrain.LAKE_REACH) {
+            return Double.POSITIVE_INFINITY;
+        }
         double estimate = BlissfulLandTerrain.OFFSET_ZERO + BlissfulLandTerrain.BLOCKS_PER_OFFSET
                 * offset.compute(context);
-        double lake = blobs * getRamp(estimate, BlissfulLandTerrain.LOWLAND_FADE, BlissfulLandTerrain.LOWLAND_TOP);
-        if (lake <= 0) return Double.POSITIVE_INFINITY;
+        double lowland = getRamp(estimate, BlissfulLandTerrain.LOWLAND_FADE, BlissfulLandTerrain.LOWLAND_TOP);
+        if (lowland <= 0) return Double.POSITIVE_INFINITY;
 
-        double shore = estimate + BlissfulLandTerrain.SHORE + (1 - lake) * BlissfulLandTerrain.SHORE_RISE;
-        double target = shore + lake * (BlissfulLandTerrain.LAKE_BED - shore);
-        return kind == Kind.INITIAL ? target - BlissfulLandTerrain.LAKE_FLAG * lake : target;
+        double value = getField(x, z);
+        double slope = Math.max(BlissfulLandTerrain.MIN_GRADIENT, Math.hypot(
+                getField(x + BlissfulLandTerrain.PROBE, z) - value,
+                getField(x, z + BlissfulLandTerrain.PROBE) - value) / BlissfulLandTerrain.PROBE);
+        double inside = (value - BlissfulLandTerrain.LAKE_EDGE) / slope;
+        if (inside <= -BlissfulLandTerrain.BANK) return Double.POSITIVE_INFINITY;
+
+        double open = estimate + BlissfulLandTerrain.SHORE + BlissfulLandTerrain.SHORE_RISE;
+        double target = lowland * (getProfile(x, z, inside, estimate) - open) + open;
+        if (kind == Kind.INITIAL) {
+            target -= BlissfulLandTerrain.LAKE_FLAG * lowland * getRamp(inside, -BlissfulLandTerrain.BANK / 2, 0);
+        }
+        return inside >= 0 && lowland >= 1 ? target : target + CUT;
+    }
+
+    private double getField(int x, int z) {
+        return lakes.getValue(x, 0, z) + BlissfulLandTerrain.DETAIL * lakes.getValue(2 * x, DETAIL_SLICE, 2 * z)
+                + BlissfulLandTerrain.DETAIL_FINE * lakes.getValue(4 * x, 2 * DETAIL_SLICE, 4 * z);
+    }
+
+    private double getProfile(int x, int z, double inside, double estimate) {
+        double water = BlissfulLandTerrain.WATERLINE;
+        if (inside < 0) {
+            double out = -inside / BlissfulLandTerrain.BANK;
+            return water + (estimate + BlissfulLandTerrain.SHORE - water) * out
+                    + BlissfulLandTerrain.SHORE_RISE * out * out;
+        }
+        double shelf = water - BlissfulLandTerrain.SHELF_DEPTH;
+        if (inside < BlissfulLandTerrain.SHELF) return water + (shelf - water) * inside / BlissfulLandTerrain.SHELF;
+
+        double fall = getRamp(inside, BlissfulLandTerrain.SHELF, BlissfulLandTerrain.SHELF + BlissfulLandTerrain.DROP);
+        double bed = shelf + fall * fall * (3 - 2 * fall) * (BlissfulLandTerrain.LAKE_BED - shelf);
+        if (inside < BlissfulLandTerrain.ISLET_INSET) return bed;
+
+        double islet = getRamp(lakes.getValue(3 * x, ISLET_SLICE, 3 * z), BlissfulLandTerrain.ISLET_FROM,
+                BlissfulLandTerrain.ISLET_FULL);
+        return bed + islet * (BlissfulLandTerrain.ISLET_TOP - bed);
     }
 
     private static double getRamp(double value, double from, double to) {
