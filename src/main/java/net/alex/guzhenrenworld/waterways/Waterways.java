@@ -139,12 +139,13 @@ public final class Waterways {
     private static final double LAKE_GRAVEL = 0.3;
     public static final int BEACH_DEPTH = 1;
     public static final int SHALLOW_DEPTH = 3;
-    public static final String PARAMETERS = String.join("/", "v7", String.valueOf(CELL), String.valueOf(JITTER),
+    public static final String PARAMETERS = String.join("/", "v8", String.valueOf(CELL), String.valueOf(JITTER),
             String.valueOf(MIN_CATCHMENT), String.valueOf(WIDTH_SCALE), String.valueOf(STREAM_WIDTH),
             String.valueOf(MAX_WIDTH), String.valueOf(TRUNK_CATCHMENT), String.valueOf(TRUNK_TOP),
             String.valueOf(LAKE_DEPTH), String.valueOf(LAKE_MIN), String.valueOf(INCISION), String.valueOf(MEANDER),
             String.valueOf(MEANDER_OCTAVE), String.valueOf(KNOTS), String.valueOf(MAX_DIP), String.valueOf(SWAY),
-            String.valueOf(WaterwaysProfile.STATION), String.valueOf(BANK_SLOPE), String.valueOf(BANK_MAX),
+            String.valueOf(WaterwaysProfile.STATION), String.valueOf(WaterwaysProfile.FALL_DROP),
+            String.valueOf(WaterwaysProfile.FALL_GRADE), String.valueOf(BANK_SLOPE), String.valueOf(BANK_MAX),
             String.valueOf(BANK_WIDE), String.valueOf(MOUTH_WIDTH), String.valueOf(MOUTH_SPREAD),
             String.valueOf(SHOAL), String.valueOf(SHOAL_BANK), String.valueOf(SHOAL_FILL),
             String.valueOf(STREAM_DEPTH), String.valueOf(MAX_DEPTH), String.valueOf(DRY_DEPTH),

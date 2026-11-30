@@ -200,6 +200,7 @@ public final class TerrainAtlasMaps {
             seaBoundary(grid, lines);
             smallWaters(probe, grid, name, atlas, lines);
             biomeShares(biomes, lines);
+            biomeWater(biomes, grid, lines);
             List<TerrainAtlasSections.Window> windows = windows(grid, lines);
             String reuse = System.getProperty(WINDOWS_FROM);
             if (reuse != null && !reuse.isBlank()) windows = reused(Path.of(reuse).resolve(name + "-stats.txt"),
@@ -580,6 +581,27 @@ public final class TerrainAtlasMaps {
         StringBuilder text = new StringBuilder("biomes (share of area, %d-block cells):".formatted(biomes.step()));
         for (int id : biomes.ranked()) {
             text.append(" %s %.2f%%;".formatted(biomes.names()[id], 100 * biomes.counts()[id] / area));
+        }
+        lines.add(text.toString());
+    }
+
+    private static void biomeWater(Biomes biomes, Grid grid, List<String> lines) {
+        long[] wet = new long[biomes.names().length];
+        long[] seen = new long[biomes.names().length];
+        for (int cell = 0; cell < biomes.cells().length; cell++) {
+            int bx = cell % biomes.n() * 2;
+            int bz = cell / biomes.n() * 2;
+            int id = biomes.cells()[cell];
+            for (int dz = 0; dz < 2; dz++) {
+                for (int dx = 0; dx < 2; dx++) {
+                    seen[id]++;
+                    if (grid.water()[(bz + dz) * grid.n() + bx + dx] != Grid.DRY) wet[id]++;
+                }
+            }
+        }
+        StringBuilder text = new StringBuilder("water by biome (share of the biome's cells under water):");
+        for (int id : biomes.ranked()) {
+            text.append(" %s %.1f%%;".formatted(biomes.names()[id], 100.0 * wet[id] / Math.max(1, seen[id])));
         }
         lines.add(text.toString());
     }
