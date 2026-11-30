@@ -27,8 +27,8 @@ import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * 区域测试取样列、高度、群系与路由值的生成器。读模组维度 JSON（{@code data/guworld/dimension}；GameTest
- * 服务端不加载模组维度），固定种子。每列耗一个噪声区块，即为该列重建整套路由，故一次 {@link #getColumn}
- * 扫描读出两种高度图，不按高度图各建一次。
+ * 服务端不加载模组维度），或直接收一个生成器（原版主世界参考），固定种子。每列耗一个噪声区块，即为该列重建整套路由，
+ * 故一次 {@link #getColumn} 扫描读出两种高度图，不按高度图各建一次。
  * <ul>
  *   <li>区域测试共用以原点为中心的 32×32 网格（间距 256 格，{@link #gridX}、{@link #gridZ}）；
  *       {@link #getGridColumns} 在公共 ForkJoin 池并行取列，一个区域从约 17 秒降到 2 秒左右。</li>
@@ -52,21 +52,30 @@ public final class RegionProbe {
     private final int height;
 
     public RegionProbe(GameTestHelper helper, ResourceKey<LevelStem> levelStem, int minY, int height) {
+        this(helper, read(helper, levelStem), minY, height);
+    }
+
+    public RegionProbe(GameTestHelper helper, ChunkGenerator generator, int minY, int height) {
         this.minY = minY;
         this.height = height;
+        this.generator = generator;
+        RegistryAccess registries = helper.getLevel().registryAccess();
+        NoiseGeneratorSettings settings = ((NoiseBasedChunkGenerator) generator).generatorSettings().value();
+        random = RandomState.create(settings, registries.lookupOrThrow(Registries.NOISE), SEED);
+        column = LevelHeightAccessor.create(minY, height);
+    }
+
+    private static ChunkGenerator read(GameTestHelper helper, ResourceKey<LevelStem> levelStem) {
         RegistryAccess registries = helper.getLevel().registryAccess();
         ResourceLocation file = levelStem.location().withPath(path -> "dimension/" + path + ".json");
         try (Reader reader = helper.getLevel().getServer().getResourceManager().openAsReader(file)) {
-            generator = LevelStem.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries),
+            return LevelStem.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries),
                     JsonParser.parseReader(reader))
                     .getOrThrow(message -> new IllegalStateException(levelStem.location() + " level stem: " + message))
                     .generator();
         } catch (IOException exception) {
             throw new IllegalStateException("cannot read " + file, exception);
         }
-        NoiseGeneratorSettings settings = ((NoiseBasedChunkGenerator) generator).generatorSettings().value();
-        random = RandomState.create(settings, registries.lookupOrThrow(Registries.NOISE), SEED);
-        column = LevelHeightAccessor.create(minY, height);
     }
 
     public static int gridX(int index) {
