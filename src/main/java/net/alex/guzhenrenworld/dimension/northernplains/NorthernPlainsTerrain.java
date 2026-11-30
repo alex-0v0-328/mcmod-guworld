@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.biome.ColumnCaches;
+import net.alex.guzhenrenworld.biome.ErosionFilter;
 import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Reshaping;
 import net.alex.guzhenrenworld.biome.ZGradient;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
  *       {@link ZGradient}，使 Z ≤ {@code -}{@link #GRADIENT_EDGE}（北侧）基准温度为 {@link #NORTH_TEMPERATURE}、Z ≥
  *       {@link #GRADIENT_EDGE}（南侧）基准温度为 {@link #SOUTH_TEMPERATURE}。</li>
  *   <li>重塑后的函数与其余水平列函数均由 {@link ColumnCaches} 自动套上列缓存，确保每个水平列仅求值一次。</li>
+ *   <li>山地带经 {@link ErosionFilter#ofPorted} 在 {@code terrain/tectonic/depth} 上加冲沟，强度 {@link #GULLY_STRENGTH}。</li>
  * </ul>
  */
 
@@ -37,8 +39,9 @@ public final class NorthernPlainsTerrain {
     private static final double OCEAN_OFFSET = -0.1;
     private static final double VERTICAL_SCALE = 0.70;
     private static final double DUNES = 0.0;
+    private static final double GULLY_STRENGTH = 0.2;
     public static final Region.Hooks HOOKS = new Region.Hooks(DensityFunctions.constant(OCEAN_OFFSET),
-            VERTICAL_SCALE, DUNES, NorthernPlainsTerrain::getReshaped);
+            VERTICAL_SCALE, DUNES, ErosionFilter.ofPorted(GULLY_STRENGTH, NorthernPlainsTerrain::getReshaped));
 
     private NorthernPlainsTerrain() {}
 

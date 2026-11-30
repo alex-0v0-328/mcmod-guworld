@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.Map;
 import net.alex.guzhenrenworld.biome.ColumnCaches;
+import net.alex.guzhenrenworld.biome.ErosionFilter;
 import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.WarpedXGradient;
 import net.alex.guzhenrenworld.dimension.region.Region;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       换成粗糙度，开阔海面下沉后大陆度远低于 −1.05，海底只剩 y 7 上下的一块平板；重塑把这两个节点挪到
  *       {@link #FLOOR_EDGE}，海底噪声一直用到最深处。</li>
  *   <li>其余高度上下限与特性开关与四域保持一致，并通过 {@link ColumnCaches} 为水平列函数套上列缓存。</li>
+ *   <li>山地带经 {@link ErosionFilter#ofPorted} 在 {@code terrain/tectonic/depth} 上加冲沟，强度 {@link #GULLY_STRENGTH}。</li>
  * </ul>
  */
 
@@ -50,8 +52,9 @@ public final class EasternSeaTerrain {
     private static final double PORTED_EDGE = -1.0;
     private static final double PORTED_OUTER_EDGE = -1.05;
     private static final double FLOOR_EDGE = -3.0;
+    private static final double GULLY_STRENGTH = 0.2;
     public static final Region.Hooks HOOKS = new Region.Hooks(EasternSeaTerrain::getOceanOffset, VERTICAL_SCALE, DUNES,
-            EasternSeaTerrain::getReshaped, Map.of(WARP, WARP_NOISE));
+            ErosionFilter.ofPorted(GULLY_STRENGTH, EasternSeaTerrain::getReshaped), Map.of(WARP, WARP_NOISE));
 
     private EasternSeaTerrain() {}
 

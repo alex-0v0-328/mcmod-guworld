@@ -3,6 +3,7 @@ package net.alex.guzhenrenworld.dimension.westerndesert;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.alex.guzhenrenworld.biome.ColumnCaches;
+import net.alex.guzhenrenworld.biome.ErosionFilter;
 import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Reshaping;
 import net.alex.guzhenrenworld.dimension.region.Region;
@@ -21,6 +22,8 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
  *       </li>
  *   <li>开启沙丘开关（{@link #DUNES}），使 Tectonic 在钻石地貌区的平坦干热格生成沙丘；重塑后的函数与其余水平列函数均由
  *       {@link ColumnCaches} 自动套上列缓存。</li>
+ *   <li>冲沟（{@link ErosionFilter#ofPorted}）关闭（{@link #GULLY_STRENGTH} = 0）：台地不由偏移抬起，滤镜在山地带只动约 2 成，
+ *       反而让平沙抖动 1 格。</li>
  * </ul>
  */
 
@@ -35,8 +38,9 @@ public final class WesternDesertTerrain {
     private static final double OCEAN_OFFSET = -0.1;
     private static final double VERTICAL_SCALE = 0.65;
     private static final double DUNES = 1.0;
+    private static final double GULLY_STRENGTH = 0.0;
     public static final Region.Hooks HOOKS = new Region.Hooks(DensityFunctions.constant(OCEAN_OFFSET),
-            VERTICAL_SCALE, DUNES, WesternDesertTerrain::getReshaped);
+            VERTICAL_SCALE, DUNES, ErosionFilter.ofPorted(GULLY_STRENGTH, WesternDesertTerrain::getReshaped));
 
     private WesternDesertTerrain() {}
 

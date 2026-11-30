@@ -9,6 +9,34 @@
       "to_value": -15.0,
       "to_y": 2048
     },
-    "argument2": "guworld:terrain/eastern_sea/tectonic/terrain_spline/offset/final"
+    "argument2": {
+      "type": "minecraft:flat_cache",
+      "argument": {
+        "type": "minecraft:cache_2d",
+        "argument": {
+          "type": "guworld:erosion_filter",
+          "input": "guworld:terrain/eastern_sea/tectonic/terrain_spline/offset/final",
+          "noise": "guworld:terrain/eastern_sea/minecraft/offset",
+          "strength": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "guworld:terrain/eastern_sea/tectonic/terrain_spline/offset/final",
+              "points": [
+                {
+                  "derivative": 0.0,
+                  "location": -0.375,
+                  "value": 0.0
+                },
+                {
+                  "derivative": 0.0,
+                  "location": -0.21875,
+                  "value": 1.0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
   }
 }

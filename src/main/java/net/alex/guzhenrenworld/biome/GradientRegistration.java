@@ -26,5 +26,6 @@ public final class GradientRegistration {
                 () -> WarpedXGradient.MAP_CODEC);
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(SurfaceCaveBlend.ID),
                 () -> SurfaceCaveBlend.MAP_CODEC);
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(ErosionFilter.ID), () -> ErosionFilter.MAP_CODEC);
     }
 }
