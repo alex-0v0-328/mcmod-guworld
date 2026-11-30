@@ -11,6 +11,7 @@ import net.alex.guzhenrenworld.SurfaceDimensionTypes;
 import net.alex.guzhenrenworld.biome.ColumnCaches;
 import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Replicas;
+import net.alex.guzhenrenworld.biome.Reshaping;
 import net.alex.guzhenrenworld.biome.SurfaceCaves;
 import net.alex.guzhenrenworld.biome.SurfacePruning;
 import net.alex.guzhenrenworld.biome.TerrainHooks;
@@ -121,7 +122,7 @@ public final class RegionBootstraps {
         BiFunction<String, JsonElement, JsonElement> columnCaches = ColumnCaches.ofPorted();
         BiFunction<String, JsonElement, JsonElement> caves = SurfaceCaves.ofPorted(seaLevel);
         return (function, json) -> columnCaches.apply(function, caves.apply(function,
-                hooks.reshape().apply(function, json)));
+                Reshaping.fillValleys(function, hooks.reshape().apply(function, json))));
     }
 
     private static Set<String> getHooked() {

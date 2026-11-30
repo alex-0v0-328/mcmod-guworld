@@ -14,9 +14,9 @@
               "coordinate": "guworld:terrain/southern_border/tectonic/noise/continent/ridges_folded",
               "points": [
                 {
-                  "derivative": 0.5,
+                  "derivative": 0.0,
                   "location": 0.03,
-                  "value": -0.06
+                  "value": 0.01
                 },
                 {
                   "derivative": 0.0,
@@ -86,9 +86,9 @@
               "coordinate": "guworld:terrain/southern_border/tectonic/noise/continent/ridges_folded",
               "points": [
                 {
-                  "derivative": 0.03,
+                  "derivative": 0.0,
                   "location": 0.025,
-                  "value": -0.075
+                  "value": 0.05
                 },
                 {
                   "derivative": 0.0,

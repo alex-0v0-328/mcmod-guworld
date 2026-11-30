@@ -1,13 +1,15 @@
 package net.alex.guzhenrenworld.waterways;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * 小网格上水系规划的排水各步测试：盆地填到最低出口，比湖深的盆地改作汇点；每个陆地格流向更低邻格；汇流顺流向逐级累加；
+ * 小网格上水系规划的排水各步测试：盆地填到最低出口，比湖深的盆地改作汇点（关汇点时成湖，湖面到出口）；每个陆地格流向更低邻格；汇流顺流向逐级累加；
  * 墙不收汇流，被墙围死的陆地终于最低格的汇点。
  */
 class WaterwaysFloodTest {
@@ -30,6 +32,66 @@ class WaterwaysFloodTest {
         WaterwaysFlood.fill(kind, ground, filled, new int[SIZE * SIZE], SIZE);
         assertEquals(WaterwaysPlan.Kind.SINK, kind[12], "a basin deeper than a lake ends the stream at its floor");
         assertEquals(ground[12], filled[12], 1e-9);
+    }
+
+    @Test
+    void withoutSinksADeepBasinFillsToItsRimAndBecomesALake() {
+        WaterwaysPlan.Kind[] kind = border(SIZE, WaterwaysPlan.Kind.EDGE);
+        float[] ground = new float[SIZE * SIZE];
+        Arrays.fill(ground, 10F);
+        ground[12] = 10F - (float) Waterways.LAKE_DEPTH - 1F;
+        ground[13] = 9F;
+        double[] filled = new double[SIZE * SIZE];
+        WaterwaysFlood.fill(kind, ground, filled, new int[SIZE * SIZE], SIZE, false);
+        assertEquals(WaterwaysPlan.Kind.LAND, kind[12], "no sink without sinks");
+        List<Double> spills = new ArrayList<>();
+        int[] lake = WaterwaysFlood.getLakes(kind, ground, filled, SIZE, spills);
+        assertEquals(1, spills.size());
+        assertEquals(0, lake[12], "the deep floor is the lake");
+        assertEquals(-1, lake[13], "a cell only 1 block below the rim stays out of the core");
+        assertEquals(10.0, spills.getFirst(), 1e-3, "the lake fills to its rim");
+    }
+
+    @Test
+    void aLakeDeeperThanTheCapIsBreachedAtItsOutletUnlessTheCutIsTooDeep() {
+        assertEquals(1, breach(100F)[0], "a 16-block cut through the rim is breached");
+        assertEquals(1, breach(100F + (float) Waterways.BREACH_CUT)[1], "a rim that needs a deeper cut stays");
+    }
+
+    private static int[] breach(float rim) {
+        int size = 7;
+        int count = size * size;
+        WaterwaysPlan.Kind[] kind = border(size, WaterwaysPlan.Kind.EDGE);
+        float[] ground = new float[count];
+        Arrays.fill(ground, rim);
+        int floor = 3 * size + 3;
+        ground[floor] = 60F;
+        double[] filled = new double[count];
+        int[] order = new int[count];
+        WaterwaysFlood.fill(kind, ground, filled, order, size, false);
+        int[] x = grid(size, true);
+        int[] z = grid(size, false);
+        int[] receiver = WaterwaysFlood.getReceivers(kind, filled, x, z, size);
+        List<Double> spills = new ArrayList<>();
+        int[] lake = WaterwaysFlood.getLakes(kind, ground, filled, size, spills);
+        int[] result = WaterwaysFlood.breach(kind, ground, receiver, lake, spills, x, z);
+        if (result[0] == 0) return result;
+        WaterwaysFlood.fill(kind, ground, filled, order, size, false);
+        assertEquals(60F + Waterways.LAKE_MAX_DEPTH, filled[floor], 0.01, "the breached lake is capped");
+        return result;
+    }
+
+    @Test
+    void aBasinNoDeeperThanALakeIsNoLake() {
+        WaterwaysPlan.Kind[] kind = border(SIZE, WaterwaysPlan.Kind.EDGE);
+        float[] ground = new float[SIZE * SIZE];
+        Arrays.fill(ground, 10F);
+        ground[12] = 10F - (float) Waterways.LAKE_DEPTH;
+        double[] filled = new double[SIZE * SIZE];
+        WaterwaysFlood.fill(kind, ground, filled, new int[SIZE * SIZE], SIZE, false);
+        List<Double> spills = new ArrayList<>();
+        WaterwaysFlood.getLakes(kind, ground, filled, SIZE, spills);
+        assertTrue(spills.isEmpty(), "a " + Waterways.LAKE_DEPTH + "-block basin is cut through instead");
     }
 
     @Test

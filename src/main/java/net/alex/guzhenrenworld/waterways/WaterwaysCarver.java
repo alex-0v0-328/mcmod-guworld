@@ -22,7 +22,7 @@ import org.slf4j.Logger;
  * 单个域维度实例（绑定一个 {@link RandomState}）的水系河槽雕刻器。
  * <ul>
  *   <li>内部延迟持有 {@link WaterwaysIndex}：{@link #getSurface} 计算单列刻河后的目标地表高度供
- *       {@link WaterwaysDensity} 削低地形，{@link #getChannel}、{@link #getShoal} 与 {@link #getBed} 查询单列的河道水位、河底、内弯滩与河床方块供
+ *       {@link WaterwaysDensity} 削低地形，{@link #getChannel}、{@link #getShoal}、{@link #getLake} 与 {@link #getBed} 查询单列的河道水位、河底、内弯滩、湖水位与河床方块供
  *       {@link WaterwaysFeature} 铺床注水。</li>
  *   <li>水系索引仅构建一次，可由维度加载时的 {@link #prefetch} 提前触发，或由首个查询的列按需触发；构建任务（
  *       {@link WaterwaysBuild}）排进全局单线程低优先级队列（{@link WaterwaysQueue#SHARED}），一次只建一个维度，规划与
@@ -129,6 +129,27 @@ public final class WaterwaysCarver {
         if (bucket < 0) return Double.NaN;
         return index.getShoal(bucket, x + Waterways.getMeanderX(meander, x, z),
                 z + Waterways.getMeanderZ(meander, x, z));
+    }
+
+    public double getLake(int x, int z) {
+        if (isKeptOut(x, z)) return Double.NaN;
+        return getIndex().getLake(x, z);
+    }
+
+    public double getPan(int x, int z) {
+        WaterwaysIndex index = getIndex();
+        int bucket = index.getBucket(x, z);
+        if (bucket < 0) return Double.NaN;
+        return index.getPan(bucket, x + Waterways.getMeanderX(meander, x, z),
+                z + Waterways.getMeanderZ(meander, x, z));
+    }
+
+    public BlockState getPanBed(int x, int z) {
+        return Waterways.getPanBed(meander, x, z);
+    }
+
+    public BlockState getLakeBed(int x, int z, int depth) {
+        return Waterways.getLakeBed(region.bed(), meander, x, z, depth);
     }
 
     private boolean isKeptOut(int x, int z) {

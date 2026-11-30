@@ -14,6 +14,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import javax.imageio.ImageIO;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandFoxImmortal;
@@ -43,9 +45,12 @@ import org.slf4j.Logger;
  *   <li>四域与狐仙福地各经 {@link RegionProbe}（种子 12345）建一次规划，记建图耗时，水、出口、边缘与墙格占比；再由规划
  *       整形并建索引（{@link WaterwaysIndex#of}），记耗时与线段数。</li>
  *   <li>{@link #THRESHOLDS} 各汇流阈值（按 16 格网格计，粗网格按面积换算）记河段格数与总长、河道刻去的区域占比、每侧
- *       {@code max(5, 2w)} 格岸带碰到的占比、湖中河段格数及最深者、溪流终止的汇点数。</li>
- *   <li>写 {@code <region>.png}（1024 像素对应全区边长）：地面晕渲，水蓝，出口青（干旱区域土黄），墙灰，
+ *       {@code max(5, 2w)} 格岸带碰到的占比、湖中河段格数及最深者、溪流终止的汇点数；另记湖数、湖面积、最大湖与湖深（水面减规划地面）、破口与留作深湖的个数、区域成河阈值下的汇点数与干盘数；有禁区的记禁区中心（荡魂山山心）。</li>
+ *   <li>写 {@code <region>.png}（1024 像素对应全区边长）：地面晕渲，水蓝，出口青（干旱区域土黄），墙灰，湖浅蓝，
  *       区域成河阈值（{@link Waterways.Region#minCatchment()}）的溪流画成随宽度加粗的线，穿过深于 1 格的湖处品红点，终止的汇点橙点。</li>
+ *   <li>写 {@code <region>-fall.png}：水位降得最陡的线段前后各至多 {@value #FALL_SEGMENTS} 段的纵剖面，每格
+ *       {@value #FALL_PIXELS} 像素；褐为刻前地面，蓝为现行水位（站间线性），红为瀑布方案（守住上游水位直到地面低下去，
+ *       再贴地面落下，不低于现行水位）。</li>
  * </ul>
  */
 
@@ -57,6 +62,9 @@ public final class WaterwaysPlanMaps {
     private static final int[] THRESHOLDS = {32, 64, 128, 256};
     private static final int IMAGE = 1024;
     private static final double DEEP = 1.0;
+    private static final int FALL_SEGMENTS = 12;
+    private static final int FALL_PIXELS = 4;
+    private static final int FALL_STRIDE = 4;
     private static final List<ResourceKey<LevelStem>> STEMS = List.of(SouthernBorder.REGION.levelStem(),
             WesternDesert.REGION.levelStem(), EasternSea.REGION.levelStem(), NorthernPlains.REGION.levelStem(),
             BlissfulLandFoxImmortal.LEVEL_STEM);
@@ -81,14 +89,22 @@ public final class WaterwaysPlanMaps {
             WaterwaysPlan plan = WaterwaysPlanner.plan(region, probe.getGenerator(), probe.getRandomState(),
                     RegionProbe.SEED);
             double seconds = (System.nanoTime() - started) / 1e9;
-            LOGGER.info("waterways plan {}: {} s, sea level {}, {}\n  {}", region.name(), "%.1f".formatted(seconds),
-                    plan.seaLevel(), kinds(plan), String.join("\n  ", thresholds(plan)));
+            LOGGER.info("waterways plan {}: {} s, sea level {}, {}\n  {}\n  {}", region.name(),
+                    "%.1f".formatted(seconds), plan.seaLevel(), kinds(plan), lakes(plan),
+                    String.join("\n  ", thresholds(plan)));
             long shaping = System.nanoTime();
-            WaterwaysIndex index = WaterwaysIndex.of(plan, new GroundHeights(probe.getRouter(), Region.MIN_Y,
-                    Region.MIN_Y + Region.HEIGHT), probe.getRandomState().getOrCreateNoise(Waterways.MEANDER_NOISE));
-            LOGGER.info("waterways index {}: {} s, {} segments", region.name(),
-                    "%.1f".formatted((System.nanoTime() - shaping) / 1e9), index.segments());
+            GroundHeights ground = new GroundHeights(probe.getRouter(), Region.MIN_Y, Region.MIN_Y + Region.HEIGHT);
+            WaterwaysIndex index = WaterwaysIndex.of(plan, ground,
+                    probe.getRandomState().getOrCreateNoise(Waterways.MEANDER_NOISE));
+            LOGGER.info("waterways index {}: {} s, {} segments, {} lake cells", region.name(),
+                    "%.1f".formatted((System.nanoTime() - shaping) / 1e9), index.segments(), index.lakeCells());
             write(plan, directory.resolve(region.name() + ".png"));
+            fall(region.name(), plan.seaLevel(), index, ground, directory.resolve(region.name() + "-fall.png"));
+            if (region.keepOut() > 0) {
+                LOGGER.info("waterways keep-out {}: centre {}", region.name(),
+                        Waterways.getKeepOutCentre(probe.getGenerator(), probe.getRandomState()).toShortString());
+            }
+            LOGGER.info("waterways pans {}: {}", region.name(), index.pans());
         }
         helper.succeed();
     }
@@ -103,6 +119,113 @@ public final class WaterwaysPlanMaps {
             parts.add("%s %.1f%%".formatted(kind.name().toLowerCase(), 100.0 * counts[kind.ordinal()] / plan.count()));
         }
         return String.join(", ", parts);
+    }
+
+    private static void fall(String name, int sea, WaterwaysIndex index, GroundHeights ground, Path file) {
+        int steepest = -1;
+        double best = 0;
+        for (int segment = 0; segment < index.segments(); segment++) {
+            double length = Math.hypot(index.x1(segment) - index.x0(segment), index.z1(segment) - index.z0(segment));
+            if (length < 1 || index.level(segment, 1) <= sea + 1) continue;
+            double grade = (index.level(segment, 0) - index.level(segment, 1)) / length;
+            if (grade > best) {
+                best = grade;
+                steepest = segment;
+            }
+        }
+        if (steepest < 0) return;
+        int first = steepest;
+        int last = steepest;
+        while (first > 0 && steepest - first < FALL_SEGMENTS && joins(index, first - 1)) first--;
+        while (last < index.segments() - 1 && last - steepest < FALL_SEGMENTS && joins(index, last)) last++;
+        List<double[]> line = new ArrayList<>();
+        for (int segment = first; segment <= last; segment++) {
+            double length = Math.hypot(index.x1(segment) - index.x0(segment), index.z1(segment) - index.z0(segment));
+            for (double walked = 0; walked < length; walked += 1) {
+                double share = walked / length;
+                double x = index.x0(segment) + share * (index.x1(segment) - index.x0(segment));
+                double z = index.z0(segment) + share * (index.z1(segment) - index.z0(segment));
+                double level = index.level(segment, 0) + share * (index.level(segment, 1) - index.level(segment, 0));
+                line.add(new double[] {x, z, level, ground.sample((int) Math.floor(x), (int) Math.floor(z),
+                        (int) Math.round(level))});
+            }
+        }
+        int count = line.size();
+        double[] held = new double[count];
+        double lowest = Double.POSITIVE_INFINITY;
+        for (int point = 0; point < count; point++) {
+            lowest = Math.min(lowest, line.get(point)[3] - Waterways.INCISION);
+            held[point] = Math.max(line.get(point)[2], Math.min(lowest, line.get(0)[2]));
+        }
+        double top = Double.NEGATIVE_INFINITY;
+        double bottom = Double.POSITIVE_INFINITY;
+        for (double[] point : line) {
+            top = Math.max(top, Math.max(point[2], point[3]));
+            bottom = Math.min(bottom, Math.min(point[2], point[3]));
+        }
+        int height = (int) Math.ceil(top - bottom) + 8;
+        BufferedImage image = new BufferedImage(count * FALL_PIXELS, height * FALL_PIXELS, BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = image.createGraphics();
+        graphics.setColor(Color.WHITE);
+        graphics.fillRect(0, 0, image.getWidth(), image.getHeight());
+        double base = top + 4;
+        for (int point = 0; point < count; point++) {
+            int px = point * FALL_PIXELS;
+            graphics.setColor(new Color(150, 120, 90));
+            int groundY = (int) ((base - line.get(point)[3]) * FALL_PIXELS);
+            graphics.fillRect(px, groundY, FALL_PIXELS, image.getHeight() - groundY);
+            graphics.setColor(new Color(40, 90, 220));
+            graphics.fillRect(px, (int) ((base - line.get(point)[2]) * FALL_PIXELS), FALL_PIXELS, 2);
+            graphics.setColor(new Color(230, 60, 40));
+            graphics.fillRect(px, (int) ((base - held[point]) * FALL_PIXELS) - 2, FALL_PIXELS, 2);
+        }
+        graphics.dispose();
+        try {
+            Files.createDirectories(file.getParent());
+            ImageIO.write(image, "png", file.toFile());
+        } catch (IOException exception) {
+            throw new UncheckedIOException("cannot write " + file, exception);
+        }
+        StringBuilder levels = new StringBuilder();
+        for (int point = 0; point < count; point += FALL_STRIDE) {
+            levels.append(" %.0f/%.1f/%.1f".formatted(line.get(point)[3], line.get(point)[2], held[point]));
+        }
+        LOGGER.info("waterways fall {}: steepest segment {} at x {} z {}, {} per block over {} blocks; every {} "
+                        + "blocks ground/level now/level held:{}", name, steepest, "%.0f".formatted(line.get(0)[0]),
+                "%.0f".formatted(line.get(0)[1]), "%.2f".formatted(best), count, FALL_STRIDE, levels);
+    }
+
+    private static boolean joins(WaterwaysIndex index, int segment) {
+        return index.x1(segment) == index.x0(segment + 1) && index.z1(segment) == index.z0(segment + 1);
+    }
+
+    private static String lakes(WaterwaysPlan plan) {
+        Map<Integer, double[]> lakes = new TreeMap<>();
+        int footprint = 0;
+        for (int cell = 0; cell < plan.count(); cell++) {
+            if (!Float.isNaN(plan.lakeLevel(cell))) footprint++;
+            int lake = plan.lake(cell);
+            if (lake < 0) continue;
+            double[] stats = lakes.computeIfAbsent(lake, key -> new double[3]);
+            double depth = plan.lakeLevel(cell) + Waterways.INCISION - plan.ground(cell);
+            stats[0]++;
+            stats[1] = Math.max(stats[1], depth);
+            stats[2] += depth;
+        }
+        double area = plan.region().cell() * plan.region().cell() / 1e6;
+        double cells = lakes.values().stream().mapToDouble(stats -> stats[0]).sum();
+        double largest = lakes.values().stream().mapToDouble(stats -> stats[0]).max().orElse(0);
+        double deepest = lakes.values().stream().mapToDouble(stats -> stats[1]).max().orElse(0);
+        double depthSum = lakes.values().stream().mapToDouble(stats -> stats[2]).sum();
+        int threshold = plan.region().minCatchment();
+        int sinks = 0;
+        for (int cell = 0; cell < plan.count(); cell++) {
+            if (plan.kind(cell) == WaterwaysPlan.Kind.SINK && plan.catchment(cell) >= threshold) sinks++;
+        }
+        return ("lakes %d, area %.2f km2 (largest %.3f km2), footprint cells %d, depth max %.0f mean %.1f, breached %d, "
+                + "kept deep %d; threshold %d, sinks there %d").formatted(lakes.size(), cells * area, largest * area,
+                footprint, deepest, cells > 0 ? depthSum / cells : 0.0, plan.breached(), plan.deepLakes(), threshold,
+                sinks);
     }
 
     private static List<String> thresholds(WaterwaysPlan plan) {
@@ -144,6 +267,13 @@ public final class WaterwaysPlanMaps {
         for (int py = 0; py < IMAGE; py++) {
             for (int px = 0; px < IMAGE; px++) {
                 image.setRGB(px, py, ground(plan, py * size / IMAGE * size + px * size / IMAGE, dry));
+            }
+        }
+        for (int py = 0; py < IMAGE; py++) {
+            for (int px = 0; px < IMAGE; px++) {
+                if (plan.lake(py * size / IMAGE * size + px * size / IMAGE) >= 0) {
+                    image.setRGB(px, py, new Color(90, 190, 230).getRGB());
+                }
             }
         }
         Graphics2D graphics = image.createGraphics();

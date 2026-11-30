@@ -13,6 +13,9 @@ package net.alex.guzhenrenworld.waterways;
  *   <li>填洼后高度满足 {@code filled >= ground} 且沿流向严格递减，保证任意陆地格顺流而下必然到达排水终点；
  *       {@code filled > ground}的区域对应深度不超过 {@link Waterways#LAKE_DEPTH} 的浅湖，而溪流线段仅从汇流达标的
  *       {@link Kind#LAND} 或{@link Kind#EDGE} 格发出。</li>
+ *   <li>湖（非干旱域）：{@link #lake} 为湖心格的湖编号（不成河），{@link #lakeLevel} 为湖区格（湖心加外圈一格陆地）的
+ *       水位，同溪流水位的约定（顶层水块 {@code ceil(level) - 1}）；{@link #breached} 与 {@link #deepLakes} 记破口的湖与破不了留作深湖的个数。</li>
+ *   <li>干盘（干旱域）：汇流达标的汇点格（{@link Kind#SINK}）由 {@link WaterwaysIndex} 做成干涸浅盘。</li>
  * </ul>
  */
 
@@ -29,9 +32,18 @@ public final class WaterwaysPlan {
     private final int[] receiver;
     private final int[] catchment;
     private final Kind[] kind;
+    private final int[] lake;
+    private final float[] lakeLevel;
+    private final int[] breaches;
 
     WaterwaysPlan(Waterways.Region region, int seaLevel, long seed, int[] x, int[] z, float[] ground,
             double[] filled, int[] receiver, int[] catchment, Kind[] kind) {
+        this(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind, null, null, new int[2]);
+    }
+
+    WaterwaysPlan(Waterways.Region region, int seaLevel, long seed, int[] x, int[] z, float[] ground,
+            double[] filled, int[] receiver, int[] catchment, Kind[] kind, int[] lake, float[] lakeLevel,
+            int[] breaches) {
         this.region = region;
         this.size = region.cells();
         this.seaLevel = seaLevel;
@@ -43,6 +55,17 @@ public final class WaterwaysPlan {
         this.receiver = receiver;
         this.catchment = catchment;
         this.kind = kind;
+        this.lake = lake;
+        this.lakeLevel = lakeLevel;
+        this.breaches = breaches;
+    }
+
+    public int breached() {
+        return breaches[0];
+    }
+
+    public int deepLakes() {
+        return breaches[1];
     }
 
     public Waterways.Region region() {
@@ -98,12 +121,20 @@ public final class WaterwaysPlan {
     }
 
     public boolean isStream(int cell, int minCatchment) {
-        return catchment[cell] >= minCatchment && (kind[cell] == Kind.LAND || kind[cell] == Kind.EDGE);
+        return catchment[cell] >= minCatchment && (kind[cell] == Kind.LAND || kind[cell] == Kind.EDGE)
+                && lake(cell) < 0;
     }
 
     public double width(int cell, int minCatchment) {
-        return Math.min(Waterways.MAX_WIDTH,
-                Waterways.WIDTH_SCALE * Math.sqrt(catchment[cell] / (double) minCatchment));
+        return Waterways.getWidth(catchment[cell] / (double) minCatchment);
+    }
+
+    public int lake(int cell) {
+        return lake == null ? -1 : lake[cell];
+    }
+
+    public float lakeLevel(int cell) {
+        return lakeLevel == null ? Float.NaN : lakeLevel[cell];
     }
 
     public double length(int cell) {

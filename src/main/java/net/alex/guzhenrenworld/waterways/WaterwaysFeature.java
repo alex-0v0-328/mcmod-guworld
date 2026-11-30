@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 为单个区块的水系河槽注入水体并铺设河床材质的地物实现（{@code guworld:waterways}）。
@@ -26,7 +27,7 @@ import net.neoforged.neoforge.common.Tags;
  *   <li>挂载在首个装饰阶段 {@code RAW_GENERATION}（表层规则执行完毕后、任何湖泊与植被装饰之前），每个区块执行一次；若当
  *       前维度未挂载 {@link WaterwaysCarver} 则直接跳过。</li>
  *   <li>对命中河道的水平列（{@link WaterwaysCarver#getChannel}），从目标水面顶层水块（{@code ceil(level) - 1}）向下穿过
- *       至多{@link #WATER_CAP} 格开放方块（空气，或无碰撞、无流体且无方块实体的植物）寻找河底。</li>
+ *       至多 {@link #WATER_CAP} 格开放方块（空气，或无碰撞、无流体且无方块实体的植物）寻找河底。</li>
  *   <li>探测到的底面必须不低于理论刻河河底以下 1 格，若下方为深坑、洞穴或悬崖断层则整列跳过，交由相邻河道列的水体自然漫
  *       入。</li>
  *   <li>若河底方块为可替换实心方块（非矿石、非方块实体）且其下方能托住重力方块，则将其替换为本域配置的河床方块（
@@ -39,6 +40,14 @@ import net.neoforged.neoforge.common.Tags;
  *   <li>垫岸：顶层水块四邻里河道外的列，若该格开放而下一格是可替换实心方块（岸恰好矮一格），就把下一格的方块照样垫上
  *       一格。水面每降一格的台阶处，岸是按它自己那一截的水位削的，比上游紧邻的水块低一格，不垫水就从侧面漏出河道；
  *       矮两格以上的不垫，照旧流下去（崖边）。⚠ 会写到相邻区块的列，只能在可写邻区块的地物阶段里调用。</li>
+ *   <li>石槛：宽至少 {@link Waterways#WEIR_WIDTH} 格的有水河道列，四邻里有更高一到 {@value #WEIR_RISE} 格的有水河道、
+ *       又没有更低的（不是连续跌水）时，不放水，从底上垫河床方块到上游顶层水块的高度：宽河水面每降一格的台阶面挨着
+ *       石槛而不露空，连降几格的陡段照旧跌水。河道查询按区块外扩一格算一次（{@link Channels}），放水、石槛与垫岸共用。</li>
+ *   <li>湖：不在河道内的湖区列（{@link WaterwaysCarver#getLake}）从湖面顶层水块向下穿过开放方块（至多
+ *       {@value #LAKE_CAP} 格）放水，底按水深分带换材质（借鉴福地湖岸的分带：贴水一格沙、三格内本域河床、更深黏土夹砾石，
+ *       {@link Waterways#getLakeBed}）；湖面那一格已是实地的岸列，顶面在水面或高一格处铺沙滩。</li>
+ *   <li>干盘：干旱域汇点盘内（{@link WaterwaysCarver#getPan}）的列，盘底上下 {@value #PAN_REACH} 格内的顶面换沙夹黏土
+ *       （{@link Waterways#getPanBed}），不放水。</li>
  *   <li>新放置或充当底面的水源方块若水平四邻接存在开放方块（如顺流而下的河道台阶），会立即调度一次水流体刻，使区块加载
  *       后水流自然衔接。</li>
  * </ul>
@@ -47,7 +56,11 @@ import net.neoforged.neoforge.common.Tags;
 public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
 
     public static final String ID = "waterways";
-    private static final int WATER_CAP = 6;
+    private static final int WATER_CAP = 8;
+    private static final int LAKE_CAP = 128;
+    private static final int WEIR_RISE = 2;
+    private static final int GRID = 18;
+    private static final int PAN_REACH = 3;
 
     public WaterwaysFeature() {
         super(NoneFeatureConfiguration.CODEC);
@@ -69,9 +82,10 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
     public static List<BlockPos> fill(WaterwaysCarver carver, ChunkPos chunk, BlockGetter level,
             BiConsumer<BlockPos, BlockState> setter) {
         List<BlockPos> water = new ArrayList<>();
+        Channels channels = new Channels(carver, chunk.getMinBlockX() - 1, chunk.getMinBlockZ() - 1);
         for (int x = chunk.getMinBlockX(); x <= chunk.getMaxBlockX(); x++) {
             for (int z = chunk.getMinBlockZ(); z <= chunk.getMaxBlockZ(); z++) {
-                fill(carver, x, z, level, setter, water);
+                fill(carver, channels, x, z, level, setter, water);
             }
         }
         return water;
@@ -89,11 +103,19 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
         return state.isAir() || !state.isSolid() && state.getFluidState().isEmpty() && !state.hasBlockEntity();
     }
 
-    private static void fill(WaterwaysCarver carver, int x, int z, BlockGetter level,
+    private static void fill(WaterwaysCarver carver, Channels channels, int x, int z, BlockGetter level,
             BiConsumer<BlockPos, BlockState> setter, List<BlockPos> water) {
-        WaterwaysIndex.Channel channel = carver.getChannel(x, z);
+        WaterwaysIndex.Channel channel = channels.at(x, z);
         if (channel == null) {
-            paveShoal(carver, x, z, level, setter);
+            double lake = carver.getLake(x, z);
+            double pan = carver.getPan(x, z);
+            if (!Double.isNaN(pan)) {
+                pavePan(carver, x, z, pan, level, setter);
+            } else if (Double.isNaN(lake)) {
+                paveShoal(carver, x, z, level, setter);
+            } else {
+                fillLake(carver, x, z, lake, level, setter, water);
+            }
             return;
         }
         int top = Mth.ceil(channel.level()) - 1;
@@ -102,18 +124,86 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
         while (floor > top - WATER_CAP && isOpen(level.getBlockState(column.setY(floor)))) floor--;
         BlockState bed = level.getBlockState(column.setY(floor));
         if (floor >= top || floor < Mth.ceil(channel.bottom()) - 2 || isOpen(bed)) return;
-        if (isReplaceable(bed) && isOpen(level.getBlockState(column.setY(floor + 1)))
-                && !FallingBlock.isFree(level.getBlockState(column.setY(floor - 1)))) {
+        boolean supported = !FallingBlock.isFree(level.getBlockState(column.setY(floor - 1)));
+        if (isReplaceable(bed) && isOpen(level.getBlockState(column.setY(floor + 1))) && supported) {
             setter.accept(column.setY(floor), channel.shoal() ? Blocks.SAND.defaultBlockState() : carver.getBed(x, z));
         }
         if (!channel.wet()) return;
+        int weir = getWeir(channels, x, z, channel, top);
+        if (weir > top && bed.getFluidState().isEmpty() && supported) {
+            for (int y = floor + 1; y <= weir; y++) {
+                setter.accept(column.setY(y).immutable(), carver.getBed(x, z));
+            }
+            return;
+        }
         if (bed.getFluidState().is(FluidTags.WATER)) water.add(column.setY(floor).immutable());
         for (int y = floor + 1; y <= top; y++) {
             BlockPos source = column.setY(y).immutable();
             setter.accept(source, Blocks.WATER.defaultBlockState());
             water.add(source);
         }
-        raiseBanks(carver, column.setY(top).immutable(), level, setter);
+        raiseBanks(channels, column.setY(top).immutable(), level, setter);
+    }
+
+    private static int getWeir(Channels channels, int x, int z, WaterwaysIndex.Channel channel, int top) {
+        if (channel.width() < Waterways.WEIR_WIDTH) return Integer.MIN_VALUE;
+        int upper = Integer.MIN_VALUE;
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            WaterwaysIndex.Channel next = channels.at(x + direction.getStepX(), z + direction.getStepZ());
+            if (next == null || !next.wet()) continue;
+            int nextTop = Mth.ceil(next.level()) - 1;
+            if (nextTop < top) return Integer.MIN_VALUE;
+            upper = Math.max(upper, nextTop);
+        }
+        return upper > top && upper <= top + WEIR_RISE ? upper : Integer.MIN_VALUE;
+    }
+
+    private static void fillLake(WaterwaysCarver carver, int x, int z, double lake, BlockGetter level,
+            BiConsumer<BlockPos, BlockState> setter, List<BlockPos> water) {
+        int top = Mth.ceil(lake) - 1;
+        BlockPos.MutableBlockPos column = new BlockPos.MutableBlockPos(x, top, z);
+        BlockState surface = level.getBlockState(column);
+        if (!isOpen(surface)) {
+            if (surface.getFluidState().isEmpty()) paveBeach(column, top, level, setter);
+            return;
+        }
+        int floor = top;
+        while (floor > top - LAKE_CAP && isOpen(level.getBlockState(column.setY(floor)))) floor--;
+        BlockState bed = level.getBlockState(column.setY(floor));
+        if (isOpen(bed)) return;
+        if (bed.getFluidState().is(FluidTags.WATER)) {
+            water.add(column.setY(floor).immutable());
+        } else if (isReplaceable(bed) && !FallingBlock.isFree(level.getBlockState(column.setY(floor - 1)))) {
+            setter.accept(column.setY(floor).immutable(), carver.getLakeBed(x, z, top - floor));
+        }
+        for (int y = floor + 1; y <= top; y++) {
+            BlockPos source = column.setY(y).immutable();
+            setter.accept(source, Blocks.WATER.defaultBlockState());
+            water.add(source);
+        }
+    }
+
+    private static void pavePan(WaterwaysCarver carver, int x, int z, double pan, BlockGetter level,
+            BiConsumer<BlockPos, BlockState> setter) {
+        BlockPos.MutableBlockPos column = new BlockPos.MutableBlockPos(x, Mth.ceil(pan) + PAN_REACH, z);
+        while (column.getY() > pan - PAN_REACH && isOpen(level.getBlockState(column))) column.move(0, -1, 0);
+        BlockState top = level.getBlockState(column);
+        if (!isReplaceable(top) || !isOpen(level.getBlockState(column.above()))
+                || FallingBlock.isFree(level.getBlockState(column.below()))) {
+            return;
+        }
+        setter.accept(column.immutable(), carver.getPanBed(x, z));
+    }
+
+    private static void paveBeach(BlockPos.MutableBlockPos column, int top, BlockGetter level,
+            BiConsumer<BlockPos, BlockState> setter) {
+        for (int y = top; y <= top + 1; y++) {
+            BlockState state = level.getBlockState(column.setY(y));
+            if (!isReplaceable(state) || !isOpen(level.getBlockState(column.setY(y + 1)))) continue;
+            if (FallingBlock.isFree(level.getBlockState(column.setY(y - 1)))) return;
+            setter.accept(column.setY(y).immutable(), Blocks.SAND.defaultBlockState());
+            return;
+        }
     }
 
     private static void paveShoal(WaterwaysCarver carver, int x, int z, BlockGetter level,
@@ -135,13 +225,13 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
         setter.accept(top, Blocks.SAND.defaultBlockState());
     }
 
-    private static void raiseBanks(WaterwaysCarver carver, BlockPos top, BlockGetter level,
+    private static void raiseBanks(Channels channels, BlockPos top, BlockGetter level,
             BiConsumer<BlockPos, BlockState> setter) {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos bank = top.relative(direction);
             if (!isOpen(level.getBlockState(bank))) continue;
             BlockState ground = level.getBlockState(bank.below());
-            if (!isReplaceable(ground) || carver.getChannel(bank.getX(), bank.getZ()) != null) continue;
+            if (!isReplaceable(ground) || channels.at(bank.getX(), bank.getZ()) != null) continue;
             setter.accept(bank, ground);
         }
     }
@@ -150,5 +240,27 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
     private static boolean isReplaceable(BlockState state) {
         return state.getFluidState().isEmpty() && state.isSolid() && !state.hasBlockEntity()
                 && !state.is(Tags.Blocks.ORES);
+    }
+
+    /** 区块及外圈一格的河道查询结果，放水、石槛与垫岸共用，每列只查一次。 */
+    private static final class Channels {
+
+        private final WaterwaysIndex.Channel[] channels = new WaterwaysIndex.Channel[GRID * GRID];
+        private final int minX;
+        private final int minZ;
+
+        private Channels(WaterwaysCarver carver, int minX, int minZ) {
+            this.minX = minX;
+            this.minZ = minZ;
+            for (int dz = 0; dz < GRID; dz++) {
+                for (int dx = 0; dx < GRID; dx++) {
+                    channels[dz * GRID + dx] = carver.getChannel(minX + dx, minZ + dz);
+                }
+            }
+        }
+
+        private WaterwaysIndex.@Nullable Channel at(int x, int z) {
+            return channels[(z - minZ) * GRID + x - minX];
+        }
     }
 }

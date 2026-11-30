@@ -25,6 +25,8 @@ import org.jetbrains.annotations.Nullable;
  *       样映射。</li>
  *   <li>实例仅通过 {@link #of} 与 {@link #withSpires} 构建，构建时通过 {@link #getSources} 校验分组映射并转换为不可变
  *       表；不设尖柱群系的表其 {@code spireBiome} 为 {@code null}。</li>
+ *   <li>河流来源群系（{@link #isRiver}：路径以 {@code river} 结尾）的参数格不进表，RTree 落到同气候的相邻低地群系；
+ *       河全由水系（{@code waterways}）负责，Tectonic 河谷已由 {@link Reshaping#fillValleys} 关掉。</li>
  *   <li>⚠ {@link #getBiome} 遇到未映射的来源群系、或构建时遇到重复映射的来源群系都会直接抛出异常，使新增移植群系在
  *       {@code runData} 阶段显式失败，防止静默漏格。</li>
  * </ul>
@@ -33,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
 public final class BiomeTable {
 
     public static final float SPIRE_EROSION = 0.565F;
+    private static final String RIVER = "river";
 
     private final String region;
     private final Map<ResourceLocation, ResourceKey<Biome>> sources;
@@ -66,9 +69,14 @@ public final class BiomeTable {
     public List<Pair<Climate.ParameterPoint, Holder<Biome>>> getParameters(HolderGetter<Biome> biomes) {
         List<Pair<Climate.ParameterPoint, Holder<Biome>>> parameters = new ArrayList<>();
         for (Map.Entry<Climate.ParameterPoint, ResourceLocation> entry : Ports.getBiomeParameters()) {
+            if (isRiver(entry.getValue())) continue;
             parameters.add(Pair.of(entry.getKey(), biomes.getOrThrow(getBiome(entry.getKey(), entry.getValue()))));
         }
         return parameters;
+    }
+
+    public static boolean isRiver(ResourceLocation source) {
+        return source.getPath().endsWith(RIVER);
     }
 
     private static Map<ResourceLocation, ResourceKey<Biome>> getSources(

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 import net.alex.guzhenrenworld.biome.BiomeName;
+import net.alex.guzhenrenworld.biome.BiomeTable;
 import net.alex.guzhenrenworld.biome.Replicas;
 import net.alex.guzhenrenworld.biome.WildCropClimate;
 import net.minecraft.core.Holder;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
  *   <li>陆地（{@link #LAND}）：名单去掉河流与两种洞穴，元泉与野生知心草按它在福地生成（Alex 定，同四域）。</li>
  *   <li>知心草（{@link #GRASSLAND}）另去掉雪林、冰封山峰：这两个复刻与北原共用，群系标签按群系生效，加进来北原也会挂上；
  *       两者都是雪地，本来就长不出。</li>
+ *   <li>河流与冻河的参数格不进表（{@link BiomeTable#isRiver}），同四域：河全由水系负责。</li>
  *   <li>⚠ 原版预设里每个群系都要在 {@link #SOURCES} 有去处，漏掉的在数据生成时直接报错。</li>
  * </ul>
  */
@@ -160,6 +162,7 @@ public final class BlissfulLandBiomes {
         List<Pair<Climate.ParameterPoint, Holder<Biome>>> parameters = new ArrayList<>();
         for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> entry : MultiNoiseBiomeSourceParameterList.knownPresets()
                 .get(MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD).values()) {
+            if (BiomeTable.isRiver(entry.getSecond().location())) continue;
             ResourceKey<Biome> target = targets.get(entry.getSecond());
             if (target == null) throw new IllegalStateException("no blissful land biome for " + entry.getSecond());
             parameters.add(Pair.of(entry.getFirst(), biomes.getOrThrow(target)));

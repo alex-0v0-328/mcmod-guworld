@@ -69,7 +69,8 @@ import org.slf4j.Logger;
  * 水系刻河前后的可选效果图。
  * <ul>
  *   <li>仅当 GameTest 服务端带 {@code -Dguworld.waterwaysCarve=<directory>} 时单独成批；四域各经 {@link RegionProbe}
- *       （种子 12345）建雕刻器索引，按 128 格扫描挑线段总长最大、与区块对齐的 256 格窗口。</li>
+ *       （种子 12345）建雕刻器索引，按 128 格扫描挑线段总长最大、与区块对齐的 256 格窗口；带 {@code -Dguworld.waterwaysWindows=<区域>:<x>:<z>;…}
+ *       时按给定左上角取窗（对照前后同一处）。</li>
  *   <li>窗口 16×16 区块照 {@link SouthernBorderNoiseBenchmark} 填进 {@link ProtoChunk} 两遍：先由包装原样放过地形，
  *       再在区域 {@link RandomState} 上挂雕刻器；每遍先空跑一排区块。</li>
  *   <li>记建图耗时、全区与窗口线段数、窗口内 {@code OCEAN_FLOOR_WG} 变动列占比及降、升列数（刻河只削，升应为 0）、
@@ -81,9 +82,10 @@ import org.slf4j.Logger;
  *   <li>放水：窗口区块挂雕刻器重填，逐个跑 {@link WaterwaysFeature#fill(WaterwaysCarver, ChunkPos, BlockGetter, java.util.function.BiConsumer)} 并计时；不跑表层规则，故河床替换石头。</li>
  *   <li>记河道列（湿河道分有水、缺水、溢出，溢出指底低于刻河河底而留干；干沟另计）、海平面以上河道外水列、水深、
  *       窗口内海平面及以上侧面挨空格的水块（地物在此排流体刻：台阶、矮岸与溢出；其中空格在河道外的另记，
- *       即漏出河道的）、河床方块直方图。</li>
- *   <li>写 {@code <region>-water.png}：每格 1 像素，地面晕渲，水蓝且越深越暗，干沟沙色，露空水面红，河道外水品红；
- *       另记按宽度分档的线段长度及 3 到 7 格宽的累计长度；只在文件写不出时失败。</li>
+ *       即漏出河道的）、河床方块直方图；有水河道列里无水、顶层水块上一格是实地的记石槛（按方块判，地物改的方块不一定进高度图），湖区列（不在河道内）另记有水列与湖深，不算河道外水；有湖的区域另挑湖区格最多的 256 格窗口再放一次水，
+ *       记同样的数并写 {@code <region>-lake-water.png}。</li>
+ *   <li>写 {@code <region>-water.png}：每格 1 像素，地面晕渲，水蓝且越深越暗，湖水青，干沟沙色，露空水面红，河道外水品红；
+ *       另记按宽度分档的线段长度及 3 到 18 格宽的累计长度；只在文件写不出时失败。</li>
  * </ul>
  */
 
@@ -92,6 +94,7 @@ public final class WaterwaysCarveMaps {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String SWITCH = "guworld.waterwaysCarve";
+    private static final String WINDOWS = "guworld.waterwaysWindows";
     private static final int WINDOW = 256;
     private static final int CHUNKS = WINDOW / 16;
     private static final int BIN = 128;
@@ -105,9 +108,10 @@ public final class WaterwaysCarveMaps {
     private static final int EDGE = HALF + 2;
     private static final int MAX_CUT = 8;
     private static final int BED_LIST = 5;
-    private static final double[] WIDTH_EDGES = {2, 3, 4, 5, 6};
-    private static final double[] WIDTH_STEPS = {3, 4, 5, 6, 7};
-    private static final String[] WIDTH_BINS = {"[1.5,2)", "[2,3)", "[3,4)", "[4,5)", "[5,6)", "[6,7]"};
+    private static final double[] WIDTH_EDGES = {2, 3, 4, 5, 6, 7, 10, 14};
+    private static final double[] WIDTH_STEPS = {3, 4, 5, 6, 7, 10, 14, 18};
+    private static final String[] WIDTH_BINS = {"[1.5,2)", "[2,3)", "[3,4)", "[4,5)", "[5,6)", "[6,7)", "[7,10)",
+            "[10,14)", "[14,18]"};
     private static final List<Stem> STEMS = List.of(
             new Stem(SouthernBorder.REGION.levelStem(), Region.MIN_Y, Region.HEIGHT),
             new Stem(WesternDesert.REGION.levelStem(), Region.MIN_Y, Region.HEIGHT),
@@ -139,7 +143,7 @@ public final class WaterwaysCarveMaps {
             long started = System.nanoTime();
             WaterwaysIndex index = carver.getIndex();
             double seconds = (System.nanoTime() - started) / 1e9;
-            Window window = pick(region, index);
+            Window window = pick(region, index, System.getProperty(WINDOWS, ""));
             //endregion
 
             //region Fill [填充]
@@ -212,15 +216,17 @@ public final class WaterwaysCarveMaps {
             //endregion
 
             //region Water [水体]
-            water(terrain, carver, window, directory);
+            widths(region.name(), index);
+            water(terrain, carver, window, directory, region.name());
+            Window lakes = pickLakes(region, carver);
+            if (lakes != null) water(terrain, carver, lakes, directory, region.name() + "-lake");
             //endregion
         }
         helper.succeed();
     }
 
-    private static void water(Terrain terrain, WaterwaysCarver carver, Window window, Path directory) {
-        String name = carver.region().name();
-        widths(name, carver.getIndex());
+    private static void water(Terrain terrain, WaterwaysCarver carver, Window window, Path directory,
+            String name) {
         int chunkX = window.x() >> 4;
         int chunkZ = window.z() >> 4;
         ProtoChunk[] chunks = new ProtoChunk[CHUNKS * CHUNKS];
@@ -249,6 +255,12 @@ public final class WaterwaysCarveMaps {
         boolean[] stray = new boolean[columns];
         boolean[] dryBed = new boolean[columns];
         Map<String, Integer> beds = new HashMap<>();
+        boolean[] lakeColumn = new boolean[columns];
+        int lakes = 0;
+        int lakeWater = 0;
+        int lakeDeepest = 0;
+        long lakeDepthSum = 0;
+        int weirs = 0;
         int channels = 0;
         int wet = 0;
         int missing = 0;
@@ -284,7 +296,15 @@ public final class WaterwaysCarveMaps {
                 }
                 WaterwaysIndex.Channel channel = carver.getChannel(wx, wz);
                 if (channel == null) {
-                    if (depth > 0 && top >= sea) {
+                    if (!Double.isNaN(carver.getLake(wx, wz))) {
+                        lakes++;
+                        lakeColumn[column] = true;
+                        if (depth > 0) {
+                            lakeWater++;
+                            lakeDepthSum += depth;
+                            lakeDeepest = Math.max(lakeDeepest, depth);
+                        }
+                    } else if (depth > 0 && top >= sea) {
                         strays++;
                         stray[column] = true;
                     }
@@ -300,7 +320,10 @@ public final class WaterwaysCarveMaps {
                     continue;
                 }
                 wet++;
-                if (depth == 0 && bed < Mth.ceil(channel.bottom()) - 2) {
+                BlockState lip = blocks.getBlockState(new BlockPos(wx, Mth.ceil(channel.level()), wz));
+                if (depth == 0 && !WaterwaysFeature.isOpen(lip) && lip.getFluidState().isEmpty()) {
+                    weirs++;
+                } else if (depth == 0 && bed < Mth.ceil(channel.bottom()) - 2) {
                     spilled++;
                 } else if (depth == 0) {
                     missing++;
@@ -317,10 +340,13 @@ public final class WaterwaysCarveMaps {
                 .limit(BED_LIST).map(entry -> entry.getKey() + "=" + entry.getValue())
                 .collect(Collectors.joining(", ", "{", "}"));
         LOGGER.info("waterways water {}: window x {} z {}, fill {} ms per chunk, channel {}, wet {} (missing {}, "
-                        + "spilled {}), dry {}, stray {}, depth max {} mean {}, open {} ({} past the bank), beds {}",
+                        + "spilled {}, weirs {}), dry {}, stray {}, depth max {} mean {}, open {} ({} past the bank), "
+                        + "lake columns {} (water {}, depth max {} mean {}), beds {}",
                 name, window.x(),
-                window.z(), "%.2f".formatted(millis), channels, wet, missing, spilled, dry, strays, deepest,
-                "%.2f".formatted(watered > 0 ? (double) depthSum / watered : 0.0), uncontained, leaks, histogram);
+                window.z(), "%.2f".formatted(millis), channels, wet, missing, spilled, weirs, dry, strays, deepest,
+                "%.2f".formatted(watered > 0 ? (double) depthSum / watered : 0.0), uncontained, leaks, lakes,
+                lakeWater, lakeDeepest, "%.2f".formatted(lakeWater > 0 ? (double) lakeDepthSum / lakeWater : 0.0),
+                histogram);
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
         for (int i = 0; i < columns; i++) {
@@ -337,6 +363,9 @@ public final class WaterwaysCarveMaps {
                     rgb = Color.RED.getRGB();
                 } else if (stray[column]) {
                     rgb = Color.MAGENTA.getRGB();
+                } else if (depths[column] > 0 && lakeColumn[column]) {
+                    double factor = Math.clamp(1 - depths[column] * 0.06, 0.35, 1.0);
+                    rgb = new Color((int) (30 * factor), (int) (150 * factor), (int) (190 * factor)).getRGB();
                 } else if (depths[column] > 0) {
                     double factor = Math.clamp(1 - depths[column] * 0.12, 0.35, 1.0);
                     rgb = new Color((int) (40 * factor), (int) (90 * factor), (int) (200 * factor)).getRGB();
@@ -389,9 +418,52 @@ public final class WaterwaysCarveMaps {
                 "%.2f".formatted(total / 1000), text);
     }
 
-    private static Window pick(Waterways.Region region, WaterwaysIndex index) {
+    private static @Nullable Window pickLakes(Waterways.Region region, WaterwaysCarver carver) {
+        int origin = region.origin();
+        int bins = (int) (region.borderSize() / BIN);
+        int[] lakes = new int[bins * bins];
+        for (int bz = 0; bz < bins; bz++) {
+            for (int bx = 0; bx < bins; bx++) {
+                for (int z = 0; z < BIN; z += region.cell()) {
+                    for (int x = 0; x < BIN; x += region.cell()) {
+                        if (!Double.isNaN(carver.getLake(origin + bx * BIN + x, origin + bz * BIN + z))) {
+                            lakes[bz * bins + bx]++;
+                        }
+                    }
+                }
+            }
+        }
+        int side = WINDOW / BIN;
+        int best = 0;
+        int bestX = 0;
+        int bestZ = 0;
+        for (int bz = 0; bz <= bins - side; bz++) {
+            for (int bx = 0; bx <= bins - side; bx++) {
+                int sum = 0;
+                for (int dz = 0; dz < side; dz++) {
+                    for (int dx = 0; dx < side; dx++) {
+                        sum += lakes[(bz + dz) * bins + bx + dx];
+                    }
+                }
+                if (sum > best) {
+                    best = sum;
+                    bestX = bx;
+                    bestZ = bz;
+                }
+            }
+        }
+        return best == 0 ? null : window(carver.getIndex(), origin + bestX * BIN, origin + bestZ * BIN);
+    }
+
+    private static Window pick(Waterways.Region region, WaterwaysIndex index, String pinned) {
         int bins = (int) (region.borderSize() / BIN);
         int origin = region.origin();
+        for (String entry : pinned.split(";")) {
+            String[] parts = entry.split(":");
+            if (parts.length == 3 && parts[0].equals(region.name())) {
+                return window(index, Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+            }
+        }
         double[] lengths = new double[bins * bins];
         for (int s = 0; s < index.segments(); s++) {
             int bx = Math.clamp((long) Math.floor((midX(index, s) - origin) / BIN), 0, bins - 1);
@@ -417,8 +489,10 @@ public final class WaterwaysCarveMaps {
                 }
             }
         }
-        int x = origin + bestX * BIN;
-        int z = origin + bestZ * BIN;
+        return window(index, origin + bestX * BIN, origin + bestZ * BIN);
+    }
+
+    private static Window window(WaterwaysIndex index, int x, int z) {
         int inside = 0;
         double length = 0;
         for (int s = 0; s < index.segments(); s++) {

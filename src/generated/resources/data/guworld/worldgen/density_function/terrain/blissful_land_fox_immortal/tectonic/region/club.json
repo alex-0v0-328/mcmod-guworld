@@ -144,9 +144,9 @@
               "coordinate": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/ridges_folded",
               "points": [
                 {
-                  "derivative": 2.5,
+                  "derivative": 0.0,
                   "location": 0.0,
-                  "value": -0.15
+                  "value": 0.04
                 },
                 {
                   "derivative": 0.0,

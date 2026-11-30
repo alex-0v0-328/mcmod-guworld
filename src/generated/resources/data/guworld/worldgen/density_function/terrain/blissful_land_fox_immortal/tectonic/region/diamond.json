@@ -24,9 +24,9 @@
                         "coordinate": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/ridges_folded",
                         "points": [
                           {
-                            "derivative": 0.5,
+                            "derivative": 0.0,
                             "location": 0.03,
-                            "value": -0.06
+                            "value": 0.01
                           },
                           {
                             "derivative": 0.1,
@@ -43,9 +43,9 @@
                         "coordinate": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/ridges_folded",
                         "points": [
                           {
-                            "derivative": 0.5,
+                            "derivative": 0.0,
                             "location": 0.03,
-                            "value": -0.06
+                            "value": 0.01
                           },
                           {
                             "derivative": 0.0,
@@ -99,9 +99,9 @@
                   "coordinate": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/ridges_folded",
                   "points": [
                     {
-                      "derivative": 0.5,
+                      "derivative": 0.0,
                       "location": 0.03,
-                      "value": -0.06
+                      "value": 0.01
                     },
                     {
                       "derivative": 0.15,

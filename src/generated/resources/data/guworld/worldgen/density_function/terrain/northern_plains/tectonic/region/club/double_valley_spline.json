@@ -43,14 +43,14 @@
         "value": 0.01
       },
       {
-        "derivative": -0.5,
+        "derivative": 0.0,
         "location": -0.03,
-        "value": -0.06
+        "value": 0.01
       },
       {
-        "derivative": 0.5,
+        "derivative": 0.0,
         "location": 0.03,
-        "value": -0.06
+        "value": 0.01
       },
       {
         "derivative": 0.0,

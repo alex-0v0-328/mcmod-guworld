@@ -23,10 +23,14 @@ import java.util.List;
  *   <li>收尾：再切角两轮，然后按弯曲程度取点（偏离连线不过 {@value #BEND} 格的点并掉，一段至多
  *       {@value #MAX_PIECE} 格，弯处密、直处疏）；同一段上两点近到两河宽以内、沿河却绕了更远的，截掉中间的圈；河宽乘一层
  *       {@value #PINCH_WAVE} 格尺度的噪声（±{@value #PINCH}，夹在源头宽与顶宽之间），干旱域不变宽以免有水段断续。</li>
- *   <li>河口与弯度：止于水或河口的段（干旱域除外）最后 {@value #FLARE_CELLS} 个网格逐渐展宽到 {@value #FLARE} 倍
+ *   <li>坡度与截面：每点坡度取前后各 {@value #GRADE_SPAN} 个网格内规划地面的落差除以河长（入水段不计最后
+ *       {@value #FLARE_STEP} 格落差）；按 {@link Waterways#getNarrow} 收窄河宽，按 {@link Waterways#getDepth} 与
+ *       {@link Waterways#getFlat} 给水深；干旱域画宽 {@link Waterways#DRY_SPREAD} 倍，只有水力河宽够
+ *       {@link Waterways#DRY_WIDTH} 的点记有水。</li>
+ *   <li>河口与弯度：止于水、河口或湖的段（干旱域除外）最后 {@value #FLARE_CELLS} 个网格逐渐展宽到 {@value #FLARE} 倍
  *       （这一段规划地面除去入水的 {@value #FLARE_STEP} 格落差，坡度超过 {@value #FLARE_GRADE} 就不展：
  *       陡岸上展宽会把更低的地面圈进河道，水放不下），
- *       至多 {@link Waterways#MOUTH_WIDTH} 格；每点的弯度取前后各两点的转角除以走过的长度，转弯半径
+ *       至多 {@link Waterways#getMouth} 格；每点的弯度取前后各两点的转角除以走过的长度，转弯半径
  *       {@value #BEND_RADIUS} 格及以内记满（±1），供刻河做内弯浅滩。</li>
  *   <li>噪声只用世界种子与格点下标散列，同一规划整形结果不变；影响结果的常量都拼进 {@link #PARAMETERS}。</li>
  * </ul>
@@ -65,6 +69,7 @@ final class WaterwaysCourse {
     static final double FLARE_STEP = 2.0;
     static final double FLARE_CELLS = 1.5;
     static final double BEND_RADIUS = 10.0;
+    static final double GRADE_SPAN = 1.0;
     static final String PARAMETERS = String.join("/", String.valueOf(PIECE), String.valueOf(MAX_PIECE),
             String.valueOf(BEND), String.valueOf(ROUNDS),
             String.valueOf(PIN), String.valueOf(STEEP), String.valueOf(CLEARANCE), String.valueOf(PERCH),
@@ -72,7 +77,7 @@ final class WaterwaysCourse {
             String.valueOf(PINCH), Arrays.toString(WAVES), String.valueOf(FLARE),
             String.valueOf(FLARE_GRADE), String.valueOf(FLARE_STEP),
             String.valueOf(FLARE_CELLS),
-            String.valueOf(BEND_RADIUS));
+            String.valueOf(BEND_RADIUS), String.valueOf(GRADE_SPAN));
 
     private WaterwaysCourse() {}
 
@@ -97,11 +102,10 @@ final class WaterwaysCourse {
         WaterwaysPool.forEach(bases.length, reach -> {
             int[] chain = chains.get(reach);
             int end = chain[chain.length - 1];
-            boolean mouth = !plan.region().dry() && (plan.kind(end) == WaterwaysPlan.Kind.WATER
-                    || plan.kind(end) == WaterwaysPlan.Kind.OUTLET);
-            double[][] curve = shape(plan, bases[reach], room[reach], chain[0], ground, mouth);
-            reaches[reach] = new Reach(chain[0], end, WaterwaysIndex.isSegment(plan, end) ? reachOf[end] : -1,
-                    curve[X], curve[Z], curve[WIDTH], curve[PLANNED], curve[BENDS]);
+            boolean entry = plan.kind(end) == WaterwaysPlan.Kind.WATER || plan.kind(end) == WaterwaysPlan.Kind.OUTLET
+                    || plan.lake(end) >= 0;
+            reaches[reach] = shape(plan, bases[reach], room[reach], chain, ground, entry,
+                    WaterwaysIndex.isSegment(plan, end) ? reachOf[end] : -1);
         });
         return List.of(reaches);
     }
@@ -150,6 +154,7 @@ final class WaterwaysCourse {
         control[Z][index] = plan.z(cell);
         control[WIDTH][index] = plan.width(plan.isStream(cell, threshold) ? cell : previous, threshold);
         control[PLANNED][index] = plan.kind(cell) == WaterwaysPlan.Kind.WATER ? plan.seaLevel()
+                : plan.lake(cell) >= 0 ? Math.max(plan.lakeLevel(cell) + Waterways.INCISION, plan.seaLevel())
                 : Math.max(plan.ground(cell), plan.seaLevel());
     }
 
@@ -308,26 +313,57 @@ final class WaterwaysCourse {
         return getColumn(region, size, z) * size + getColumn(region, size, x);
     }
 
-    private static double[][] shape(WaterwaysPlan plan, double[][] base, double[] room, int head, Ground ground,
-            boolean mouth) {
+    private static Reach shape(WaterwaysPlan plan, double[][] base, double[] room, int[] chain, Ground ground,
+            boolean entry, int downstream) {
         int points = base[X].length;
         double[] push = new double[points];
         double[][] curve = base;
+        boolean dry = plan.region().dry();
         if (points >= 3) {
-            curve = sway(plan, base, room, head, push);
+            curve = sway(plan, base, room, chain[0], push);
             curve = confine(plan, curve, room, push, ground);
             curve = cutLoops(thin(cutCorners(cutCorners(curve))));
         }
-        if (!plan.region().dry()) {
-            for (int index = 0; index < curve[X].length; index++) {
+        int count = curve[X].length;
+        double[] grade = getGrades(curve, GRADE_SPAN * plan.region().cell(), entry);
+        double[] depth = new double[count];
+        boolean[] wet = new boolean[count];
+        for (int index = 0; index < count; index++) {
+            double hydraulic = curve[WIDTH][index];
+            if (!dry) {
                 double share = 1 + PINCH * getNoise(plan.seed(), curve[X][index] / PINCH_WAVE,
                         curve[Z][index] / PINCH_WAVE);
-                curve[WIDTH][index] = Math.clamp(curve[WIDTH][index] * share, Waterways.WIDTH_SCALE,
-                        Waterways.MAX_WIDTH);
+                hydraulic = Math.clamp(hydraulic * share, Waterways.WIDTH_SCALE, Waterways.MAX_WIDTH);
             }
+            wet[index] = !dry || hydraulic >= Waterways.DRY_WIDTH;
+            double spread = hydraulic * (dry ? Waterways.DRY_SPREAD : 1);
+            double drawn = spread * Waterways.getNarrow(spread, grade[index]);
+            curve[WIDTH][index] = Math.clamp(drawn, Waterways.WIDTH_SCALE, Waterways.MAX_WIDTH);
+            depth[index] = Waterways.getDepth(hydraulic)
+                    * (1 - Waterways.FLAT_SHALLOW * Waterways.getFlat(grade[index]));
+            if (!wet[index]) depth[index] = Math.min(depth[index], Waterways.DRY_DEPTH);
+            depth[index] = Math.max(Waterways.MIN_DEPTH, depth[index]);
         }
-        if (mouth) flare(curve, plan.region().cell());
-        return new double[][]{curve[X], curve[Z], curve[WIDTH], curve[PLANNED], getBends(curve)};
+        if (entry && !dry) flare(curve, plan.region().cell());
+        return new Reach(chain[0], chain[chain.length - 1], downstream, curve[X], curve[Z], curve[WIDTH],
+                curve[PLANNED], getBends(curve), depth, grade, wet);
+    }
+
+    private static double[] getGrades(double[][] curve, double span, boolean entry) {
+        double[] along = getLengths(curve);
+        int points = along.length;
+        double floor = entry ? curve[PLANNED][points - 1] + FLARE_STEP : Double.NEGATIVE_INFINITY;
+        double[] grade = new double[points];
+        int back = 0;
+        int ahead = 0;
+        for (int index = 0; index < points; index++) {
+            while (back < index && along[index] - along[back] > span) back++;
+            while (ahead < points - 1 && along[ahead] - along[index] < span) ahead++;
+            double run = along[ahead] - along[back];
+            double drop = Math.max(curve[PLANNED][back], floor) - Math.max(curve[PLANNED][ahead], floor);
+            grade[index] = run <= 0 ? 0 : Math.max(0, drop) / run;
+        }
+        return grade;
     }
 
     private static void flare(double[][] curve, int cell) {
@@ -340,7 +376,7 @@ final class WaterwaysCourse {
         if (curve[PLANNED][from] - curve[PLANNED][along.length - 1] > FLARE_GRADE * span + FLARE_STEP) return;
         for (int index = 0; index < along.length; index++) {
             double share = Math.clamp((along[index] - (total - span)) / span, 0.0, 1.0);
-            curve[WIDTH][index] = Math.min(Waterways.MOUTH_WIDTH,
+            curve[WIDTH][index] = Math.min(Waterways.getMouth(curve[WIDTH][index]),
                     curve[WIDTH][index] * (1 + (FLARE - 1) * share * share));
         }
     }
@@ -512,7 +548,7 @@ final class WaterwaysCourse {
      * 段下标（终点为 -1）；各点有坐标、河宽、规划地面高与弯度（−1 到 1，正负是转向哪一侧），末点与下游段首点重合。
      */
     record Reach(int head, int end, int downstream, double[] x, double[] z, double[] width, double[] planned,
-            double[] bend) {
+            double[] bend, double[] depth, double[] grade, boolean[] wet) {
 
         int points() {
             return x.length;

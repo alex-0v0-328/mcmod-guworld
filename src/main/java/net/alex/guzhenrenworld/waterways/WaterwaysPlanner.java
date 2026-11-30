@@ -1,5 +1,8 @@
 package net.alex.guzhenrenworld.waterways;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
@@ -21,6 +24,10 @@ import net.minecraft.world.level.levelgen.RandomState;
  *       每格开扫前查一次取消标志，维度卸载后抛 {@link CancellationException} 让后台建图尽快停下。</li>
  *   <li>第二阶段为纯内存水文拓扑求解：调用 {@link WaterwaysFlood} 在采样数组上依次完成洼地填平、最陡流向判定与汇流面积
  *       累加，耗时不足 1 秒。</li>
+ *   <li>第三阶段为认湖（非干旱域）：{@link WaterwaysFlood#getLakes} 给出湖心格，外圈一格陆地并入湖区；水位取溢出口
+ *       高度减下切再减 {@link Waterways#FREEBOARD} 格，网格之间略低的岸也兜得住水；深于
+ *       {@link Waterways#LAKE_MAX_DEPTH} 格的先破口（{@link WaterwaysFlood#breach}）再重填一遍。⚠ 不能沿湖区外边读地面取最低：出口
+ *       那一侧本来就更低，试过湖全被抽干（湖面平均低于湖底 8 格），入湖河段末端还刻出 38 格深沟。</li>
  * </ul>
  */
 
@@ -51,20 +58,55 @@ public final class WaterwaysPlanner {
         }
         float[] ground = new float[count];
         WaterwaysPlan.Kind[] kind = new WaterwaysPlan.Kind[count];
-        sample(region, generator, random, size, x, z, ground, kind, cancelled);
+        int minY = settings.noiseSettings().minY();
+        GroundHeights heights = new GroundHeights(random.router(), minY, minY + settings.noiseSettings().height());
+        sample(region, generator, random, heights, size, x, z, ground, kind, cancelled);
         double[] filled = new double[count];
         int[] order = new int[count];
-        WaterwaysFlood.fill(kind, ground, filled, order, size);
+        WaterwaysFlood.fill(kind, ground, filled, order, size, region.dry());
         int[] receiver = WaterwaysFlood.getReceivers(kind, filled, x, z, size);
         int[] catchment = WaterwaysFlood.getCatchments(receiver, order);
-        return new WaterwaysPlan(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind);
+        if (region.dry()) {
+            return new WaterwaysPlan(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind);
+        }
+        List<Double> spills = new ArrayList<>();
+        int[] lake = WaterwaysFlood.getLakes(kind, ground, filled, size, spills);
+        int[] breaches = WaterwaysFlood.breach(kind, ground, receiver, lake, spills, x, z);
+        if (breaches[0] > 0) {
+            WaterwaysFlood.fill(kind, ground, filled, order, size, false);
+            receiver = WaterwaysFlood.getReceivers(kind, filled, x, z, size);
+            catchment = WaterwaysFlood.getCatchments(receiver, order);
+            spills.clear();
+            lake = WaterwaysFlood.getLakes(kind, ground, filled, size, spills);
+        }
+        float[] lakeLevel = getLakeLevels(size, kind, lake, spills);
+        return new WaterwaysPlan(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind, lake,
+                lakeLevel, breaches);
+    }
+
+    private static float[] getLakeLevels(int size, WaterwaysPlan.Kind[] kind, int[] lake, List<Double> spills) {
+        int count = size * size;
+        int[] owner = lake.clone();
+        for (int cell = 0; cell < count; cell++) {
+            if (lake[cell] < 0) continue;
+            for (int direction = 0; direction < 8; direction++) {
+                int next = WaterwaysFlood.neighbor(cell, direction, size);
+                if (next >= 0 && owner[next] < 0 && kind[next] == WaterwaysPlan.Kind.LAND) owner[next] = lake[cell];
+            }
+        }
+        float[] water = new float[count];
+        Arrays.fill(water, Float.NaN);
+        for (int cell = 0; cell < count; cell++) {
+            if (owner[cell] < 0) continue;
+            water[cell] = (float) (Math.floor(spills.get(owner[cell])) - Waterways.INCISION - Waterways.FREEBOARD);
+        }
+        return water;
     }
 
     private static void sample(Waterways.Region region, NoiseBasedChunkGenerator generator, RandomState random,
-            int size, int[] x, int[] z, float[] ground, WaterwaysPlan.Kind[] kind, BooleanSupplier cancelled) {
+            GroundHeights heights, int size, int[] x, int[] z, float[] ground, WaterwaysPlan.Kind[] kind,
+            BooleanSupplier cancelled) {
         NoiseGeneratorSettings settings = generator.generatorSettings().value();
-        int minY = settings.noiseSettings().minY();
-        GroundHeights heights = new GroundHeights(random.router(), minY, minY + settings.noiseSettings().height());
         BiomeSource biomes = generator.getBiomeSource();
         BlockPos centre = region.keepOut() > 0 ? Waterways.getKeepOutCentre(generator, random) : BlockPos.ZERO;
         WaterwaysPool.forEach(x.length, cell -> {

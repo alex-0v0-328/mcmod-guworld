@@ -16,7 +16,8 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       粗网格漏采的窄裂谷或崖边）会被忽略，防止单处裂缝把整段下游水位拉入谷底。</li>
  *   <li>按起头格填洼高度由高到低（自上游向下游）逐段递推：段首水位取首点规划地面减下切与所有上游汇入段末端水位的最小
  *       值，段内各站依次取前一站水位与本站采样上限的较小值，最后将段末点强制对齐到下游段的首点水位（终点格则对齐到
- *       该格的到达水位），保证多支流交汇处水位严格齐平；两站之间的点按河长线性取水位。⚠ 读地面是建图最贵的一步，
+ *       该格的到达水位，入湖的取湖水位与段末水位的较小值），保证多支流交汇处水位严格齐平；湖出口格起头的段，段首水位
+ *       不高于湖水位；两站之间的点按河长线性取水位。⚠ 读地面是建图最贵的一步，
  *       站距减半福地建图约多 6 s。</li>
  * </ul>
  */
@@ -42,8 +43,18 @@ public final class WaterwaysProfile {
             arrival[cell] = (plan.kind(cell) == WaterwaysPlan.Kind.WATER ? plan.seaLevel() : plan.ground(cell))
                     - Waterways.INCISION;
         }
+        double[] outflow = new double[plan.count()];
+        Arrays.fill(outflow, Double.POSITIVE_INFINITY);
+        for (int cell = 0; cell < arrival.length; cell++) {
+            if (plan.lake(cell) < 0) continue;
+            arrival[cell] = plan.lakeLevel(cell);
+            int next = plan.receiver(cell);
+            if (next >= 0 && plan.lake(next) < 0) outflow[next] = Math.min(outflow[next], plan.lakeLevel(cell));
+        }
         double[] inflow = new double[count];
-        Arrays.fill(inflow, Double.POSITIVE_INFINITY);
+        for (int reach = 0; reach < count; reach++) {
+            inflow[reach] = outflow[reaches.get(reach).head()];
+        }
         int[] order = IntStream.range(0, count).boxed()
                 .sorted(Comparator.comparingDouble((Integer reach) -> plan.filled(reaches.get(reach).head()))
                         .reversed()).mapToInt(Integer::intValue).toArray();
@@ -59,13 +70,15 @@ public final class WaterwaysProfile {
             levels[reach] = level;
             if (course.downstream() >= 0) {
                 inflow[course.downstream()] = Math.min(inflow[course.downstream()], current);
-            } else {
+            } else if (plan.lake(course.end()) < 0) {
                 arrival[course.end()] = Math.min(arrival[course.end()], current);
             }
         }
         for (int reach = 0; reach < count; reach++) {
             WaterwaysCourse.Reach course = reaches.get(reach);
-            levels[reach][course.points() - 1] = course.downstream() >= 0 ? levels[course.downstream()][0]
+            int last = course.points() - 1;
+            levels[reach][last] = course.downstream() >= 0 ? levels[course.downstream()][0]
+                    : plan.lake(course.end()) >= 0 ? Math.min(levels[reach][last], (float) arrival[course.end()])
                     : (float) arrival[course.end()];
         }
         WaterwaysPool.forEach(count, reach -> grade(reaches.get(reach), readings[reach], levels[reach]));
