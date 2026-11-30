@@ -3,7 +3,9 @@ package net.alex.guzhenrenworld.gametest;
 import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.IntToDoubleFunction;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.dimension.easternsea.EasternSea;
@@ -35,7 +37,8 @@ import static net.alex.guzhenrenworld.dimension.region.Region.MIN_Y;
  *   <li>深度零点估计：y 256 读一次路由深度，解 Tectonic 深度 {@code 1 - y / 128 + offset} 的零点；
  *       路由的深度上限 0.8 到 y 358 才生效。</li>
  *   <li>扫描估计：不含 jaggedness 的初始密度自顶向下扫，8 格一步再逐格，分别以 0 与预估地表的 0.390625 为阈值；
- *       最终密度同法以 0 为阈值、不插值；各 {@code flat_cache}、{@code cache_2d} 按列记忆，免每列建噪声区块。</li>
+ *       最终密度同法以 0 为阈值、不插值；各 {@code flat_cache}、{@code cache_2d} 按列记忆（同 {@code GroundHeights}
+ *       按值去重），免每列建噪声区块。</li>
  *   <li>每种估计记绝对误差（中位、95 分位、最大）、偏差、最小二乘拟合及拟合后 95 分位、海平面以上陆地的同样数值、
  *       三轮计时中每样本最佳微秒数；只在读取出错时失败。</li>
  * </ul>
@@ -103,12 +106,11 @@ public final class WaterwaysHeightBenchmark {
             if (value >= DEPTH_CAP - 1e-9) capped[0]++;
             return 128 * (value + 2);
         };
-        DensityFunction initial = router.initialDensityWithoutJaggedness()
-                .mapAll(WaterwaysHeightBenchmark::memoize);
+        DensityFunction initial = memoize(router.initialDensityWithoutJaggedness());
         int topY = region.minY() + region.height();
         IntToDoubleFunction zeroScan = i -> scan(initial, x(i), z(i), 0, region.minY(), topY);
         IntToDoubleFunction surfaceScan = i -> scan(initial, x(i), z(i), PRELIMINARY_SURFACE, region.minY(), topY);
-        DensityFunction terrain = router.finalDensity().mapAll(WaterwaysHeightBenchmark::memoize);
+        DensityFunction terrain = memoize(router.finalDensity());
         IntToDoubleFunction finalScan = i -> scan(terrain, x(i), z(i), 0, region.minY(), topY);
 
         List<String> lines = new ArrayList<>();
@@ -187,7 +189,12 @@ public final class WaterwaysHeightBenchmark {
         return minY;
     }
 
-    private static DensityFunction memoize(DensityFunction function) {
+    private static DensityFunction memoize(DensityFunction root) {
+        Map<DensityFunction, DensityFunction> shared = new HashMap<>();
+        return root.mapAll(function -> shared.computeIfAbsent(function, WaterwaysHeightBenchmark::toColumnMemo));
+    }
+
+    private static DensityFunction toColumnMemo(DensityFunction function) {
         if (!(function instanceof DensityFunctions.MarkerOrMarked marker)) return function;
         if (marker.codec() == FLAT_CACHE) return new ColumnMemo(marker.wrapped(), true);
         if (marker.codec() == CACHE_2D) return new ColumnMemo(marker.wrapped(), false);

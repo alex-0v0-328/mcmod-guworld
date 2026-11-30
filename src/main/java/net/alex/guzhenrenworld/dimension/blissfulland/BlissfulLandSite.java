@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.RandomState;
  * 子与生成器，由 {@link BoundedNoiseGenerator#getSite} 按维度记忆。
  * <ul>
  *   <li>候选：每 {@link #CANDIDATE_STEP} 区块一个区块（17 × 17 = 289 个），山心是区块中心方块；地面取刻河前最终密度自顶向
- *       下扫描的高度（{@link GroundHeights}，实测约 160 µs/列，{@code getBaseHeight} 约 20 ms/列，后者一次挑址要几十
+ *       下扫描的高度（{@link GroundHeights}，实测约 75 µs/列，{@code getBaseHeight} 约 20 ms/列，后者一次挑址要几十
  *       秒）。全部取样落在间距 {@link #LATTICE} 格、对准区块中心的格点上，相邻候选共用，共
  *       {@code (2 × (512 + 256) / 32 + 1)²} = 2,401 列；每列另取地面那一格的群系。</li>
  *   <li>每个候选看山心 {@link #FOOT_RADIUS} 格内的 29 个格点：地面低于海平面的格点算有水（含水层与湖都只在那里放水，
