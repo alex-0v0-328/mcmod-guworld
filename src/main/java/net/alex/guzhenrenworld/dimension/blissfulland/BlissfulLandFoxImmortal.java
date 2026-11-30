@@ -89,11 +89,11 @@ public final class BlissfulLandFoxImmortal {
 
     public static void registerNoises(BootstrapContext<NormalNoise.NoiseParameters> context) {
         BlissfulLandTerrain.registerNoises(context, NAME);
-        RegionBootstraps.registerNoises(context, NAME, getHooks());
+        RegionBootstraps.registerNoises(context, NAME, getHooks(), SEA_LEVEL);
     }
 
     public static void registerDensityFunctions(BootstrapContext<DensityFunction> context) {
-        RegionBootstraps.registerDensityFunctions(context, NAME, getHooks(), MIN_Y, MIN_Y + HEIGHT);
+        RegionBootstraps.registerDensityFunctions(context, NAME, getHooks(), MIN_Y, MIN_Y + HEIGHT, SEA_LEVEL);
     }
 
     private static Region.Hooks getHooks() {

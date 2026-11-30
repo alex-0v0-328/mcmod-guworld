@@ -6,16 +6,19 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
+import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.SurfaceDimensionTypes;
 import net.alex.guzhenrenworld.biome.ColumnCaches;
 import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Replicas;
+import net.alex.guzhenrenworld.biome.SurfaceCaves;
 import net.alex.guzhenrenworld.biome.SurfacePruning;
 import net.alex.guzhenrenworld.biome.TerrainHooks;
 import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
@@ -45,7 +48,8 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       滤掉所有不匹配的结构集（{@code ChunkGeneratorStructureState.createForNormal}），实现零结构探测开销。</li>
  *   <li>{@link #registerDensityFunctions} 将各域自定义的 {@code ocean_offset}、{@code vertical_scale}、{@code dunes}
  *       （{@link Region.Hooks}）及维度高度上下限（{@code min_y}、{@code max_y}）注册到
- *       {@code guworld:terrain/<region>/hook/*}，同时对移植函数应用域重塑补丁与 {@link ColumnCaches} 列缓存。</li>
+ *       {@code guworld:terrain/<region>/hook/*}，同时对移植函数依次应用域重塑补丁、贴地洞穴补丁（{@link SurfaceCaves}）与
+ *       {@link ColumnCaches} 列缓存。</li>
  *   <li>噪声与密度函数的注册另有按名字、钩子与高度上下限的重载，狐仙福地（{@code dimension.blissfulland}）借它注册自己
  *       的 Tectonic 副本，开关与列缓存同四域。</li>
  *   <li>{@link #JUNGLE_PILLARS}、{@link #UNDERGROUND_RIVERS} 与 {@link #LAVA_TUNNELS} 三项高开销 Tectonic 特性在四域中
@@ -81,22 +85,29 @@ public final class RegionBootstraps {
     }
 
     public static void registerNoises(BootstrapContext<NormalNoise.NoiseParameters> context, Region region) {
-        registerNoises(context, region.name(), region.hooks());
+        registerNoises(context, region.name(), region.hooks(), region.seaLevel());
     }
 
     public static void registerNoises(BootstrapContext<NormalNoise.NoiseParameters> context, String name,
-            Region.Hooks hooks) {
-        Ports.registerNoises(context, name, getPatch(hooks), getHooked());
+            Region.Hooks hooks, int seaLevel) {
+        Ports.registerNoises(context, name, getPatch(hooks, seaLevel), getHooked());
+        hooks.noises().forEach((part, parameters) -> context.register(getHookNoiseKey(name, part), parameters));
+    }
+
+    public static ResourceKey<NormalNoise.NoiseParameters> getHookNoiseKey(String name, String part) {
+        return GuWorld.key(Registries.NOISE, "terrain/" + name + "/hook/" + part);
     }
 
     public static void registerDensityFunctions(BootstrapContext<DensityFunction> context, Region region) {
-        registerDensityFunctions(context, region.name(), region.hooks(), Region.MIN_Y, Region.TOP_Y);
+        registerDensityFunctions(context, region.name(), region.hooks(), Region.MIN_Y, Region.TOP_Y,
+                region.seaLevel());
     }
 
     public static void registerDensityFunctions(BootstrapContext<DensityFunction> context, String name,
-            Region.Hooks hooks, int minY, int topY) {
-        Ports.registerDensityFunctions(context, name, getPatch(hooks), getHooked());
-        context.register(Ports.getHookKey(name, "ocean_offset"), hooks.oceanOffset());
+            Region.Hooks hooks, int minY, int topY, int seaLevel) {
+        Ports.registerDensityFunctions(context, name, getPatch(hooks, seaLevel), getHooked());
+        context.register(Ports.getHookKey(name, "ocean_offset"), hooks.oceanOffset()
+                .apply(context.lookup(Registries.NOISE)));
         TerrainHooks.constant(context, name, "vertical_scale", hooks.verticalScale());
         TerrainHooks.constant(context, name, "min_y", minY);
         TerrainHooks.constant(context, name, "max_y", topY);
@@ -106,9 +117,11 @@ public final class RegionBootstraps {
                 feature.on()));
     }
 
-    private static BiFunction<String, JsonElement, JsonElement> getPatch(Region.Hooks hooks) {
+    private static BiFunction<String, JsonElement, JsonElement> getPatch(Region.Hooks hooks, int seaLevel) {
         BiFunction<String, JsonElement, JsonElement> columnCaches = ColumnCaches.ofPorted();
-        return (function, json) -> columnCaches.apply(function, hooks.reshape().apply(function, json));
+        BiFunction<String, JsonElement, JsonElement> caves = SurfaceCaves.ofPorted(seaLevel);
+        return (function, json) -> columnCaches.apply(function, caves.apply(function,
+                hooks.reshape().apply(function, json)));
     }
 
     private static Set<String> getHooked() {

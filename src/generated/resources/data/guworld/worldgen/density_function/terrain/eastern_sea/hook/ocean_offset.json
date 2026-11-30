@@ -1,17 +1,37 @@
 {
   "type": "minecraft:add",
   "argument1": {
-    "type": "guworld:x_gradient",
+    "type": "guworld:warped_x_gradient",
     "from_value": -0.8,
     "from_x": -4096,
     "to_value": -1.0,
-    "to_x": 1365
+    "to_x": 1365,
+    "warp": {
+      "type": "minecraft:mul",
+      "argument1": 1600.0,
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "guworld:terrain/eastern_sea/hook/coast_warp",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    }
   },
   "argument2": {
-    "type": "guworld:x_gradient",
+    "type": "guworld:warped_x_gradient",
     "from_value": 0.0,
     "from_x": 1365,
     "to_value": -0.9,
-    "to_x": 2048
+    "to_x": 2048,
+    "warp": {
+      "type": "minecraft:mul",
+      "argument1": 1600.0,
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "guworld:terrain/eastern_sea/hook/coast_warp",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    }
   }
 }

@@ -17,7 +17,7 @@ import net.alex.guzhenrenworld.waterways.Waterways;
 
 public final class EasternSea {
 
-    private static final String NAME = "eastern_sea";
+    static final String NAME = "eastern_sea";
     public static final Region REGION = new Region(NAME, "东海", 63, false,
             Waterways.Bed.SAND,
             new Region.Biomes(EasternSeaRoster.REPLICAS, EasternSeaRoster.PORTED, EasternSeaLayout.ROSTER,

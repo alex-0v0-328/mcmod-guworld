@@ -23,6 +23,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /**
  * 四域（南疆、西漠、东海、北原）维度差异化配置的统一数据载体。
@@ -36,7 +37,8 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
  *       以{@code (0, 0)} 为中心、边长 {@link #BORDER_SIZE} 格（8 km）的方形世界边界。</li>
  *   <li>内嵌记录分别封装各子域配置：{@link Biomes} 汇总域独有的复刻与移植群系、全量群系名单（{@code roster}）、可供元泉
  *       [Spirit Spring]生成的非水体陆地群系（{@code land}）、群系译名、野生作物气候表及多噪声参数构造函数；
- *       {@link Hooks} 保存填充移植地形钩子的参数与密度函数 JSON 重塑回调（默认不重塑为 {@link Hooks#AS_PORTED}）。</li>
+ *       {@link Hooks} 保存填充移植地形钩子的参数、密度函数 JSON 重塑回调（默认不重塑为 {@link Hooks#AS_PORTED}）与钩子
+ *       自用的噪声（注册在 {@code guworld:terrain/<name>/hook/*}，{@code ocean_offset} 经噪声查找表取用）。</li>
  *   <li>⚠ 维度键路径必须与主模组 {@code net.alex.guzhenren.registry.world.ModDimensions} 中的同名维度键完全一致，否则
  *       主模组的 {@code /guworld enter guworld:<name>} 跨维度传送指令将无法解析目标维度。</li>
  * </ul>
@@ -81,9 +83,15 @@ public record Region(String name, String title, int seaLevel, boolean dry, Water
             Map<WildCropClimate, List<ResourceKey<Biome>>> crops,
             Function<HolderGetter<Biome>, List<Pair<Climate.ParameterPoint, Holder<Biome>>>> parameters) {}
 
-    public record Hooks(DensityFunction oceanOffset, double verticalScale, double dunes,
-            BiFunction<String, JsonElement, JsonElement> reshape) {
+    public record Hooks(Function<HolderGetter<NormalNoise.NoiseParameters>, DensityFunction> oceanOffset,
+            double verticalScale, double dunes, BiFunction<String, JsonElement, JsonElement> reshape,
+            Map<String, NormalNoise.NoiseParameters> noises) {
 
         public static final BiFunction<String, JsonElement, JsonElement> AS_PORTED = (name, function) -> function;
+
+        public Hooks(DensityFunction oceanOffset, double verticalScale, double dunes,
+                BiFunction<String, JsonElement, JsonElement> reshape) {
+            this(noises -> oceanOffset, verticalScale, dunes, reshape, Map.of());
+        }
     }
 }
