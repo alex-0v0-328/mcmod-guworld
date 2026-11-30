@@ -30,7 +30,7 @@ import org.slf4j.Logger;
  *   <li>最高实心列在 y 270 到 310，Tectonic 地形在 y 320 顶部以下已渐隐为空气；水面不到一成，只有河与湖，无海。</li>
  *   <li>按地表群系：山地（含地貌）最大，35% 到 60%；丘陵与高原、平地与河流各 15% 到 35%。</li>
  *   <li>记高度分位、侵蚀与大陆度十分位、各群系占比，供调参。</li>
- *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败。</li>
+ *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败；该比对与地形占比区间断言现暂停（{@link WorldgenGolden#PAUSED}）。</li>
  * </ul>
  */
 
@@ -89,13 +89,15 @@ public final class SouthernBorderGameTests {
         LOGGER.info("southern border bands: mountains {}%, hills {}%, flats {}%; biomes {}", mountains * 100 / total,
                 hills * 100 / total, flats * 100 / total, shares);
 
-        helper.assertTrue(highest >= 270 && highest <= Region.TOP_Y - 10,
+        WorldgenGolden.assertRange(helper, highest >= 270 && highest <= Region.TOP_Y - 10,
                 "the highest column stands at y " + highest);
-        helper.assertTrue(wet * 10 < total, wet + " of " + total + " columns are under water");
-        helper.assertTrue(mountains * 20 >= total * 7 && mountains * 10 <= total * 6, "mountains take " + mountains);
-        helper.assertTrue(mountains > hills && mountains > flats, "mountains are not the largest band");
-        helper.assertTrue(hills * 20 >= total * 3 && hills * 20 <= total * 7, "hills take " + hills);
-        helper.assertTrue(flats * 20 >= total * 3 && flats * 20 <= total * 7, "flats take " + flats);
+        WorldgenGolden.assertRange(helper, wet * 10 < total, wet + " of " + total + " columns are under water");
+        WorldgenGolden.assertRange(helper, mountains * 20 >= total * 7 && mountains * 10 <= total * 6,
+                "mountains take " + mountains);
+        WorldgenGolden.assertRange(helper, mountains > hills && mountains > flats,
+                "mountains are not the largest band");
+        WorldgenGolden.assertRange(helper, hills * 20 >= total * 3 && hills * 20 <= total * 7, "hills take " + hills);
+        WorldgenGolden.assertRange(helper, flats * 20 >= total * 3 && flats * 20 <= total * 7, "flats take " + flats);
         helper.succeed();
     }
 

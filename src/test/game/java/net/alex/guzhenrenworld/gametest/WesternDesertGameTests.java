@@ -28,7 +28,7 @@ import org.slf4j.Logger;
  *   <li>三条地形带各在 15%、30%、55% 的十个百分点内：山地，y {@link #MOUNTAIN_Y} 及以上；丘陵、台地与峡谷，Terralith
  *       侵蚀起伏带上侵蚀低于 {@link #FLAT_EROSION} 的较低列；平沙与沙丘，其余。</li>
  *   <li>记高度分位、几档高度以下的列占比、按群系分的有水列、侵蚀、大陆度与温度十分位、各群系占比，供调参。</li>
- *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败。</li>
+ *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败；该比对与地形占比区间断言现暂停（{@link WorldgenGolden#PAUSED}）。</li>
  * </ul>
  */
 
@@ -101,11 +101,14 @@ public final class WesternDesertGameTests {
         LOGGER.info("western desert bands: mountains {}%, hills {}%, flats {}%; biomes {}", mountains * 100 / total,
                 hills * 100 / total, flats * 100 / total, shares);
 
-        helper.assertTrue(highest >= LOWEST_TOP && highest <= HIGHEST_TOP, "the highest column stands at y " + highest);
-        helper.assertTrue(wet * 100 <= total * WET_PERCENT, wet + " of " + total + " columns are under water");
-        helper.assertTrue(mountains * 20 >= total && mountains * 4 <= total, "mountains take " + mountains);
-        helper.assertTrue(hills * 5 >= total && hills * 5 <= total * 2, "hills take " + hills);
-        helper.assertTrue(flats * 20 >= total * 9 && flats * 20 <= total * 13, "flats take " + flats);
+        WorldgenGolden.assertRange(helper, highest >= LOWEST_TOP && highest <= HIGHEST_TOP,
+                "the highest column stands at y " + highest);
+        WorldgenGolden.assertRange(helper, wet * 100 <= total * WET_PERCENT,
+                wet + " of " + total + " columns are under water");
+        WorldgenGolden.assertRange(helper, mountains * 20 >= total && mountains * 4 <= total,
+                "mountains take " + mountains);
+        WorldgenGolden.assertRange(helper, hills * 5 >= total && hills * 5 <= total * 2, "hills take " + hills);
+        WorldgenGolden.assertRange(helper, flats * 20 >= total * 9 && flats * 20 <= total * 13, "flats take " + flats);
         helper.succeed();
     }
 

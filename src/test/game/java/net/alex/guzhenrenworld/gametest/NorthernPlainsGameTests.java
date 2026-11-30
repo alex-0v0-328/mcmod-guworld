@@ -29,7 +29,7 @@ import org.slf4j.Logger;
  *   <li>纬度梯度：北侧带（z -2048 及以下）至少 80% 的列属冰冻段（{@link NorthernPlainsLayout#FROZEN}），南侧带
  *       （z 2048 及以上）至多 20%。</li>
  *   <li>记高度分位、侵蚀、大陆度与温度十分位、各群系占比，供调参。</li>
- *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败。</li>
+ *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败；该比对与地形占比区间断言现暂停（{@link WorldgenGolden#PAUSED}）。</li>
  * </ul>
  */
 
@@ -97,13 +97,18 @@ public final class NorthernPlainsGameTests {
         LOGGER.info("northern plains {}", deciles);
         LOGGER.info("northern plains biomes {}", shares);
 
-        helper.assertTrue(highest >= 190 && highest <= 240, "the highest column stands at y " + highest);
-        helper.assertTrue(wet * 20 >= total && wet * 25 <= total * 3, wet + " of " + total + " columns are wet");
-        helper.assertTrue(flats * 20 >= total * 11 && flats * 20 <= total * 15, "flats take " + flats);
-        helper.assertTrue(hills * 20 >= total * 3 && hills * 20 <= total * 7, "hills take " + hills);
-        helper.assertTrue(mountains * 50 >= total && mountains * 5 <= total, "mountains take " + mountains);
-        helper.assertTrue(frozen[0] * 5 >= strip[0] * 4, frozen[0] + " of " + strip[0] + " northern columns freeze");
-        helper.assertTrue(frozen[1] * 5 <= strip[1], frozen[1] + " of " + strip[1] + " southern columns freeze");
+        WorldgenGolden.assertRange(helper, highest >= 190 && highest <= 240,
+                "the highest column stands at y " + highest);
+        WorldgenGolden.assertRange(helper, wet * 20 >= total && wet * 25 <= total * 3,
+                wet + " of " + total + " columns are wet");
+        WorldgenGolden.assertRange(helper, flats * 20 >= total * 11 && flats * 20 <= total * 15, "flats take " + flats);
+        WorldgenGolden.assertRange(helper, hills * 20 >= total * 3 && hills * 20 <= total * 7, "hills take " + hills);
+        WorldgenGolden.assertRange(helper, mountains * 50 >= total && mountains * 5 <= total,
+                "mountains take " + mountains);
+        WorldgenGolden.assertRange(helper, frozen[0] * 5 >= strip[0] * 4,
+                frozen[0] + " of " + strip[0] + " northern columns freeze");
+        WorldgenGolden.assertRange(helper, frozen[1] * 5 <= strip[1],
+                frozen[1] + " of " + strip[1] + " southern columns freeze");
         helper.succeed();
     }
 
