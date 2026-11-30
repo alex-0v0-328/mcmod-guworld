@@ -4,12 +4,14 @@ import com.mojang.logging.LogUtils;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandBiomes;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandFoxImmortal;
+import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandShape;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -35,6 +37,10 @@ import org.slf4j.Logger;
  *       25%–31%。</li>
  *   <li>原点附近不再整形：山心外 {@link #NEAR} 格一圈 {@link #SPOKES} 列的地面高差至少 {@link #NEAR_RELIEF} 格（旧平地
  *       圈全在 y 64）。</li>
+ *   <li>湖岸不贴噪声格：原点 ±{@link #BANK_REACH} 格内每 {@link #BANK_SPACING} 格挑岸坡上（到水线 −12 到 0 格）、
+ *       4 格外就出了低地的陡处，取前 {@link #BANK_RUNS} 个，朝出低地的方向取 {@link #BANK_RUN} 列；最大高差至少
+ *       {@link #BANK_RISE} 格的段里，最大高差落在 4 格线上（偏移的 {@code flat_cache} 在噪声区块里每 4×4 列只有一个值）
+ *       的份额不超过 {@link #GRID_SHARE}，均匀时约 0.25。</li>
  * </ul>
  */
 
@@ -60,6 +66,12 @@ public final class BlissfulLandTerrainGameTests {
     private static final int SPOKES = 64;
     private static final int NEAR_RELIEF = 8;
     private static final int[] SKY = {250, 310};
+    private static final int BANK_REACH = 2048;
+    private static final int BANK_SPACING = 8;
+    private static final int BANK_RUNS = 96;
+    private static final int BANK_RUN = 13;
+    private static final int BANK_RISE = 2;
+    private static final double GRID_SHARE = 0.45;
 
     private BlissfulLandTerrainGameTests() {}
 
@@ -116,6 +128,56 @@ public final class BlissfulLandTerrainGameTests {
         List<Holder<Biome>> possible = List.copyOf(probe.getGenerator().getBiomeSource().possibleBiomes());
         FeatureSorter.buildFeaturesPerStep(possible, biome -> biome.value().getGenerationSettings().features(), true);
         checkNatural(helper, probe);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty9x9x9", timeoutTicks = 2400)
+    public static void lakeBanksIgnoreNoiseCells(GameTestHelper helper) {
+        RegionProbe probe = new RegionProbe(helper, BlissfulLandFoxImmortal.LEVEL_STEM, BlissfulLandFoxImmortal.MIN_Y,
+                BlissfulLandFoxImmortal.HEIGHT);
+        BlissfulLandShape shape = BlissfulLandShape.find(probe.getRouter()).orElseThrow();
+        int side = 2 * BANK_REACH / BANK_SPACING;
+        int[][] starts = IntStream.range(0, side * side).parallel().mapToObj(index -> {
+            int x = -BANK_REACH + index % side * BANK_SPACING;
+            int z = -BANK_REACH + index / side * BANK_SPACING;
+            double inside = shape.getInside(x, z);
+            if (!(inside > -12 && inside < 0)) return null;
+            if (Double.isNaN(shape.getInside(x - 4, z)) || Double.isNaN(shape.getInside(x + 4, z))) {
+                return new int[]{x, z, 1};
+            }
+            if (Double.isNaN(shape.getInside(x, z - 4)) || Double.isNaN(shape.getInside(x, z + 4))) {
+                return new int[]{x, z, 0};
+            }
+            return null;
+        }).filter(Objects::nonNull).limit(BANK_RUNS).toArray(int[][]::new);
+        int[][] peaks = Arrays.stream(starts).parallel().map(start -> {
+            boolean alongX = start[2] == 1;
+            int x = (start[0] & -4) - 4;
+            int z = (start[1] & -4) - 4;
+            int highest = -1;
+            int line = 0;
+            int previous = 0;
+            for (int step = 0; step < BANK_RUN; step++) {
+                int columnX = alongX ? x + step : x;
+                int columnZ = alongX ? z : z + step;
+                int floor = probe.getHeight(probe.getColumn(columnX, columnZ), Heightmap.Types.OCEAN_FLOOR_WG);
+                if (step > 0 && Math.abs(floor - previous) > highest) {
+                    highest = Math.abs(floor - previous);
+                    line = Math.floorMod(alongX ? columnX : columnZ, 4) == 0 ? 1 : 0;
+                }
+                previous = floor;
+            }
+            return new int[]{highest, line};
+        }).filter(peak -> peak[0] >= BANK_RISE).toArray(int[][]::new);
+        int onLines = Arrays.stream(peaks).mapToInt(peak -> peak[1]).sum();
+        double share = peaks.length == 0 ? 0 : (double) onLines / peaks.length;
+        LOGGER.info("blissful lake banks: {} steep runs, {} with a step of {}+ blocks, mean top step {}, top step on "
+                        + "4-block lines {}", starts.length, peaks.length, BANK_RISE,
+                "%.1f".formatted(Arrays.stream(peaks).mapToInt(peak -> peak[0]).average().orElse(0)),
+                "%.2f".formatted(share));
+        helper.assertTrue(peaks.length >= BANK_RUNS / 4, "only " + peaks.length + " steep lake bank runs found");
+        helper.assertTrue(share <= GRID_SHARE, "lake banks step on the 4-block noise cells: the top step of "
+                + onLines + " of " + peaks.length + " steep runs sits on a cell line");
         helper.succeed();
     }
 

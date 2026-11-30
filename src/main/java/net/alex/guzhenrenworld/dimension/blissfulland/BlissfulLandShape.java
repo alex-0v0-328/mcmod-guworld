@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.Optional;
 import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
 import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions;
@@ -32,6 +33,8 @@ import org.jetbrains.annotations.NotNull;
  *   <li>{@link #find} 从路由里取出已带种子的本类实例，{@link #getInside} 给一列到水线的距离（水线内为正；不在低地
  *       或离湖太远为 NaN），湖岸地物用它认湖。</li>
  *   <li>⚠ {@link #getCap} 把“填”与“只削”编进同一个数：只削的湖顶加了 {@link #CUT}，取用时先拆开。</li>
+ *   <li>⚠ 偏移是 {@code flat_cache}，噪声区块里每 4×4 列只有一个值；逐列直接取，估面成 4 格台阶，陡岸被切出贴 4 格线的
+ *       直壁，所以噪声区块里取四角双线性插值（{@link #getOffset}）。</li>
  *   <li>为什么写成一个类：同样的式子用原版密度函数拼，二维辅助函数共用的子树在建噪声区块时会逐个展开映射， Tectonic 的
  *       偏移样条每区块要重复映射十来次，实测噪声填充从 34 慢到 84 ms/区块；这里偏移样条和原路由各只引用一次。</li>
  *   <li>列缓存：一区块 16×16 列各占一槽，存湖顶；原版按单元逐格填，相邻两格不在同一列，只记上一列命中不了。</li>
@@ -50,6 +53,7 @@ public final class BlissfulLandShape implements DensityFunction {
     private static final int COLUMN_BITS = 4;
     private static final int COLUMNS = 1 << (2 * COLUMN_BITS);
     private static final int COLUMN_MASK = (1 << COLUMN_BITS) - 1;
+    private static final int QUART = 4;
     public static final MapCodec<BlissfulLandShape> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Kind.CODEC.fieldOf("kind").forGetter(shape -> shape.kind),
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(shape -> shape.argument),
@@ -143,7 +147,7 @@ public final class BlissfulLandShape implements DensityFunction {
             return Double.POSITIVE_INFINITY;
         }
         double estimate = BlissfulLandTerrain.OFFSET_ZERO + BlissfulLandTerrain.BLOCKS_PER_OFFSET
-                * offset.compute(context);
+                * getOffset(context);
         double lowland = getRamp(estimate, BlissfulLandTerrain.LOWLAND_FADE, BlissfulLandTerrain.LOWLAND_TOP);
         if (lowland <= 0) return Double.POSITIVE_INFINITY;
 
@@ -156,6 +160,20 @@ public final class BlissfulLandShape implements DensityFunction {
             target -= BlissfulLandTerrain.LAKE_FLAG * lowland * getRamp(inside, -BlissfulLandTerrain.BANK / 2, 0);
         }
         return inside >= 0 && lowland >= 1 ? target : target + CUT;
+    }
+
+    private double getOffset(FunctionContext context) {
+        if (!(context instanceof NoiseChunk)) return offset.compute(context);
+        int x = context.blockX();
+        int z = context.blockZ();
+        int west = x & -QUART;
+        int north = z & -QUART;
+        return Mth.lerp2((x - west) / (double) QUART, (z - north) / (double) QUART, getCorner(west, north),
+                getCorner(west + QUART, north), getCorner(west, north + QUART), getCorner(west + QUART, north + QUART));
+    }
+
+    private double getCorner(int x, int z) {
+        return offset.compute(new SinglePointContext(x, 0, z));
     }
 
     public static Optional<BlissfulLandShape> find(NoiseRouter router) {
