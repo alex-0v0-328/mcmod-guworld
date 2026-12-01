@@ -11,6 +11,7 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /**
  * 域水文网格规划（{@link WaterwaysPlan}）的构建器，完全由世界种子与地形决定。
@@ -23,7 +24,8 @@ import net.minecraft.world.level.levelgen.RandomState;
  *       网格约 15–30 CPU 秒。
  *       每格开扫前查一次取消标志，维度卸载后抛 {@link CancellationException} 让后台建图尽快停下。</li>
  *   <li>第二阶段为纯内存水文拓扑求解：调用 {@link WaterwaysFlood} 在采样数组上依次完成洼地填平、最陡流向判定与汇流面积
- *       累加，耗时不足 1 秒。</li>
+ *       累加，耗时不足 1 秒；流向判定计入每格的低频流向偏置（{@link Waterways#getRouteBias}，取自摆动噪声），让平地上的
+ *       溪流汇成树状，再把并排一格的成河溪流并进汇流更大的那条（{@link WaterwaysFlood#mergeParallel}）。</li>
  *   <li>第三阶段为认湖（非干旱域）：{@link WaterwaysFlood#getLakes} 给出湖心格，外圈一格陆地并入湖区；水位取溢出口
  *       高度减下切再减 {@link Waterways#FREEBOARD} 格，网格之间略低的岸也兜得住水；深于
  *       {@link Waterways#LAKE_MAX_DEPTH} 格的先破口（{@link WaterwaysFlood#breach}）再重填一遍。⚠ 不能沿湖区外边读地面取最低：出口
@@ -63,9 +65,13 @@ public final class WaterwaysPlanner {
         sample(region, generator, random, heights, size, x, z, ground, kind, cancelled);
         double[] filled = new double[count];
         int[] order = new int[count];
+        NormalNoise meander = random.getOrCreateNoise(Waterways.MEANDER_NOISE);
+        double[] bias = new double[count];
+        for (int cell = 0; cell < count; cell++) bias[cell] = Waterways.getRouteBias(meander, x[cell], z[cell]);
         WaterwaysFlood.fill(kind, ground, filled, order, size, region.dry());
-        int[] receiver = WaterwaysFlood.getReceivers(kind, filled, x, z, size);
-        int[] catchment = WaterwaysFlood.getCatchments(receiver, order);
+        int[] receiver = WaterwaysFlood.getReceivers(kind, filled, bias, x, z, size);
+        int[] catchment = WaterwaysFlood.mergeParallel(kind, filled, receiver, WaterwaysFlood.getCatchments(receiver,
+                order), order, region.minCatchment(), size);
         if (region.dry()) {
             return new WaterwaysPlan(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind);
         }
@@ -74,8 +80,9 @@ public final class WaterwaysPlanner {
         int[] breaches = WaterwaysFlood.breach(kind, ground, receiver, lake, spills, x, z);
         if (breaches[0] > 0) {
             WaterwaysFlood.fill(kind, ground, filled, order, size, false);
-            receiver = WaterwaysFlood.getReceivers(kind, filled, x, z, size);
-            catchment = WaterwaysFlood.getCatchments(receiver, order);
+            receiver = WaterwaysFlood.getReceivers(kind, filled, bias, x, z, size);
+            catchment = WaterwaysFlood.mergeParallel(kind, filled, receiver, WaterwaysFlood.getCatchments(receiver,
+                    order), order, region.minCatchment(), size);
             spills.clear();
             lake = WaterwaysFlood.getLakes(kind, ground, filled, size, spills);
         }

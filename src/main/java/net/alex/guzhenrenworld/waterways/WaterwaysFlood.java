@@ -22,8 +22,13 @@ import java.util.List;
  *       地面，刻河照出口河段的水位切出豁口（只降不升）。</li>
  *   <li>墙（{@link WaterwaysPlan.Kind#WALL}）不作种子、不被扩展，填洼高度记为正无穷，排在出队顺序末尾；被墙围死、够不
  *       到任何种子的陆地，每片最低一格设为汇点后重跑。</li>
- *   <li>{@link #getReceivers} 为每个陆地格在八邻域中选择填洼后单位距离落差（按抖动后采样坐标计距）最大的邻居作为下游流
- *       向格；由于 Priority-Flood 保证父节点高度严格更低，所有陆地格必然存在有效流向。</li>
+ *   <li>{@link #getReceivers} 为每个陆地格在填洼后严格更低的八邻域中选择单位距离落差（按抖动后采样坐标计距）最大的邻居
+ *       作为下游流向格；由于 Priority-Flood 保证父节点高度严格更低，所有陆地格必然存在有效流向。可另传每格的流向偏置
+ *       （{@link Waterways#getRouteBias}）计入落差：只在严格更低的邻居里挑，不改填洼、湖与拓扑序，缓坡与填平的平地上
+ *       几个邻居落差相近，偏置让溪流顺低频噪声的谷线汇成树状，不再成片平行直下；陡坡上真实落差远大于偏置，流向不变。</li>
+ *   <li>{@link #mergeParallel} 合并并排的溪流：成河的陆地格若有严格更低、汇流更大且大于自己现流向格的邻格，改流进它
+ *       （偏置后的平地上相邻两格常顺同一条谷线并排而下、一格之隔永不相交）；只改向更低的格，拓扑序不变，改完重算汇流。
+ *       </li>
  *   <li>{@link #getCatchments} 按填洼出队逆序（高度由高到低）沿流向累加汇流格数，保证每个上游格必然先于其下游接收格完成
  *       统计。</li>
  * </ul>
@@ -166,21 +171,47 @@ final class WaterwaysFlood {
     }
 
     static int[] getReceivers(WaterwaysPlan.Kind[] kind, double[] filled, int[] x, int[] z, int size) {
+        return getReceivers(kind, filled, new double[kind.length], x, z, size);
+    }
+
+    static int[] getReceivers(WaterwaysPlan.Kind[] kind, double[] filled, double[] bias, int[] x, int[] z, int size) {
         int[] receiver = new int[kind.length];
         Arrays.fill(receiver, -1);
         WaterwaysPool.forEach(kind.length, cell -> {
             if (kind[cell] != WaterwaysPlan.Kind.LAND) return;
-            double steepest = 0;
+            double steepest = Double.NEGATIVE_INFINITY;
             for (int direction = 0; direction < 8; direction++) {
                 int next = neighbor(cell, direction, size);
                 if (next < 0 || filled[next] >= filled[cell]) continue;
-                double fall = (filled[cell] - filled[next]) / Math.hypot(x[next] - x[cell], z[next] - z[cell]);
+                double fall = (filled[cell] - filled[next] + bias[cell] - bias[next])
+                        / Math.hypot(x[next] - x[cell], z[next] - z[cell]);
                 if (fall <= steepest) continue;
                 steepest = fall;
                 receiver[cell] = next;
             }
         });
         return receiver;
+    }
+
+    static int[] mergeParallel(WaterwaysPlan.Kind[] kind, double[] filled, int[] receiver, int[] catchment,
+            int[] order, int threshold, int size) {
+        int[] merged = receiver.clone();
+        for (int cell = 0; cell < kind.length; cell++) {
+            if (kind[cell] != WaterwaysPlan.Kind.LAND || catchment[cell] < threshold || receiver[cell] < 0) continue;
+            int best = -1;
+            int bestCatchment = catchment[receiver[cell]];
+            for (int direction = 0; direction < 8; direction++) {
+                int next = neighbor(cell, direction, size);
+                if (next < 0 || next == receiver[cell] || filled[next] >= filled[cell]) continue;
+                if (kind[next] != WaterwaysPlan.Kind.LAND && kind[next] != WaterwaysPlan.Kind.SINK) continue;
+                if (catchment[next] <= Math.max(bestCatchment, catchment[cell])) continue;
+                best = next;
+                bestCatchment = catchment[next];
+            }
+            if (best >= 0) merged[cell] = best;
+        }
+        System.arraycopy(merged, 0, receiver, 0, receiver.length);
+        return getCatchments(receiver, order);
     }
 
     private static boolean[] flood(WaterwaysPlan.Kind[] kind, float[] ground, double[] filled, int[] order,

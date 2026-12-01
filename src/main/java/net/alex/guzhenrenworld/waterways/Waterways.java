@@ -49,7 +49,8 @@ import org.jetbrains.annotations.NotNull;
  *   <li>河道大弯由 {@link WaterwaysCourse} 在建图时定：横向摆动至多网格边长的 {@link #SWAY} 倍
  *       （{@link Region#sway()}）。取块时再叠一层细抖动：摆动噪声 {@link #MEANDER_NOISE} 在 X/Z 轴各偏至多
  *       {@link #MEANDER} 格；该噪声实例在运行时兼作 {@link WaterwaysRuntime} 识别所属维度 {@code RandomState} 的唯一
- *       身份键。</li>
+ *       身份键。同一噪声按 {@link #ROUTE_SCALE} 放大（约 256 格波长）给出 ±{@link #ROUTE_BIAS} 格的流向偏置
+ *       （{@link #getRouteBias}），只在填洼后严格更低的邻格里挑流向，让平地溪流汇成树状。</li>
  *   <li>干旱域（{@link Region#dry()} 为 {@code true}，如西漠）的河槽是沙底干沟：画出的宽度为水力河宽的
  *       {@link #DRY_SPREAD} 倍（顶宽封顶），只有水力河宽达到 {@link #DRY_WIDTH} 格的主干注水；干沟平底、深至多
  *       {@link #DRY_DEPTH} 格；不成湖；成河阈值是别的域的 {@link #DRY_CATCHMENT} 倍（汇点约 600 处）；汇流达标的汇点做成
@@ -134,12 +135,14 @@ public final class Waterways {
             GuWorld.key(Registries.NOISE, "waterways/meander");
     private static final int MEANDER_OCTAVE = -6;
     private static final double MEANDER_OFFSET = 4096.0;
+    public static final double ROUTE_BIAS = 1.5;
+    public static final double ROUTE_SCALE = 0.25;
     private static final double CLAY = 0.4;
     private static final double SANDY = 0.2;
     private static final double LAKE_GRAVEL = 0.3;
     public static final int BEACH_DEPTH = 1;
     public static final int SHALLOW_DEPTH = 3;
-    public static final String PARAMETERS = String.join("/", "v8", String.valueOf(CELL), String.valueOf(JITTER),
+    public static final String PARAMETERS = String.join("/", "v9", String.valueOf(CELL), String.valueOf(JITTER),
             String.valueOf(MIN_CATCHMENT), String.valueOf(WIDTH_SCALE), String.valueOf(STREAM_WIDTH),
             String.valueOf(MAX_WIDTH), String.valueOf(TRUNK_CATCHMENT), String.valueOf(TRUNK_TOP),
             String.valueOf(LAKE_DEPTH), String.valueOf(LAKE_MIN), String.valueOf(INCISION), String.valueOf(MEANDER),
@@ -154,7 +157,7 @@ public final class Waterways {
             String.valueOf(DRY_SPREAD), String.valueOf(FREEBOARD), String.valueOf(NARROW_FROM),
             String.valueOf(LAKE_MAX_DEPTH), String.valueOf(BREACH_LENGTH), String.valueOf(BREACH_CUT),
             String.valueOf(DRY_CATCHMENT), String.valueOf(PAN_MIN), String.valueOf(PAN_MAX), String.valueOf(PAN_SCALE),
-            String.valueOf(PAN_RIM), String.valueOf(PAN_LIFT),
+            String.valueOf(PAN_RIM), String.valueOf(PAN_LIFT), String.valueOf(ROUTE_BIAS), String.valueOf(ROUTE_SCALE),
             WaterwaysCourse.PARAMETERS);
 
     private Waterways() {}
@@ -222,6 +225,11 @@ public final class Waterways {
 
     public static double getMeanderZ(NormalNoise meander, double x, double z) {
         return MEANDER * Math.clamp(meander.getValue(x, MEANDER_OFFSET, z), -1.0, 1.0);
+    }
+
+    public static double getRouteBias(NormalNoise meander, double x, double z) {
+        return ROUTE_BIAS * Math.clamp(meander.getValue(x * ROUTE_SCALE, 5 * MEANDER_OFFSET, z * ROUTE_SCALE), -1.0,
+                1.0);
     }
 
     public static double getPan(double ratio) {

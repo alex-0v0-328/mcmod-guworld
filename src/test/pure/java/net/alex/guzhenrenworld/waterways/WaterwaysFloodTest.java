@@ -2,7 +2,9 @@ package net.alex.guzhenrenworld.waterways;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,7 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * 小网格上水系规划的排水各步测试：盆地填到最低出口，比湖深的盆地改作汇点（关汇点时成湖，湖面到出口）；每个陆地格流向更低邻格；汇流顺流向逐级累加；
- * 墙不收汇流，被墙围死的陆地终于最低格的汇点。
+ * 墙不收汇流，被墙围死的陆地终于最低格的汇点；缓坡上的流向偏置让平行直溪汇成少数几条，流向仍指向更低邻格；
+ * 并排的小溪并进旁边更低更大的溪流。
  */
 class WaterwaysFloodTest {
 
@@ -203,6 +206,71 @@ class WaterwaysFloodTest {
                 "west comes before north in the direction order");
         assertEquals(5, drain(new float[] {100, 100, 100, 100, 100, 94, 100, 94, 100}),
                 "east comes before south in the direction order");
+    }
+
+    @Test
+    void aRoutingBiasGathersParallelRillsOnAGentlePlaneIntoFewStreams() {
+        int size = 33;
+        int count = size * size;
+        WaterwaysPlan.Kind[] kind = border(size, WaterwaysPlan.Kind.WALL);
+        for (int column = 1; column < size - 1; column++) kind[(size - 1) * size + column] = WaterwaysPlan.Kind.OUTLET;
+        float[] ground = new float[count];
+        double[] bias = new double[count];
+        int[] x = grid(size, true);
+        int[] z = grid(size, false);
+        for (int cell = 0; cell < count; cell++) {
+            ground[cell] = (float) Math.floor(80 - (cell / size) * 0.3);
+            bias[cell] = Waterways.ROUTE_BIAS * Math.cos(2 * Math.PI * (cell % size) / 8.0);
+        }
+        int plain = streams(kind.clone(), ground, null, x, z, size);
+        int biased = streams(kind.clone(), ground, bias, x, z, size);
+        assertTrue(plain >= 20, "a gentle plane drains in parallel rills: " + plain);
+        assertTrue(biased * 2 < plain, "the bias gathers " + plain + " rills into " + biased + " streams");
+    }
+
+    private static int streams(WaterwaysPlan.Kind[] kind, float[] ground, double[] bias, int[] x, int[] z, int size) {
+        int count = size * size;
+        double[] filled = new double[count];
+        int[] order = new int[count];
+        WaterwaysFlood.fill(kind, ground, filled, order, size, false);
+        int[] receiver = bias == null ? WaterwaysFlood.getReceivers(kind, filled, x, z, size)
+                : WaterwaysFlood.getReceivers(kind, filled, bias, x, z, size);
+        for (int cell = 0; cell < count; cell++) {
+            if (kind[cell] != WaterwaysPlan.Kind.LAND) continue;
+            assertTrue(receiver[cell] >= 0 && filled[receiver[cell]] < filled[cell], "cell " + cell + " drains down");
+        }
+        int[] catchment = WaterwaysFlood.getCatchments(receiver, order);
+        int fed = 0;
+        for (int cell = 0; cell < count; cell++) {
+            if (kind[cell] == WaterwaysPlan.Kind.OUTLET && catchment[cell] > 8) fed++;
+        }
+        return fed;
+    }
+
+    @Test
+    void aStreamBesideALargerLowerStreamJoinsIt() {
+        int size = 5;
+        int count = size * size;
+        WaterwaysPlan.Kind[] kind = border(size, WaterwaysPlan.Kind.OUTLET);
+        double[] filled = new double[count];
+        int[] receiver = new int[count];
+        Arrays.fill(receiver, -1);
+        int[] catchment = new int[count];
+        Arrays.fill(catchment, 1);
+        filled[12] = 8;
+        filled[13] = 7;
+        filled[8] = 9;
+        receiver[12] = 17;
+        receiver[13] = 18;
+        receiver[8] = 13;
+        catchment[12] = 5;
+        catchment[13] = 10;
+        catchment[8] = 9;
+        int[] order = IntStream.range(0, count).boxed().sorted(Comparator.comparingDouble(cell -> filled[cell]))
+                .mapToInt(Integer::intValue).toArray();
+        WaterwaysFlood.mergeParallel(kind, filled, receiver, catchment, order, 4, size);
+        assertEquals(13, receiver[12], "the smaller stream beside a larger lower one joins it");
+        assertEquals(13, receiver[8], "a stream already flowing into the larger one keeps its course");
     }
 
     @Test

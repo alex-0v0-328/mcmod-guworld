@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
+import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -49,6 +50,10 @@ import org.slf4j.Logger;
  *       {@code max(5, 2w)} 格岸带碰到的占比、湖中河段格数及最深者、溪流终止的汇点数；另记湖数、湖面积、最大湖与湖深（水面减规划地面）、破口与留作深湖的个数、区域成河阈值下的汇点数与干盘数；有禁区的记禁区中心（荡魂山山心）。</li>
  *   <li>写 {@code <region>.png}（1024 像素对应全区边长）：地面晕渲，水蓝，出口青（干旱区域土黄），墙灰，湖浅蓝，
  *       区域成河阈值（{@link Waterways.Region#minCatchment()}）的溪流画成随宽度加粗的线，穿过深于 1 格的湖处品红点，终止的汇点橙点。</li>
+ *   <li>平行扇：按 64 格窗口记区域成河阈值河段的流向一致性（单位流向矢量和的模除以段数）与间距（窗口面积除以河段
+ *       总长），一致性至少 0.85、间距不超过 40 格的窗口记为平行扇，记窗口数与面积，并在俯视图上用红框标出；另记顺流连续 8 步同向的河段起点占比（平行直溪与 45° 长直线都算）；带
+ *       {@code -Dguworld.waterwaysFanBox=<区域>:x0,z0,x1,z1} 时另记框内的窗口数、平均一致性、平行扇数与河段总长，
+ *       并写 {@code <region>-fan.png}（框内放大，1024 像素对应框边长）。</li>
  *   <li>写 {@code <region>-fall.png}：水位降得最陡的线段前后各至多 {@value #FALL_SEGMENTS} 段的纵剖面，每格
  *       {@value #FALL_PIXELS} 像素；褐为刻前地面，蓝为现行水位（站间线性），红为瀑布方案（守住上游水位直到地面低下去，
  *       再贴地面落下，不低于现行水位）。</li>
@@ -67,6 +72,12 @@ public final class WaterwaysPlanMaps {
     private static final double SURROUNDING = 1024.0;
     private static final int FALL_PIXELS = 4;
     private static final int FALL_STRIDE = 4;
+    private static final int FAN_WINDOW = 64;
+    private static final double FAN_ALIGNMENT = 0.85;
+    private static final double FAN_SPACING = 40.0;
+    private static final int FAN_MIN_CELLS = 4;
+    private static final String FAN_BOX = "guworld.waterwaysFanBox";
+    private static final int STRAIGHT_RUN = 8;
     private static final List<ResourceKey<LevelStem>> STEMS = List.of(SouthernBorder.REGION.levelStem(),
             WesternDesert.REGION.levelStem(), EasternSea.REGION.levelStem(), NorthernPlains.REGION.levelStem(),
             BlissfulLandFoxImmortal.LEVEL_STEM);
@@ -100,7 +111,10 @@ public final class WaterwaysPlanMaps {
                     probe.getRandomState().getOrCreateNoise(Waterways.MEANDER_NOISE));
             LOGGER.info("waterways index {}: {} s, {} segments, {} lake cells", region.name(),
                     "%.1f".formatted((System.nanoTime() - shaping) / 1e9), index.segments(), index.lakeCells());
-            write(plan, directory.resolve(region.name() + ".png"));
+            Fans fans = fans(plan);
+            LOGGER.info("waterways fans {}: {}", region.name(), fans.summary());
+            write(plan, fans, directory.resolve(region.name() + ".png"));
+            zoom(plan, directory.resolve(region.name() + "-fan.png"));
             fall(region.name(), plan.seaLevel(), index, ground, directory.resolve(region.name() + "-fall.png"));
             if (region.keepOut() > 0) {
                 BlockPos centre = Waterways.getKeepOutCentre(probe.getGenerator(), probe.getRandomState());
@@ -268,7 +282,97 @@ public final class WaterwaysPlanMaps {
         return lines;
     }
 
-    private static void write(WaterwaysPlan plan, Path file) {
+    private record Fans(int windows, boolean[] fan, double[] alignment, double[] spacing, String summary) {}
+
+    private static Fans fans(WaterwaysPlan plan) {
+        int threshold = plan.region().minCatchment();
+        double origin = plan.region().origin();
+        int windows = (int) Math.ceil(plan.region().borderSize() / FAN_WINDOW);
+        double[] sumX = new double[windows * windows];
+        double[] sumZ = new double[windows * windows];
+        double[] length = new double[windows * windows];
+        int[] cells = new int[windows * windows];
+        for (int cell = 0; cell < plan.count(); cell++) {
+            if (!plan.isStream(cell, threshold) || plan.receiver(cell) < 0) continue;
+            int next = plan.receiver(cell);
+            double dx = plan.x(next) - plan.x(cell);
+            double dz = plan.z(next) - plan.z(cell);
+            double run = Math.hypot(dx, dz);
+            if (run <= 0) continue;
+            int wx = (int) Math.clamp((plan.x(cell) - origin) / FAN_WINDOW, 0, windows - 1);
+            int wz = (int) Math.clamp((plan.z(cell) - origin) / FAN_WINDOW, 0, windows - 1);
+            int window = wz * windows + wx;
+            sumX[window] += dx / run;
+            sumZ[window] += dz / run;
+            length[window] += run;
+            cells[window]++;
+        }
+        boolean[] fan = new boolean[windows * windows];
+        double[] alignment = new double[windows * windows];
+        double[] spacing = new double[windows * windows];
+        int streamWindows = 0;
+        int fanWindows = 0;
+        double alignmentSum = 0;
+        for (int window = 0; window < fan.length; window++) {
+            if (cells[window] == 0) continue;
+            alignment[window] = Math.hypot(sumX[window], sumZ[window]) / cells[window];
+            spacing[window] = FAN_WINDOW * FAN_WINDOW / length[window];
+            if (cells[window] < FAN_MIN_CELLS) continue;
+            streamWindows++;
+            alignmentSum += alignment[window];
+            fan[window] = alignment[window] >= FAN_ALIGNMENT && spacing[window] <= FAN_SPACING;
+            if (fan[window]) fanWindows++;
+        }
+        int straight = 0;
+        int streamCells = 0;
+        for (int cell = 0; cell < plan.count(); cell++) {
+            if (!plan.isStream(cell, threshold) || plan.receiver(cell) < 0) continue;
+            streamCells++;
+            int step = plan.receiver(cell) - cell;
+            int run = 1;
+            for (int down = plan.receiver(cell); run < STRAIGHT_RUN; run++) {
+                int next = plan.receiver(down);
+                if (next < 0 || next - down != step || !plan.isStream(down, threshold)) break;
+                down = next;
+            }
+            if (run >= STRAIGHT_RUN) straight++;
+        }
+        double km2 = FAN_WINDOW * FAN_WINDOW / 1e6;
+        String summary = ("%d windows of %d blocks with >= %d stream cells, mean alignment %.3f; parallel fans "
+                + "(alignment >= %.2f, spacing <= %.0f) %d windows, %.2f km2 (%.1f%% of stream windows)").formatted(
+                streamWindows, FAN_WINDOW, FAN_MIN_CELLS, streamWindows > 0 ? alignmentSum / streamWindows : 0.0,
+                FAN_ALIGNMENT, FAN_SPACING, fanWindows, fanWindows * km2,
+                streamWindows > 0 ? 100.0 * fanWindows / streamWindows : 0.0)
+                + "; stream cells starting a straight run of >= %d same-direction steps %.1f%%".formatted(STRAIGHT_RUN,
+                streamCells > 0 ? 100.0 * straight / streamCells : 0.0);
+        String box = System.getProperty(FAN_BOX, "");
+        if (box.startsWith(plan.region().name() + ":")) {
+            String[] parts = box.substring(plan.region().name().length() + 1).split(",");
+            int x0 = Integer.parseInt(parts[0]);
+            int z0 = Integer.parseInt(parts[1]);
+            int x1 = Integer.parseInt(parts[2]);
+            int z1 = Integer.parseInt(parts[3]);
+            int inside = 0;
+            int inFans = 0;
+            double inAlignment = 0;
+            double inLength = 0;
+            for (int window = 0; window < fan.length; window++) {
+                double wx = origin + (window % windows + 0.5) * FAN_WINDOW;
+                double wz = origin + (window / windows + 0.5) * FAN_WINDOW;
+                if (wx < x0 || wx > x1 || wz < z0 || wz > z1 || cells[window] < FAN_MIN_CELLS) continue;
+                inside++;
+                inAlignment += alignment[window];
+                inLength += length[window];
+                if (fan[window]) inFans++;
+            }
+            summary += "; box x %d..%d z %d..%d: %d stream windows, mean alignment %.3f, fans %d, stream length %.1f km"
+                    .formatted(x0, x1, z0, z1, inside, inside > 0 ? inAlignment / inside : 0.0, inFans,
+                            inLength / 1000);
+        }
+        return new Fans(windows, fan, alignment, spacing, summary);
+    }
+
+    private static void write(WaterwaysPlan plan, Fans fans, Path file) {
         BufferedImage image = new BufferedImage(IMAGE, IMAGE, BufferedImage.TYPE_INT_RGB);
         int size = plan.size();
         boolean dry = plan.region().dry();
@@ -296,6 +400,14 @@ public final class WaterwaysPlanMaps {
             graphics.draw(new Line2D.Double((plan.x(cell) - origin) * scale, (plan.z(cell) - origin) * scale,
                     (plan.x(next) - origin) * scale, (plan.z(next) - origin) * scale));
         }
+        graphics.setColor(Color.RED);
+        graphics.setStroke(new BasicStroke(1.5f));
+        double box = FAN_WINDOW * scale;
+        for (int window = 0; window < fans.fan().length; window++) {
+            if (!fans.fan()[window]) continue;
+            graphics.draw(new Rectangle2D.Double(window % fans.windows() * box, window / fans.windows() * box, box,
+                    box));
+        }
         graphics.setColor(Color.MAGENTA);
         for (int cell = 0; cell < plan.count(); cell++) {
             if (!plan.isStream(cell, plan.region().minCatchment()) || plan.depression(cell) <= DEEP) continue;
@@ -308,6 +420,44 @@ public final class WaterwaysPlanMaps {
             if (plan.catchment(cell) < plan.region().minCatchment()) continue;
             graphics.fill(new Ellipse2D.Double((plan.x(cell) - origin) * scale - 2.5,
                     (plan.z(cell) - origin) * scale - 2.5, 5, 5));
+        }
+        graphics.dispose();
+        try {
+            Files.createDirectories(file.getParent());
+            ImageIO.write(image, "png", file.toFile());
+        } catch (IOException exception) {
+            throw new UncheckedIOException("cannot write " + file, exception);
+        }
+    }
+
+    private static void zoom(WaterwaysPlan plan, Path file) {
+        String box = System.getProperty(FAN_BOX, "");
+        if (!box.startsWith(plan.region().name() + ":")) return;
+        String[] parts = box.substring(plan.region().name().length() + 1).split(",");
+        double x0 = Integer.parseInt(parts[0]);
+        double z0 = Integer.parseInt(parts[1]);
+        double side = Math.max(Integer.parseInt(parts[2]) - x0, Integer.parseInt(parts[3]) - z0);
+        double scale = IMAGE / side;
+        BufferedImage image = new BufferedImage(IMAGE, IMAGE, BufferedImage.TYPE_INT_RGB);
+        double origin = plan.region().origin();
+        int size = plan.size();
+        for (int py = 0; py < IMAGE; py++) {
+            for (int px = 0; px < IMAGE; px++) {
+                int column = (int) Math.clamp((x0 + px / scale - origin) / plan.region().cell(), 0, size - 1);
+                int row = (int) Math.clamp((z0 + py / scale - origin) / plan.region().cell(), 0, size - 1);
+                image.setRGB(px, py, ground(plan, row * size + column, plan.region().dry()));
+            }
+        }
+        Graphics2D graphics = image.createGraphics();
+        graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        graphics.setColor(new Color(20, 50, 220));
+        int threshold = plan.region().minCatchment();
+        for (int cell = 0; cell < plan.count(); cell++) {
+            if (!plan.isStream(cell, threshold) || plan.receiver(cell) < 0) continue;
+            int next = plan.receiver(cell);
+            graphics.setStroke(new BasicStroke((float) (1.5 + plan.width(cell, threshold) / 2)));
+            graphics.draw(new Line2D.Double((plan.x(cell) - x0) * scale, (plan.z(cell) - z0) * scale,
+                    (plan.x(next) - x0) * scale, (plan.z(next) - z0) * scale));
         }
         graphics.dispose();
         try {
