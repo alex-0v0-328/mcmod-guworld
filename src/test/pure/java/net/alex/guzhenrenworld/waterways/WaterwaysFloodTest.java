@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * 小网格上水系规划的排水各步测试：盆地填到最低出口，比湖深的盆地改作汇点（关汇点时成湖，湖面到出口）；每个陆地格流向更低邻格；汇流顺流向逐级累加；
  * 墙不收汇流，被墙围死的陆地终于最低格的汇点；缓坡上的流向偏置让平行直溪汇成少数几条，流向仍指向更低邻格；
- * 并排的小溪并进旁边更低更大的溪流。
+ * 并排的小溪并进旁边更低更大的溪流；按噪声加权的填洼仍让每格顺流而下、增量仍是万分之一格量级。
  */
 class WaterwaysFloodTest {
 
@@ -271,6 +271,34 @@ class WaterwaysFloodTest {
         WaterwaysFlood.mergeParallel(kind, filled, receiver, catchment, order, 4, size);
         assertEquals(13, receiver[12], "the smaller stream beside a larger lower one joins it");
         assertEquals(13, receiver[8], "a stream already flowing into the larger one keeps its course");
+    }
+
+    @Test
+    void aWeightedFillStillDrainsEveryCellAndStaysWithinItsIncrements() {
+        int size = 41;
+        int count = size * size;
+        WaterwaysPlan.Kind[] kind = border(size, WaterwaysPlan.Kind.WALL);
+        kind[(size - 1) * size + size / 2] = WaterwaysPlan.Kind.OUTLET;
+        float[] ground = new float[count];
+        Arrays.fill(ground, 100F);
+        double[] weight = new double[count];
+        for (int cell = 0; cell < count; cell++) {
+            weight[cell] = 1 + Waterways.FLAT_WEIGHT * Math.sin(2 * Math.PI * (cell % size) / 10.0)
+                    * Math.sin(2 * Math.PI * (cell / size) / 10.0);
+        }
+        double[] filled = new double[count];
+        int[] order = new int[count];
+        WaterwaysFlood.fill(kind, ground, filled, order, size, false, weight);
+        int[] receiver = WaterwaysFlood.getReceivers(kind, filled, grid(size, true), grid(size, false), size);
+        int[] catchment = WaterwaysFlood.getCatchments(receiver, order);
+        for (int cell = 0; cell < count; cell++) {
+            if (kind[cell] != WaterwaysPlan.Kind.LAND) continue;
+            assertTrue(receiver[cell] >= 0 && filled[receiver[cell]] < filled[cell], "cell " + cell + " drains down");
+            assertTrue(filled[cell] - ground[cell] <= size * (1 + Waterways.FLAT_WEIGHT) * WaterwaysFlood.EPSILON,
+                    "the weighted increments stay tiny");
+        }
+        assertEquals((size - 2) * (size - 2) + 1, catchment[(size - 1) * size + size / 2],
+                "every land cell still reaches the outlet");
     }
 
     @Test

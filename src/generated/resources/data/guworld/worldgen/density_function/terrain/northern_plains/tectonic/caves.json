@@ -1,7 +1,7 @@
 {
   "type": "guworld:surface_caves",
   "depth": "guworld:terrain/northern_plains/tectonic/depth",
-  "entrance_offset": -0.08,
+  "entrance_offset": 0.0,
   "entrance_scale": 5.0,
   "entrances": "minecraft:overworld/caves/entrances",
   "fade": 0.25,

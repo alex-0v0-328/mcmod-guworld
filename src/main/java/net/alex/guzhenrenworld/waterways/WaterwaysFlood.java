@@ -8,7 +8,9 @@ import java.util.List;
  * <ul>
  *   <li>{@link #fill} 执行带微小梯度增量 {@link #EPSILON} 的 Priority-Flood 算法（Barnes 等，2014）：以水体、河口与边界
  *       格为初始种子，在八邻域网格（下标 {@code row * size + column}）上优先扩展最低格，将封闭洼地抬升至最低溢流口高度
- *       并按出队顺序记录拓扑序。</li>
+ *       并按出队顺序记录拓扑序。可传每格权重乘到增量上（规划传 {@code 1 + 0.9 × 流向噪声}）：等权时填平区的增量按切比雪夫
+ *       距离一圈圈铺开，溪流在湖面和平地上走成尺子般的 45° 直线；加权后按加权最短路铺开，平地上的流向随噪声弯曲。增量
+ *       仍为万分之一格量级，不影响湖与汇点的判定。</li>
  *   <li>干旱域（{@code sinks}）每轮填洼后扫描八邻域局部最低点：若填平深度超过浅湖上限 {@link Waterways#LAKE_DEPTH}，则将该谷底格标记为内流汇点
  *       （{@link WaterwaysPlan.Kind#SINK}）并作为新种子重跑填洼（至多迭代 {@link #MAX_SINK_PASSES} 轮），使流入深谷的溪
  *       流自然终止于谷底，避免填出数十格深的人工湖或切穿高耸山脊；比较邻格时不看墙，否则贴着更低墙格的谷底永远成不了
@@ -50,8 +52,13 @@ final class WaterwaysFlood {
 
     static void fill(WaterwaysPlan.Kind[] kind, float[] ground, double[] filled, int[] order, int size,
             boolean sinks) {
+        fill(kind, ground, filled, order, size, sinks, null);
+    }
+
+    static void fill(WaterwaysPlan.Kind[] kind, float[] ground, double[] filled, int[] order, int size,
+            boolean sinks, double[] weight) {
         for (int pass = 0; ; pass++) {
-            boolean[] closed = flood(kind, ground, filled, order, size);
+            boolean[] closed = flood(kind, ground, filled, order, size, weight);
             if (addEnclosedSinks(kind, ground, closed, size)) {
                 pass--;
                 continue;
@@ -215,7 +222,7 @@ final class WaterwaysFlood {
     }
 
     private static boolean[] flood(WaterwaysPlan.Kind[] kind, float[] ground, double[] filled, int[] order,
-            int size) {
+            int size, double[] weight) {
         int count = kind.length;
         boolean[] closed = new boolean[count];
         int popped = 0;
@@ -236,7 +243,7 @@ final class WaterwaysFlood {
             for (int direction = 0; direction < 8; direction++) {
                 int next = neighbor(cell, direction, size);
                 if (next < 0 || closed[next]) continue;
-                filled[next] = Math.max(ground[next], filled[cell] + EPSILON);
+                filled[next] = Math.max(ground[next], filled[cell] + EPSILON * (weight == null ? 1 : weight[next]));
                 closed[next] = true;
                 open.push(filled[next], next);
             }

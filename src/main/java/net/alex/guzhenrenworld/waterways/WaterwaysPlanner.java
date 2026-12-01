@@ -67,8 +67,12 @@ public final class WaterwaysPlanner {
         int[] order = new int[count];
         NormalNoise meander = random.getOrCreateNoise(Waterways.MEANDER_NOISE);
         double[] bias = new double[count];
-        for (int cell = 0; cell < count; cell++) bias[cell] = Waterways.getRouteBias(meander, x[cell], z[cell]);
-        WaterwaysFlood.fill(kind, ground, filled, order, size, region.dry());
+        double[] weight = new double[count];
+        for (int cell = 0; cell < count; cell++) {
+            bias[cell] = Waterways.getRouteBias(meander, x[cell], z[cell]);
+            weight[cell] = 1 + Waterways.FLAT_WEIGHT * bias[cell] / Waterways.ROUTE_BIAS;
+        }
+        WaterwaysFlood.fill(kind, ground, filled, order, size, region.dry(), weight);
         int[] receiver = WaterwaysFlood.getReceivers(kind, filled, bias, x, z, size);
         int[] catchment = WaterwaysFlood.mergeParallel(kind, filled, receiver, WaterwaysFlood.getCatchments(receiver,
                 order), order, region.minCatchment(), size);
@@ -79,7 +83,7 @@ public final class WaterwaysPlanner {
         int[] lake = WaterwaysFlood.getLakes(kind, ground, filled, size, spills);
         int[] breaches = WaterwaysFlood.breach(kind, ground, receiver, lake, spills, x, z);
         if (breaches[0] > 0) {
-            WaterwaysFlood.fill(kind, ground, filled, order, size, false);
+            WaterwaysFlood.fill(kind, ground, filled, order, size, false, weight);
             receiver = WaterwaysFlood.getReceivers(kind, filled, bias, x, z, size);
             catchment = WaterwaysFlood.mergeParallel(kind, filled, receiver, WaterwaysFlood.getCatchments(receiver,
                     order), order, region.minCatchment(), size);

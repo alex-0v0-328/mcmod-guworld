@@ -137,12 +137,13 @@ public final class Waterways {
     private static final double MEANDER_OFFSET = 4096.0;
     public static final double ROUTE_BIAS = 1.5;
     public static final double ROUTE_SCALE = 0.25;
+    public static final double FLAT_WEIGHT = 0.9;
     private static final double CLAY = 0.4;
     private static final double SANDY = 0.2;
     private static final double LAKE_GRAVEL = 0.3;
     public static final int BEACH_DEPTH = 1;
     public static final int SHALLOW_DEPTH = 3;
-    public static final String PARAMETERS = String.join("/", "v9", String.valueOf(CELL), String.valueOf(JITTER),
+    public static final String PARAMETERS = String.join("/", "v10", String.valueOf(CELL), String.valueOf(JITTER),
             String.valueOf(MIN_CATCHMENT), String.valueOf(WIDTH_SCALE), String.valueOf(STREAM_WIDTH),
             String.valueOf(MAX_WIDTH), String.valueOf(TRUNK_CATCHMENT), String.valueOf(TRUNK_TOP),
             String.valueOf(LAKE_DEPTH), String.valueOf(LAKE_MIN), String.valueOf(INCISION), String.valueOf(MEANDER),
@@ -158,6 +159,7 @@ public final class Waterways {
             String.valueOf(LAKE_MAX_DEPTH), String.valueOf(BREACH_LENGTH), String.valueOf(BREACH_CUT),
             String.valueOf(DRY_CATCHMENT), String.valueOf(PAN_MIN), String.valueOf(PAN_MAX), String.valueOf(PAN_SCALE),
             String.valueOf(PAN_RIM), String.valueOf(PAN_LIFT), String.valueOf(ROUTE_BIAS), String.valueOf(ROUTE_SCALE),
+            String.valueOf(FLAT_WEIGHT),
             WaterwaysCourse.PARAMETERS);
 
     private Waterways() {}

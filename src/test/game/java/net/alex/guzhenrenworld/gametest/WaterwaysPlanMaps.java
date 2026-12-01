@@ -52,7 +52,7 @@ import org.slf4j.Logger;
  *       区域成河阈值（{@link Waterways.Region#minCatchment()}）的溪流画成随宽度加粗的线，穿过深于 1 格的湖处品红点，终止的汇点橙点。</li>
  *   <li>平行扇：按 64 格窗口记区域成河阈值河段的流向一致性（单位流向矢量和的模除以段数）与间距（窗口面积除以河段
  *       总长），一致性至少 0.85、间距不超过 40 格的窗口记为平行扇，记窗口数与面积，并在俯视图上用红框标出；另记顺流连续 8 步同向的河段起点占比（平行直溪与 45° 长直线都算）；带
- *       {@code -Dguworld.waterwaysFanBox=<区域>:x0,z0,x1,z1} 时另记框内的窗口数、平均一致性、平行扇数与河段总长，
+ *       {@code -Dguworld.waterwaysFanBox=<区域>:x0,z0,x1,z1} 时另记框内的窗口数、平均一致性、平行扇数、河段总长与连续 8 步同向的起点占比，
  *       并写 {@code <region>-fan.png}（框内放大，1024 像素对应框边长）。</li>
  *   <li>写 {@code <region>-fall.png}：水位降得最陡的线段前后各至多 {@value #FALL_SEGMENTS} 段的纵剖面，每格
  *       {@value #FALL_PIXELS} 像素；褐为刻前地面，蓝为现行水位（站间线性），红为瀑布方案（守住上游水位直到地面低下去，
@@ -78,6 +78,7 @@ public final class WaterwaysPlanMaps {
     private static final int FAN_MIN_CELLS = 4;
     private static final String FAN_BOX = "guworld.waterwaysFanBox";
     private static final int STRAIGHT_RUN = 8;
+    private static final double FLAT_DEPRESSION = 0.01;
     private static final List<ResourceKey<LevelStem>> STEMS = List.of(SouthernBorder.REGION.levelStem(),
             WesternDesert.REGION.levelStem(), EasternSea.REGION.levelStem(), NorthernPlains.REGION.levelStem(),
             BlissfulLandFoxImmortal.LEVEL_STEM);
@@ -325,6 +326,7 @@ public final class WaterwaysPlanMaps {
         }
         int straight = 0;
         int streamCells = 0;
+        boolean[] straightStart = new boolean[plan.count()];
         for (int cell = 0; cell < plan.count(); cell++) {
             if (!plan.isStream(cell, threshold) || plan.receiver(cell) < 0) continue;
             streamCells++;
@@ -335,7 +337,10 @@ public final class WaterwaysPlanMaps {
                 if (next < 0 || next - down != step || !plan.isStream(down, threshold)) break;
                 down = next;
             }
-            if (run >= STRAIGHT_RUN) straight++;
+            if (run >= STRAIGHT_RUN) {
+                straight++;
+                straightStart[cell] = true;
+            }
         }
         double km2 = FAN_WINDOW * FAN_WINDOW / 1e6;
         String summary = ("%d windows of %d blocks with >= %d stream cells, mean alignment %.3f; parallel fans "
@@ -365,9 +370,21 @@ public final class WaterwaysPlanMaps {
                 inLength += length[window];
                 if (fan[window]) inFans++;
             }
+            int boxCells = 0;
+            int boxStraight = 0;
+            int boxFilled = 0;
+            for (int cell = 0; cell < plan.count(); cell++) {
+                if (!plan.isStream(cell, threshold) || plan.receiver(cell) < 0) continue;
+                if (plan.x(cell) < x0 || plan.x(cell) > x1 || plan.z(cell) < z0 || plan.z(cell) > z1) continue;
+                boxCells++;
+                if (straightStart[cell]) boxStraight++;
+                if (straightStart[cell] && plan.depression(cell) > FLAT_DEPRESSION) boxFilled++;
+            }
             summary += "; box x %d..%d z %d..%d: %d stream windows, mean alignment %.3f, fans %d, stream length %.1f km"
                     .formatted(x0, x1, z0, z1, inside, inside > 0 ? inAlignment / inside : 0.0, inFans,
-                            inLength / 1000);
+                            inLength / 1000)
+                    + ", straight-run starts %.1f%% of %d stream cells (%d of them on filled flats)".formatted(
+                    boxCells > 0 ? 100.0 * boxStraight / boxCells : 0.0, boxCells, boxFilled);
         }
         return new Fans(windows, fan, alignment, spacing, summary);
     }
