@@ -35,11 +35,13 @@ import net.alex.guzhenrenworld.dimension.region.Region;
 import net.alex.guzhenrenworld.dimension.southernborder.SouthernBorder;
 import net.alex.guzhenrenworld.dimension.westerndesert.WesternDesert;
 import net.alex.guzhenrenworld.waterways.GroundHeights;
+import net.alex.guzhenrenworld.waterways.KarstNetwork;
 import net.alex.guzhenrenworld.waterways.WaterwaysCarver;
 import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
 import net.alex.guzhenrenworld.waterways.WaterwaysIndex;
 import net.alex.guzhenrenworld.waterways.WaterwaysRuntime;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -190,6 +192,7 @@ public final class TerrainAtlasMaps {
                     probe.getRandomState(), RegionProbe.SEED)).orElse(null);
             WaterwaysIndex index = carver == null ? null : carver.getIndex();
             double carverSeconds = (System.nanoTime() - started) / 1e9;
+            if (carver != null) karst(carver, directory.resolve(name + "-karst.txt"), lines);
             //endregion
 
             //region Grid [网格]
@@ -237,6 +240,7 @@ public final class TerrainAtlasMaps {
             if (sections) {
                 if (carver != null) WaterwaysRuntime.attach(probe.getRandomState(), carver);
                 try {
+                    if (carver != null) karstSky(carver, probe, atlas.minY() + atlas.height(), lines);
                     lines.addAll(TerrainAtlasSections.run(helper, probe, carver, name, atlas.minY(), atlas.height(),
                             windows, directory));
                 } finally {
@@ -1253,4 +1257,69 @@ public final class TerrainAtlasMaps {
     }
 
     private record WindowScore(int x, int z, double land, double mean, double std, long shore) {}
+
+    private static void karst(WaterwaysCarver carver, Path file, List<String> lines) {
+        long started = System.nanoTime();
+        KarstNetwork karst = carver.getKarst();
+        double seconds = (System.nanoTime() - started) / 1e9;
+        if (karst.segments() == 0) return;
+        double length = 0;
+        double wet = 0;
+        StringBuilder rows = new StringBuilder("x0 y0 z0 x1 y1 z1 radius level%n".formatted());
+        for (int s = 0; s < karst.segments(); s++) {
+            double piece = Math.sqrt(Math.pow(karst.x1(s) - karst.x0(s), 2) + Math.pow(karst.y1(s) - karst.y0(s), 2)
+                    + Math.pow(karst.z1(s) - karst.z0(s), 2));
+            length += piece;
+            if (!Float.isNaN(karst.level(s)) && Math.min(karst.y0(s), karst.y1(s)) < karst.level(s)) wet += piece;
+            rows.append("%.1f %.1f %.1f %.1f %.1f %.1f %.1f %.1f%n".formatted(karst.x0(s), karst.y0(s),
+                    karst.z0(s), karst.x1(s), karst.y1(s), karst.z1(s), karst.radius(s), karst.level(s)));
+        }
+        lines.add("karst: %d segments, %.0f blocks of tubes, %.0f of them under water, built in %.2f s".formatted(
+                karst.segments(), length, wet, seconds));
+        try {
+            Files.writeString(file, rows);
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    // Whether each karst mouth reaches open sky through the carved terrain: a sinkhole when its shaft column is air from
+    // the shaft bottom up to the build limit, a spring when a point just above the water on its last segment is air
+    // with only air above it.
+    private static void karstSky(WaterwaysCarver carver, RegionProbe probe, int top, List<String> lines) {
+        KarstNetwork karst = carver.getKarst();
+        if (karst.mouths() == 0) return;
+        DensityFunction terrain = probe.getRouter().finalDensity();
+        int[] open = new int[2];
+        int[] total = new int[2];
+        StringBuilder where = new StringBuilder();
+        for (int m = 0; m < karst.mouths(); m++) {
+            float[] mouth = karst.mouth(m);
+            int type = (int) mouth[0];
+            total[type]++;
+            boolean sky = false;
+            if (type == 0) {
+                sky = isOpen(terrain, Math.round(mouth[4]), Math.round(mouth[2]) + 2, Math.round(mouth[6]), top);
+            } else {
+                for (int step = 0; step <= 6 && !sky; step++) {
+                    double t = step / 6.0;
+                    int x = (int) Math.round(mouth[1] + (mouth[4] - mouth[1]) * t);
+                    int z = (int) Math.round(mouth[3] + (mouth[6] - mouth[3]) * t);
+                    sky = isOpen(terrain, x, Math.round(mouth[2]) + 1, z, top);
+                }
+            }
+            if (sky) open[type]++;
+            where.append(" %s(%.0f %.0f %.0f)%s".formatted(type == 0 ? "sink" : "spring", mouth[4], mouth[5],
+                    mouth[6], sky ? "+" : "-"));
+        }
+        lines.add("karst mouths open to the sky: sinkholes %d of %d, springs %d of %d;%s".formatted(open[0], total[0],
+                open[1], total[1], where));
+    }
+
+    private static boolean isOpen(DensityFunction terrain, int x, int from, int z, int top) {
+        for (int y = from; y < top; y++) {
+            if (terrain.compute(new DensityFunction.SinglePointContext(x, y, z)) > 0) return false;
+        }
+        return true;
+    }
 }

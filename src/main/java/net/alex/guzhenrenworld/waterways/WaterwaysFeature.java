@@ -50,6 +50,7 @@ import org.jetbrains.annotations.Nullable;
  *       （{@link Waterways#getPanBed}），不放水。</li>
  *   <li>新放置或充当底面的水源方块若水平四邻接存在开放方块（如顺流而下的河道台阶），会立即调度一次水流体刻，使区块加载
  *       后水流自然衔接。</li>
+ *   <li>喀斯特地下河：只在 {@link KarstNetwork} 登记的湿管段里、低于该段水位的空气格放水（{@link KarstNetwork#getWater}）。</li>
  * </ul>
  */
 
@@ -86,9 +87,24 @@ public final class WaterwaysFeature extends Feature<NoneFeatureConfiguration> {
         for (int x = chunk.getMinBlockX(); x <= chunk.getMaxBlockX(); x++) {
             for (int z = chunk.getMinBlockZ(); z <= chunk.getMaxBlockZ(); z++) {
                 fill(carver, channels, x, z, level, setter, water);
+                fillKarst(carver.getKarst(), x, z, level, setter, water);
             }
         }
         return water;
+    }
+
+    private static void fillKarst(KarstNetwork karst, int x, int z, BlockGetter level,
+            BiConsumer<BlockPos, BlockState> setter, List<BlockPos> water) {
+        int[] span = karst.getSpan(x, z);
+        if (span == null) return;
+        BlockPos.MutableBlockPos column = new BlockPos.MutableBlockPos(x, 0, z);
+        for (int y = span[0]; y <= span[1]; y++) {
+            if (Double.isNaN(karst.getWater(x, y, z))) continue;
+            if (!level.getBlockState(column.setY(y)).isAir()) continue;
+            BlockPos pos = column.immutable();
+            setter.accept(pos, Blocks.WATER.defaultBlockState());
+            water.add(pos);
+        }
     }
 
     public static boolean touchesOpen(BlockGetter level, BlockPos pos) {

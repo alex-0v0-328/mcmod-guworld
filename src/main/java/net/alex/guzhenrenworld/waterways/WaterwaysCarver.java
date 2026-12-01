@@ -41,6 +41,7 @@ import org.slf4j.Logger;
  *       区块地形副本）。</li>
  *   <li>由于噪声生成会对同一水平列的每个实心高度格重复调用 {@link #getSurface}，每个线程通过 {@link #columns} 维护一个
  *       {@link #COLUMNS} 槽位的直接映射列缓存，使同一水平列只求值一次。</li>
+ *   <li>喀斯特洞网（{@link KarstNetwork}）在后台建图里紧接索引由 {@link KarstPlanner} 建好，{@link #getKarst} 取用。</li>
  * </ul>
  */
 
@@ -56,6 +57,7 @@ public final class WaterwaysCarver {
     private final NormalNoise meander;
     private final double keptOut;
     private final Supplier<BlockPos> centre;
+    private volatile KarstNetwork karst = KarstNetwork.empty();
     private final WaterwaysBuild<WaterwaysIndex> build;
     private final ThreadLocal<Columns> columns = ThreadLocal.withInitial(Columns::new);
     private volatile WaterwaysIndex ready;
@@ -68,6 +70,9 @@ public final class WaterwaysCarver {
         this.build = new WaterwaysBuild<>(WaterwaysQueue.SHARED, region.name(), cancelled -> {
             long started = System.nanoTime();
             WaterwaysIndex index = builder.apply(ground, cancelled);
+            KarstPlanner.Stats[] stats = new KarstPlanner.Stats[1];
+            karst = KarstPlanner.plan(region, generator.getBiomeSource(), ground, index, stats);
+            if (stats[0].cells() > 0) LOGGER.info("Karst of {}: {}", region.name(), stats[0]);
             LOGGER.info("Waterways of {}: {} segments in {} s", region.name(), index.segments(),
                     "%.1f".formatted((System.nanoTime() - started) / 1e9));
             return index;
@@ -99,6 +104,11 @@ public final class WaterwaysCarver {
 
     void cancel() {
         build.cancel();
+    }
+
+    public KarstNetwork getKarst() {
+        getIndex();
+        return karst;
     }
 
     public WaterwaysIndex getIndex() {

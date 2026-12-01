@@ -28,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
  *       {@link WaterwaysCarver}；未挂载雕刻器的独立 {@code RandomState}（如纯单元测试）直接原样返回底层地形密度。</li>
  *   <li>每个区块通过 {@link #mapAll} 克隆出独立的密度函数副本，并在首次遇到实心方块时解析一次雕刻器缓存到不可变包装记录
  *       {@link Lookup} 中，利用单引用写入实现无锁线程安全。</li>
+ *   <li>地形密度另与 {@link KarstNetwork#getDensity}（喀斯特洞道）取小：洞网外为正无穷，原样不动。</li>
  * </ul>
  */
 
@@ -139,7 +140,9 @@ public final class WaterwaysDensity implements DensityFunction {
         if (carver == null) return density;
         double surface = carver.getSurface(context.blockX(), context.blockZ(),
                 context instanceof NoiseChunk ? argument : null);
-        return surface == Double.POSITIVE_INFINITY ? density : Math.min(density, SLOPE * (surface - context.blockY()));
+        double carved = surface == Double.POSITIVE_INFINITY ? density
+                : Math.min(density, SLOPE * (surface - context.blockY()));
+        return Math.min(carved, carver.getKarst().getDensity(context.blockX(), context.blockY(), context.blockZ()));
     }
 
     private record Lookup(@Nullable WaterwaysCarver carver) {}
