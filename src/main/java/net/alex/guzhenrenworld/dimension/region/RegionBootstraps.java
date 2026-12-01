@@ -13,6 +13,7 @@ import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Replicas;
 import net.alex.guzhenrenworld.biome.Reshaping;
 import net.alex.guzhenrenworld.biome.SurfaceCaves;
+import net.alex.guzhenrenworld.biome.UndergroundLakes;
 import net.alex.guzhenrenworld.biome.SurfaceDepths;
 import net.alex.guzhenrenworld.biome.SurfacePruning;
 import net.alex.guzhenrenworld.biome.TerrainHooks;
@@ -50,8 +51,8 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       滤掉所有不匹配的结构集（{@code ChunkGeneratorStructureState.createForNormal}），实现零结构探测开销。</li>
  *   <li>{@link #registerDensityFunctions} 将各域自定义的 {@code ocean_offset}、{@code vertical_scale}、{@code dunes}
  *       （{@link Region.Hooks}）及维度高度上下限（{@code min_y}、{@code max_y}）注册到
- *       {@code guworld:terrain/<region>/hook/*}，同时对移植函数依次应用域重塑补丁、贴地洞穴补丁（{@link SurfaceCaves}）与
- *       {@link ColumnCaches} 列缓存。</li>
+ *       {@code guworld:terrain/<region>/hook/*}，同时对移植函数依次应用域重塑补丁、地下湖补丁（{@link UndergroundLakes}）、
+ *       贴地洞穴补丁（{@link SurfaceCaves}）与 {@link ColumnCaches} 列缓存。</li>
  *   <li>噪声与密度函数的注册另有按名字、钩子与高度上下限的重载，狐仙福地（{@code dimension.blissfulland}）借它注册自己
  *       的 Tectonic 副本，开关与列缓存同四域。</li>
  *   <li>{@link #JUNGLE_PILLARS}、{@link #UNDERGROUND_RIVERS} 与 {@link #LAVA_TUNNELS} 三项高开销 Tectonic 特性在四域中
@@ -122,8 +123,9 @@ public final class RegionBootstraps {
     private static BiFunction<String, JsonElement, JsonElement> getPatch(Region.Hooks hooks, int seaLevel) {
         BiFunction<String, JsonElement, JsonElement> columnCaches = ColumnCaches.ofPorted();
         BiFunction<String, JsonElement, JsonElement> caves = SurfaceCaves.ofPorted(seaLevel, hooks.entranceOffset());
-        return (function, json) -> columnCaches.apply(function, caves.apply(function,
-                Reshaping.fillValleys(function, hooks.reshape().apply(function, json))));
+        BiFunction<String, JsonElement, JsonElement> lakes = UndergroundLakes.ofPorted();
+        return (function, json) -> columnCaches.apply(function, caves.apply(function, lakes.apply(function,
+                Reshaping.fillValleys(function, hooks.reshape().apply(function, json)))));
     }
 
     private static Set<String> getHooked() {

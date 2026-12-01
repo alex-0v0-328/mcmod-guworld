@@ -23,7 +23,8 @@ import org.jetbrains.annotations.NotNull;
  *       位置（0–1）把洞穴密度减去 {@code shaft_bias} 倍该值：Tectonic 的奶酪洞在山体高度上几乎全为正（实心），这样只在
  *       这些列里让洞变大、上下连通。</li>
  *   <li>洞口：偏移样条不低于 {@code raised}、地表深度不小于 0，且地表深度小于 {@code reach} 或 Tectonic 深度小于
- *       {@code tunnel_depth} 时，再与 {@code entrance_scale × (entrances + entrance_offset)} 取小（负偏移多开，洞口带与下面的隧道一起放宽；正偏移少开，只收 {@code reach} 以内的洞口带，隧道不变）：原版洞口的意面隧道穿过实心
+ *       {@code tunnel_depth} 时，再与 {@code entrance_scale × (entrances + entrance_offset)} 取小（负偏移多开，洞口带与
+ *       下面的隧道一起放宽；正偏移少开，只收 {@code reach} 以内的洞口带，隧道不变）：原版洞口的意面隧道穿过实心
  *       山芯，把地表洞口接到下面的 Tectonic 洞网。</li>
  *   <li>为什么写成一个类：同样的式子用原版密度函数拼，地表深度要引用四次；建噪声区块时每处引用都把地形密度整棵子树
  *       映射一遍（日志里多出十几万条「non-overlapping inputs」警告），这里每个输入只引用一次。</li>
@@ -32,9 +33,8 @@ import org.jetbrains.annotations.NotNull;
 
 public record SurfaceCaveBlend(DensityFunction surfaceDepth, DensityFunction depth, DensityFunction inner,
         DensityFunction entrances, DensityFunction offset, double shell, double fade, double reach, double raised,
-        double entranceScale, double entranceOffset, double tunnelDepth, DensityFunction shafts, double shaftFrom, double shaftTo,
-        double shaftBias)
-        implements DensityFunction {
+        double entranceScale, double entranceOffset, double tunnelDepth, DensityFunction shafts, double shaftFrom,
+        double shaftTo, double shaftBias) implements DensityFunction {
 
     public static final String ID = "surface_caves";
     private static final double SPLINE_FROM = 0.1;
@@ -76,7 +76,8 @@ public record SurfaceCaveBlend(DensityFunction surfaceDepth, DensityFunction dep
         } else if (surface < shell + fade) {
             double t = (surface - shell) / fade;
             double weight = t * t * (3 - 2 * t);
-            caves = getCaves(surface, innerValue, context) * (1 - weight) + getCaves(deep, innerValue, context) * weight;
+            caves = getCaves(surface, innerValue, context) * (1 - weight)
+                    + getCaves(deep, innerValue, context) * weight;
         } else {
             caves = getCaves(deep, innerValue, context);
         }
@@ -87,7 +88,8 @@ public record SurfaceCaveBlend(DensityFunction surfaceDepth, DensityFunction dep
             }
         }
         if (surface >= 0.0 && (surface < reach || tectonic < tunnelDepth) && offset.compute(context) >= raised) {
-            caves = Math.min(caves, entranceScale * (entrances.compute(context) + (surface < reach ? entranceOffset : Math.min(entranceOffset, 0.0))));
+            double shift = surface < reach ? entranceOffset : Math.min(entranceOffset, 0.0);
+            caves = Math.min(caves, entranceScale * (entrances.compute(context) + shift));
         }
         return caves;
     }
