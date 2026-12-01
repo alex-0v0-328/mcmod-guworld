@@ -76,8 +76,10 @@ import org.slf4j.Logger;
  *       离岸距离分带平均海深与大陆架宽度估计（海深到 {@value #SHELF_DEPTH} 格处的离岸距离中位）、群系面积占比、
  *       16/64/256/1024 格的高差均方根与标准差（看噪声各倍频是否失衡）。</li>
  *   <li>海：按 X 三等分的水面占比；海占全域 5% 以上时另记东 1/3 海深分档，与沿 Z 每 {@value #BOUNDARY_BAND} 格一带的
- *       深海分界（每行最后一段多半浅于 {@value #DEEP_SEA} 格的 {@value #BOUNDARY_BAND} 格的东端，取带内中位）及其标准差。
- *       </li>
+ *       深海分界（每行最后一段多半浅于 {@value #DEEP_SEA} 格的 {@value #BOUNDARY_BAND} 格的东端，取带内中位）及其标准差；
+ *       另记离岸 {@value #NEAR_SHORE} 格内平均海深与 {@value #FAR_SHORE} 格外海深分位，陆块（网格四连通）按面积分档的数目
+ *       与东 1/3 不小于 {@value #ISLAND_AREA} 格的岛数，并写 {@code <region>-seafloor.png}：沿 {@link #PROFILE_ROWS} 两行
+ *       的海底剖面。</li>
  *   <li>小水坑：在 {@value #FINE_TILES}×{@value #FINE_TILES} 块 {@value #FINE_TILE} 格方块里每 {@value #FINE_STEP} 格取
  *       地面，数低于海平面、不碰方块边、面积小于 {@value #SMALL_WATER} 格的孤立洼地（每平方千米），{@link #PIT_AREAS}
  *       列出的坑群区域另数一遍；另记网格上不小于 {@value #BIG_BODY_CELLS} 格的内陆洼地（河谷与湖）占比。地面低于海平面
@@ -115,6 +117,13 @@ public final class TerrainAtlasMaps {
     private static final int DROP_SPAN = 16;
     private static final int CLIFF_DROP = 24;
     private static final int SHELF_DEPTH = 25;
+    private static final int NEAR_SHORE = 64;
+    private static final int FAR_SHORE = 128;
+    private static final int ISLAND_AREA = 1000;
+    private static final long[] ISLAND_EDGES = {1000, 10_000, 100_000};
+    private static final String[] ISLAND_BINS = {"<1k", "1k-10k", "10k-100k", ">=100k"};
+    private static final int[] PROFILE_ROWS = {-2560, 1024};
+    private static final int PROFILE_TOP = 160;
     private static final int GRID_LINE = 1024;
     private static final int PROFILE_BAND = 512;
     private static final int WINDOW = 256;
@@ -198,6 +207,7 @@ public final class TerrainAtlasMaps {
                     .formatted(carverSeconds, index == null ? 0 : index.segments(), gridSeconds, biomeSeconds));
             statistics(grid, lines);
             seaBoundary(grid, lines);
+            islands(grid, lines);
             smallWaters(probe, grid, name, atlas, lines);
             biomeShares(biomes, lines);
             biomeWater(biomes, grid, lines);
@@ -219,6 +229,7 @@ public final class TerrainAtlasMaps {
             write(relief(grid, index, windows), directory.resolve(name + "-relief.png"));
             write(biomeImage(grid, biomes), directory.resolve(name + "-biome.png"));
             write(slopeImage(grid), directory.resolve(name + "-slope.png"));
+            write(seafloor(grid), directory.resolve(name + "-seafloor.png"));
             //endregion
 
             //region Sections [地下]
@@ -466,6 +477,9 @@ public final class TerrainAtlasMaps {
         double[] depthSum = new double[DISTANCE_BINS.length];
         long[] depthCount = new long[DISTANCE_BINS.length];
         List<Float> shelf = new ArrayList<>();
+        List<Integer> far = new ArrayList<>();
+        long nearSum = 0;
+        long nearCount = 0;
         long shallow = 0;
         for (int cell = 0; cell < n * n; cell++) {
             if (grid.water()[cell] != Grid.OCEAN) continue;
@@ -475,6 +489,11 @@ public final class TerrainAtlasMaps {
             depthSum[band] += depth;
             depthCount[band]++;
             if (Math.abs(depth - SHELF_DEPTH) <= 2) shelf.add(distance[cell]);
+            if (distance[cell] < NEAR_SHORE) {
+                nearSum += depth;
+                nearCount++;
+            }
+            if (distance[cell] >= FAR_SHORE) far.add(depth);
             if (depth <= 10) shallow++;
         }
         if (ocean > 0) {
@@ -497,6 +516,13 @@ public final class TerrainAtlasMaps {
                     shelf.isEmpty() ? Double.NaN : shelf.get(shelf.size() / 4),
                     shelf.isEmpty() ? Double.NaN : shelf.get(shelf.size() * 3 / 4), shelf.size(),
                     100.0 * shallow / ocean));
+            far.sort(Integer::compare);
+            lines.add(("shore profile: mean depth %.1f within %d blocks of land (%d cells); depth beyond %d blocks "
+                    + "p25 %d p50 %d p75 %d (%d cells)").formatted(
+                    nearCount > 0 ? (double) nearSum / nearCount : Double.NaN, NEAR_SHORE, nearCount, FAR_SHORE,
+                    far.isEmpty() ? -1 : far.get(far.size() / 4),
+                    far.isEmpty() ? -1 : far.get(far.size() / 2), far.isEmpty() ? -1 : far.get(far.size() * 3 / 4),
+                    far.size()));
         } else {
             lines.add("ocean: none");
         }
@@ -694,6 +720,92 @@ public final class TerrainAtlasMaps {
         double std = Math.sqrt(bands.stream().mapToDouble(value -> (value - mean) * (value - mean)).average()
                 .orElse(0));
         lines.add(text.append("; mean %.0f, std %.0f".formatted(mean, std)).toString());
+    }
+
+    private static void islands(Grid grid, List<String> lines) {
+        int n = grid.n();
+        int[] label = new int[n * n];
+        long[] bins = new long[ISLAND_BINS.length];
+        long[] eastBins = new long[ISLAND_BINS.length];
+        int eastLarge = 0;
+        int count = 0;
+        IntArrayFIFOQueue queue = new IntArrayFIFOQueue();
+        long cellArea = (long) grid.step() * grid.step();
+        for (int start = 0; start < n * n; start++) {
+            if (!isLand(grid, start) || label[start] != 0) continue;
+            count++;
+            long size = 0;
+            long sumX = 0;
+            label[start] = count;
+            queue.enqueue(start);
+            while (!queue.isEmpty()) {
+                int cell = queue.dequeueInt();
+                size++;
+                sumX += cell % n;
+                int x = cell % n;
+                int z = cell / n;
+                for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    int nx = x + d[0];
+                    int nz = z + d[1];
+                    if (nx < 0 || nz < 0 || nx >= n || nz >= n) continue;
+                    int next = nz * n + nx;
+                    if (!isLand(grid, next) || label[next] != 0) continue;
+                    label[next] = count;
+                    queue.enqueue(next);
+                }
+            }
+            long area = size * cellArea;
+            int b = 0;
+            while (b < ISLAND_EDGES.length && area >= ISLAND_EDGES[b]) b++;
+            bins[b]++;
+            if (sumX / size >= 2L * n / 3) {
+                eastBins[b]++;
+                if (area >= ISLAND_AREA) eastLarge++;
+            }
+        }
+        StringBuilder text = new StringBuilder("land masses (4-connected on the grid, blocks2): %d in all;".formatted(
+                count));
+        for (int b = 0; b < ISLAND_BINS.length; b++) text.append(" %s %d;".formatted(ISLAND_BINS[b], bins[b]));
+        text.append(" east third:");
+        for (int b = 0; b < ISLAND_BINS.length; b++) text.append(" %s %d;".formatted(ISLAND_BINS[b], eastBins[b]));
+        lines.add(text.append(" east third islands >= %d blocks2: %d".formatted(ISLAND_AREA, eastLarge)).toString());
+    }
+
+    private static BufferedImage seafloor(Grid grid) {
+        int n = grid.n();
+        int rows = PROFILE_ROWS.length;
+        int panel = (PROFILE_TOP - grid.minY()) / 2;
+        BufferedImage image = new BufferedImage(n, rows * (panel + 20), BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = image.createGraphics();
+        graphics.setColor(Color.WHITE);
+        graphics.fillRect(0, 0, image.getWidth(), image.getHeight());
+        graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
+        for (int r = 0; r < rows; r++) {
+            int z = Math.clamp((PROFILE_ROWS[r] - grid.origin()) / grid.step(), 0, n - 1);
+            int top = r * (panel + 20) + 16;
+            int seaY = top + (PROFILE_TOP - grid.sea()) / 2;
+            for (int x = 0; x < n; x++) {
+                int h = grid.ground()[z * n + x];
+                int groundY = top + Math.max(0, PROFILE_TOP - h) / 2;
+                graphics.setColor(new Color(60, 120, 220));
+                if (groundY > seaY) graphics.drawLine(x, seaY, x, groundY);
+                graphics.setColor(h >= grid.sea() ? new Color(90, 140, 60) : new Color(120, 110, 90));
+                graphics.drawLine(x, groundY, x, top + panel);
+            }
+            graphics.setColor(Color.RED);
+            graphics.drawLine(0, seaY, n, seaY);
+            graphics.setColor(Color.BLACK);
+            graphics.drawString("seafloor along z %d (x %d..%d); 1 px = %d blocks across, 2 blocks up; lines every 16 "
+                    .formatted(PROFILE_ROWS[r], grid.origin(), grid.origin() + n * grid.step(), grid.step())
+                    + "below sea level", 2, top - 4);
+            graphics.setColor(new Color(0, 0, 0, 60));
+            for (int depth = 16; depth <= 64; depth += 16) {
+                int y = seaY + depth / 2;
+                graphics.drawLine(0, y, n, y);
+            }
+        }
+        graphics.dispose();
+        return image;
     }
 
     private static void smallWaters(RegionProbe probe, Grid grid, String name, Atlas atlas, List<String> lines) {

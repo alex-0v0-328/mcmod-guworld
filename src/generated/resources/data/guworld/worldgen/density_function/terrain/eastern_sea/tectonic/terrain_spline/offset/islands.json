@@ -114,49 +114,22 @@
           {
             "derivative": 0.0,
             "location": -1.02,
-            "value": {
-              "coordinate": "guworld:terrain/eastern_sea/tectonic/__constants/deep_ocean_depth",
-              "points": [
-                {
-                  "derivative": 1.0,
-                  "location": 0.0,
-                  "value": 0.0
-                }
-              ]
-            }
+            "value": -0.33
           },
           {
             "derivative": 0.0,
-            "location": -0.5,
-            "value": {
-              "coordinate": "guworld:terrain/eastern_sea/tectonic/__constants/deep_ocean_depth",
-              "points": [
-                {
-                  "derivative": 1.0,
-                  "location": 0.0,
-                  "value": 0.0
-                }
-              ]
-            }
+            "location": -0.43,
+            "value": -0.33
           },
           {
             "derivative": 0.0,
-            "location": -0.4,
-            "value": {
-              "coordinate": "guworld:terrain/eastern_sea/tectonic/__constants/ocean_depth",
-              "points": [
-                {
-                  "derivative": 1.0,
-                  "location": 0.0,
-                  "value": 0.0
-                }
-              ]
-            }
+            "location": -0.41,
+            "value": -0.065
           },
           {
             "derivative": 0.0,
             "location": -0.18,
-            "value": -0.12
+            "value": -0.04
           },
           {
             "derivative": 0.0,
