@@ -4,7 +4,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import java.util.HashMap;
 import java.util.Map;
+import net.alex.guzhenrenworld.biome.CanyonPatches;
 import net.alex.guzhenrenworld.biome.ColumnCaches;
 import net.alex.guzhenrenworld.biome.ErosionFilter;
 import net.alex.guzhenrenworld.biome.InsideCaches;
@@ -43,6 +45,8 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       只在折叠侵蚀度达到平地带后出现。</li>
  *   <li>开启沙丘开关（{@link #DUNES}），使 Tectonic 在钻石地貌区的平坦干热格生成沙丘；重塑后的函数与其余水平列函数均由
  *       {@link ColumnCaches} 自动套上列缓存。</li>
+ *   <li>峡谷（{@link CanyonPatches}，{@link #CANYONS}）：高地（原地面 y 95 → 110 起）沿噪声零线切出谷底约 y 80 的窄谷，沙底
+ *       干谷由水系干沟规则照旧。</li>
  *   <li>冲沟（{@link ErosionFilter#ofPorted}）关闭（{@link #GULLY_STRENGTH} = 0）：滤镜只看地形偏移的坡度，沙丘不经偏移
  *       而不受影响，开启时反而让平沙抖动 1 格；沙丘修复后山地带（约 5%）开启的效果未测。</li>
  * </ul>
@@ -86,7 +90,16 @@ public final class WesternDesertTerrain {
     private static final double GULLY_STRENGTH = 0.0;
     public static final Region.Hooks HOOKS = new Region.Hooks(noises -> DensityFunctions.constant(OCEAN_OFFSET),
             VERTICAL_SCALE, DUNES, ErosionFilter.ofPorted(GULLY_STRENGTH, WesternDesertTerrain::getReshaped),
-            Map.of(BASIN, BASIN_NOISE, MICRO, MICRO_NOISE));
+            getNoises());
+    private static final CanyonPatches.Settings CANYONS = new CanyonPatches.Settings(0.008, 0.016, 0.0015, 0.026,
+            80.0, 4.0, 95.0, 110.0, 150.0);
+
+    private static Map<String, NormalNoise.NoiseParameters> getNoises() {
+        Map<String, NormalNoise.NoiseParameters> noises = new HashMap<>(CanyonPatches.NOISES);
+        noises.put(BASIN, BASIN_NOISE);
+        noises.put(MICRO, MICRO_NOISE);
+        return Map.copyOf(noises);
+    }
 
     private WesternDesertTerrain() {}
 
@@ -108,7 +121,7 @@ public final class WesternDesertTerrain {
         if (name.equals(DUNE_SHAPE_NAME)) return getColumnCached(function);
         if (name.equals(CONTINENTS)) return InsideCaches.apply(function, WesternDesertTerrain::getSloped);
         if (name.equals(OffsetPatches.FINAL))
-            return InsideCaches.apply(function, WesternDesertTerrain::getRaised);
+            return InsideCaches.apply(function, offset -> CanyonPatches.apply(getRaised(offset), CANYONS));
         return function;
     }
 
