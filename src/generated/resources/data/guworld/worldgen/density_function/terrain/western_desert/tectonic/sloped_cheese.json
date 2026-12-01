@@ -76,7 +76,11 @@
         "argument2": {
           "type": "minecraft:mul",
           "argument1": "guworld:terrain/western_desert/tectonic/region/diamond/dune/spline",
-          "argument2": "guworld:terrain/western_desert/hook/dunes"
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": "guworld:terrain/western_desert/hook/dunes",
+            "argument2": "guworld:terrain/western_desert/tectonic/region/diamond/dune/final"
+          }
         }
       },
       "argument2": {
