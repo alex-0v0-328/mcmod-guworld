@@ -1,9 +1,12 @@
 {
-  "type": "minecraft:abs",
+  "type": "guworld:shared",
   "argument": {
-    "type": "minecraft:noise",
-    "noise": "guworld:terrain/eastern_sea/tectonic/region/spade/lower_tier",
-    "xz_scale": 0.35,
-    "y_scale": 0.0
+    "type": "minecraft:abs",
+    "argument": {
+      "type": "minecraft:noise",
+      "noise": "guworld:terrain/eastern_sea/tectonic/region/spade/lower_tier",
+      "xz_scale": 0.35,
+      "y_scale": 0.0
+    }
   }
 }

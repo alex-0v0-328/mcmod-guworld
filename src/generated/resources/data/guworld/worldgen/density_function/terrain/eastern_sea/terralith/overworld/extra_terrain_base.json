@@ -1,4 +1,7 @@
 {
-  "type": "minecraft:cache_once",
-  "argument": "guworld:terrain/eastern_sea/terralith/overworld/spikes/tendrils"
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:cache_once",
+    "argument": "guworld:terrain/eastern_sea/terralith/overworld/spikes/tendrils"
+  }
 }

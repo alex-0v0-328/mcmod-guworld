@@ -5,12 +5,12 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
 import java.util.Optional;
+import net.alex.guzhenrenworld.biome.SharedSubtree;
 import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import org.jetbrains.annotations.NotNull;
@@ -177,11 +177,8 @@ public final class BlissfulLandShape implements DensityFunction {
     }
 
     public static Optional<BlissfulLandShape> find(NoiseRouter router) {
-        DensityFunction function = WaterwaysDensity.find(router).map(WaterwaysDensity::argument)
-                .orElse(router.finalDensity());
-        while (function instanceof DensityFunctions.HolderHolder(var held)) {
-            function = held.value();
-        }
+        DensityFunction function = SharedSubtree.peel(WaterwaysDensity.find(router).map(WaterwaysDensity::argument)
+                .orElse(router.finalDensity()));
         return function instanceof BlissfulLandShape shape ? Optional.of(shape) : Optional.empty();
     }
 

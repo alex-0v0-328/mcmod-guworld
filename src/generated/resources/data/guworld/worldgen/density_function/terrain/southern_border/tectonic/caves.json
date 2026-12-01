@@ -1,166 +1,169 @@
 {
-  "type": "guworld:surface_caves",
-  "depth": "guworld:terrain/southern_border/tectonic/depth",
-  "entrance_offset": 0.0,
-  "entrance_scale": 5.0,
-  "entrances": "minecraft:overworld/caves/entrances",
-  "fade": 0.25,
-  "inner": {
-    "type": "minecraft:max",
-    "argument1": {
-      "type": "minecraft:min",
+  "type": "guworld:shared",
+  "argument": {
+    "type": "guworld:surface_caves",
+    "depth": "guworld:terrain/southern_border/tectonic/depth",
+    "entrance_offset": 0.0,
+    "entrance_scale": 5.0,
+    "entrances": "minecraft:overworld/caves/entrances",
+    "fade": 0.25,
+    "inner": {
+      "type": "minecraft:max",
       "argument1": {
-        "type": "minecraft:range_choice",
-        "input": "guworld:terrain/southern_border/tectonic/__constants/cave/cheese_enabled",
-        "max_exclusive": 1.1,
-        "min_inclusive": 0.9,
-        "when_in_range": {
-          "type": "minecraft:min",
-          "argument1": {
-            "type": "minecraft:add",
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:range_choice",
+          "input": "guworld:terrain/southern_border/tectonic/__constants/cave/cheese_enabled",
+          "max_exclusive": 1.1,
+          "min_inclusive": 0.9,
+          "when_in_range": {
+            "type": "minecraft:min",
             "argument1": {
-              "type": "minecraft:mul",
-              "argument1": 4.0,
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": 4.0,
+                "argument2": {
+                  "type": "minecraft:square",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "guworld:terrain/southern_border/minecraft/cave_layer",
+                    "xz_scale": 1.0,
+                    "y_scale": 8.0
+                  }
+                }
+              },
               "argument2": {
-                "type": "minecraft:square",
-                "argument": {
-                  "type": "minecraft:noise",
-                  "noise": "guworld:terrain/southern_border/minecraft/cave_layer",
-                  "xz_scale": 1.0,
-                  "y_scale": 8.0
+                "type": "minecraft:add",
+                "argument1": "guworld:terrain/southern_border/tectonic/cave/cheese",
+                "argument2": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:add",
+                    "argument1": 1.5,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -0.64,
+                      "argument2": "guworld:terrain/southern_border/tectonic/sloped_cheese"
+                    }
+                  },
+                  "max": 0.5,
+                  "min": 0.0
                 }
               }
             },
-            "argument2": {
-              "type": "minecraft:add",
-              "argument1": "guworld:terrain/southern_border/tectonic/cave/cheese",
-              "argument2": {
-                "type": "minecraft:clamp",
-                "input": {
-                  "type": "minecraft:add",
-                  "argument1": 1.5,
-                  "argument2": {
-                    "type": "minecraft:mul",
-                    "argument1": -0.64,
-                    "argument2": "guworld:terrain/southern_border/tectonic/sloped_cheese"
-                  }
-                },
-                "max": 0.5,
-                "min": 0.0
-              }
-            }
+            "argument2": "guworld:terrain/southern_border/minecraft/overworld/caves/entrances"
           },
-          "argument2": "guworld:terrain/southern_border/minecraft/overworld/caves/entrances"
+          "when_out_of_range": 1.0
         },
-        "when_out_of_range": 1.0
+        "argument2": {
+          "type": "minecraft:range_choice",
+          "input": "guworld:terrain/southern_border/tectonic/__constants/cave/spaghetti_enabled",
+          "max_exclusive": 1.1,
+          "min_inclusive": 0.9,
+          "when_in_range": {
+            "type": "minecraft:add",
+            "argument1": "guworld:terrain/southern_border/minecraft/overworld/caves/spaghetti_2d",
+            "argument2": "guworld:terrain/southern_border/minecraft/overworld/caves/spaghetti_roughness_function"
+          },
+          "when_out_of_range": 1.0
+        }
       },
       "argument2": {
         "type": "minecraft:range_choice",
-        "input": "guworld:terrain/southern_border/tectonic/__constants/cave/spaghetti_enabled",
-        "max_exclusive": 1.1,
-        "min_inclusive": 0.9,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "argument1": "guworld:terrain/southern_border/minecraft/overworld/caves/spaghetti_2d",
-          "argument2": "guworld:terrain/southern_border/minecraft/overworld/caves/spaghetti_roughness_function"
-        },
-        "when_out_of_range": 1.0
+        "input": "guworld:terrain/southern_border/minecraft/overworld/caves/pillars",
+        "max_exclusive": 0.03,
+        "min_inclusive": -1000000.0,
+        "when_in_range": -1000000.0,
+        "when_out_of_range": "guworld:terrain/southern_border/minecraft/overworld/caves/pillars"
       }
     },
-    "argument2": {
-      "type": "minecraft:range_choice",
-      "input": "guworld:terrain/southern_border/minecraft/overworld/caves/pillars",
-      "max_exclusive": 0.03,
-      "min_inclusive": -1000000.0,
-      "when_in_range": -1000000.0,
-      "when_out_of_range": "guworld:terrain/southern_border/minecraft/overworld/caves/pillars"
-    }
-  },
-  "offset": "guworld:terrain/southern_border/tectonic/terrain_spline/offset/final",
-  "raised": -0.4375,
-  "reach": 0.3,
-  "shaft_bias": 0.1,
-  "shaft_from": 0.1,
-  "shaft_to": 0.25,
-  "shafts": {
-    "type": "minecraft:flat_cache",
-    "argument": {
-      "type": "minecraft:noise",
-      "noise": "guworld:terrain/southern_border/minecraft/cave_entrance",
-      "xz_scale": 2.0,
-      "y_scale": 0.0
-    }
-  },
-  "shell": 0.5,
-  "surface_depth": {
-    "type": "minecraft:cache_once",
-    "argument": {
-      "type": "minecraft:mul",
-      "argument1": "guworld:terrain/southern_border/tectonic/base_terrain",
-      "argument2": {
-        "type": "minecraft:flat_cache",
-        "argument": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": {
-              "type": "minecraft:range_choice",
-              "input": "guworld:terrain/southern_border/tectonic/continent_selector",
-              "max_exclusive": 1.1,
-              "min_inclusive": 0.9,
-              "when_in_range": "guworld:terrain/southern_border/tectonic/terrain_spline/factor/continents",
-              "when_out_of_range": "guworld:terrain/southern_border/tectonic/terrain_spline/factor/islands"
-            },
-            "points": [
-              {
-                "derivative": -2.0,
-                "location": 0.5,
-                "value": 1.0
+    "offset": "guworld:terrain/southern_border/tectonic/terrain_spline/offset/final",
+    "raised": -0.4375,
+    "reach": 0.3,
+    "shaft_bias": 0.1,
+    "shaft_from": 0.1,
+    "shaft_to": 0.25,
+    "shafts": {
+      "type": "minecraft:flat_cache",
+      "argument": {
+        "type": "minecraft:noise",
+        "noise": "guworld:terrain/southern_border/minecraft/cave_entrance",
+        "xz_scale": 2.0,
+        "y_scale": 0.0
+      }
+    },
+    "shell": 0.5,
+    "surface_depth": {
+      "type": "minecraft:cache_once",
+      "argument": {
+        "type": "minecraft:mul",
+        "argument1": "guworld:terrain/southern_border/tectonic/base_terrain",
+        "argument2": {
+          "type": "minecraft:flat_cache",
+          "argument": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:range_choice",
+                "input": "guworld:terrain/southern_border/tectonic/continent_selector",
+                "max_exclusive": 1.1,
+                "min_inclusive": 0.9,
+                "when_in_range": "guworld:terrain/southern_border/tectonic/terrain_spline/factor/continents",
+                "when_out_of_range": "guworld:terrain/southern_border/tectonic/terrain_spline/factor/islands"
               },
-              {
-                "derivative": -0.8888889,
-                "location": 0.75,
-                "value": 0.6666667
-              },
-              {
-                "derivative": -0.5,
-                "location": 1.0,
-                "value": 0.5
-              },
-              {
-                "derivative": -0.22222222,
-                "location": 1.5,
-                "value": 0.33333334
-              },
-              {
-                "derivative": -0.125,
-                "location": 2.0,
-                "value": 0.25
-              },
-              {
-                "derivative": -0.055555556,
-                "location": 3.0,
-                "value": 0.16666667
-              },
-              {
-                "derivative": -0.03125,
-                "location": 4.0,
-                "value": 0.125
-              },
-              {
-                "derivative": -0.015943877,
-                "location": 5.6,
-                "value": 0.08928572
-              },
-              {
-                "derivative": -0.0078125,
-                "location": 8.0,
-                "value": 0.0625
-              }
-            ]
+              "points": [
+                {
+                  "derivative": -2.0,
+                  "location": 0.5,
+                  "value": 1.0
+                },
+                {
+                  "derivative": -0.8888889,
+                  "location": 0.75,
+                  "value": 0.6666667
+                },
+                {
+                  "derivative": -0.5,
+                  "location": 1.0,
+                  "value": 0.5
+                },
+                {
+                  "derivative": -0.22222222,
+                  "location": 1.5,
+                  "value": 0.33333334
+                },
+                {
+                  "derivative": -0.125,
+                  "location": 2.0,
+                  "value": 0.25
+                },
+                {
+                  "derivative": -0.055555556,
+                  "location": 3.0,
+                  "value": 0.16666667
+                },
+                {
+                  "derivative": -0.03125,
+                  "location": 4.0,
+                  "value": 0.125
+                },
+                {
+                  "derivative": -0.015943877,
+                  "location": 5.6,
+                  "value": 0.08928572
+                },
+                {
+                  "derivative": -0.0078125,
+                  "location": 8.0,
+                  "value": 0.0625
+                }
+              ]
+            }
           }
         }
       }
-    }
-  },
-  "tunnel_depth": 0.6
+    },
+    "tunnel_depth": 0.6
+  }
 }

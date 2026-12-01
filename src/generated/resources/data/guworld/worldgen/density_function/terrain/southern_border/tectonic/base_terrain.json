@@ -1,5 +1,8 @@
 {
-  "type": "minecraft:max",
-  "argument1": "guworld:terrain/southern_border/tectonic/sloped_cheese",
-  "argument2": "guworld:terrain/southern_border/terralith/overworld/extra_terrain_sum"
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:max",
+    "argument1": "guworld:terrain/southern_border/tectonic/sloped_cheese",
+    "argument2": "guworld:terrain/southern_border/terralith/overworld/extra_terrain_sum"
+  }
 }

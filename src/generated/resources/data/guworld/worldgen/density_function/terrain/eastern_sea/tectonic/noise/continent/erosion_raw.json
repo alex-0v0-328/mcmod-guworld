@@ -1,7 +1,10 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "guworld:shared",
   "argument": {
-    "type": "minecraft:cache_2d",
-    "argument": "guworld:terrain/eastern_sea/tectonic/__constants/noise/erosion"
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:cache_2d",
+      "argument": "guworld:terrain/eastern_sea/tectonic/__constants/noise/erosion"
+    }
   }
 }

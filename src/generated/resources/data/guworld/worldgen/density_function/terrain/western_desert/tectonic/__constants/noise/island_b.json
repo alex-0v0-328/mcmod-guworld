@@ -1,9 +1,12 @@
 {
-  "type": "minecraft:shifted_noise",
-  "noise": "guworld:terrain/western_desert/tectonic/island/continents_b",
-  "shift_x": 0.0,
-  "shift_y": 0.0,
-  "shift_z": 0.0,
-  "xz_scale": 0.11,
-  "y_scale": 0.0
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:shifted_noise",
+    "noise": "guworld:terrain/western_desert/tectonic/island/continents_b",
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "shift_z": 0.0,
+    "xz_scale": 0.11,
+    "y_scale": 0.0
+  }
 }

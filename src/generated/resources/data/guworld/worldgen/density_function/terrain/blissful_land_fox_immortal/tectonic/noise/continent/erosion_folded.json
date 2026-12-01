@@ -1,77 +1,80 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "guworld:shared",
   "argument": {
-    "type": "minecraft:cache_2d",
+    "type": "minecraft:flat_cache",
     "argument": {
-      "type": "minecraft:min",
-      "argument1": {
-        "type": "minecraft:spline",
-        "spline": {
-          "coordinate": {
-            "type": "minecraft:add",
-            "argument1": {
-              "type": "minecraft:abs",
-              "argument": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/erosion"
-            },
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 0.25,
+      "type": "minecraft:cache_2d",
+      "argument": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:abs",
+                "argument": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/erosion"
+              },
               "argument2": {
-                "type": "minecraft:clamp",
-                "input": {
-                  "type": "minecraft:add",
-                  "argument1": 0.0,
-                  "argument2": {
-                    "type": "minecraft:mul",
-                    "argument1": -3.3333333333333335,
+                "type": "minecraft:mul",
+                "argument1": 0.25,
+                "argument2": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:add",
+                    "argument1": 0.0,
                     "argument2": {
-                      "type": "minecraft:noise",
-                      "noise": "guworld:terrain/blissful_land_fox_immortal/hook/swell",
-                      "xz_scale": 1.0,
-                      "y_scale": 0.0
+                      "type": "minecraft:mul",
+                      "argument1": -3.3333333333333335,
+                      "argument2": {
+                        "type": "minecraft:noise",
+                        "noise": "guworld:terrain/blissful_land_fox_immortal/hook/swell",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      }
                     }
-                  }
-                },
-                "max": 1.0,
-                "min": 0.0
+                  },
+                  "max": 1.0,
+                  "min": 0.0
+                }
               }
-            }
-          },
-          "points": [
-            {
-              "derivative": 1.0,
-              "location": 0.0,
-              "value": 0.0
             },
-            {
-              "derivative": 2.5,
-              "location": 0.04,
-              "value": 0.04
-            },
-            {
-              "derivative": 1.4615384,
-              "location": 0.1,
-              "value": 0.25
-            },
-            {
-              "derivative": 0.7,
-              "location": 0.3,
-              "value": 0.42
-            },
-            {
-              "derivative": 0.42222223,
-              "location": 0.6,
-              "value": 0.6
-            },
-            {
-              "derivative": 0.33333334,
-              "location": 1.2,
-              "value": 0.8
-            }
-          ]
-        }
-      },
-      "argument2": 0.8
+            "points": [
+              {
+                "derivative": 1.0,
+                "location": 0.0,
+                "value": 0.0
+              },
+              {
+                "derivative": 2.5,
+                "location": 0.04,
+                "value": 0.04
+              },
+              {
+                "derivative": 1.4615384,
+                "location": 0.1,
+                "value": 0.25
+              },
+              {
+                "derivative": 0.7,
+                "location": 0.3,
+                "value": 0.42
+              },
+              {
+                "derivative": 0.42222223,
+                "location": 0.6,
+                "value": 0.6
+              },
+              {
+                "derivative": 0.33333334,
+                "location": 1.2,
+                "value": 0.8
+              }
+            ]
+          }
+        },
+        "argument2": 0.8
+      }
     }
   }
 }

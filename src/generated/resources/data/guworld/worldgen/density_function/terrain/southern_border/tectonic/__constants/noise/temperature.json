@@ -1,15 +1,18 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "guworld:shared",
   "argument": {
-    "type": "minecraft:cache_2d",
+    "type": "minecraft:flat_cache",
     "argument": {
-      "type": "minecraft:shifted_noise",
-      "noise": "guworld:terrain/southern_border/minecraft/temperature",
-      "shift_x": "guworld:terrain/southern_border/minecraft/shift_x",
-      "shift_y": 0.0,
-      "shift_z": "guworld:terrain/southern_border/minecraft/shift_z",
-      "xz_scale": 0.25,
-      "y_scale": 0.0
+      "type": "minecraft:cache_2d",
+      "argument": {
+        "type": "minecraft:shifted_noise",
+        "noise": "guworld:terrain/southern_border/minecraft/temperature",
+        "shift_x": "guworld:terrain/southern_border/minecraft/shift_x",
+        "shift_y": 0.0,
+        "shift_z": "guworld:terrain/southern_border/minecraft/shift_z",
+        "xz_scale": 0.25,
+        "y_scale": 0.0
+      }
     }
   }
 }

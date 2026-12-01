@@ -1,10 +1,13 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "guworld:shared",
   "argument": {
-    "type": "minecraft:cache_2d",
+    "type": "minecraft:flat_cache",
     "argument": {
-      "type": "minecraft:abs",
-      "argument": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/ridges"
+      "type": "minecraft:cache_2d",
+      "argument": {
+        "type": "minecraft:abs",
+        "argument": "guworld:terrain/blissful_land_fox_immortal/tectonic/noise/continent/ridges"
+      }
     }
   }
 }

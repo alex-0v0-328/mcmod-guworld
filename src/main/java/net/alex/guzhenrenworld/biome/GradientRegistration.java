@@ -28,5 +28,6 @@ public final class GradientRegistration {
                 () -> SurfaceCaveBlend.MAP_CODEC);
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(ErosionFilter.ID), () -> ErosionFilter.MAP_CODEC);
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(Archipelago.ID), () -> Archipelago.MAP_CODEC);
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(SharedSubtree.ID), () -> SharedSubtree.MAP_CODEC);
     }
 }

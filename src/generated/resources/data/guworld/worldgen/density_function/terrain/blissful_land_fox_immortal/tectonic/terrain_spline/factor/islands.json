@@ -1,7 +1,10 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "guworld:shared",
   "argument": {
-    "type": "minecraft:cache_2d",
-    "argument": 5.6
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:cache_2d",
+      "argument": 5.6
+    }
   }
 }
