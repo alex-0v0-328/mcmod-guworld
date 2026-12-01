@@ -11,6 +11,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -585,6 +586,58 @@ final class TerrainAtlasSections {
         int[] noiseClusters = clusters(noiseMouth);
         //endregion
 
+        //region Cavities [连通空腔] -- r6 snapshot only: 6-connected roofed void and roofed water bodies
+        lines.add(r6Bodies("cavities (roofed void)", kinds, roofed, reached, VOID, plane, height, minY));
+        boolean[] roofedWater = new boolean[kinds.length];
+        for (int cell = 0; cell < plane; cell++) {
+            boolean covered = false;
+            for (int y = height - 1; y >= 0; y--) {
+                int index = y * plane + cell;
+                if (blocks.roof()[index]) covered = true;
+                if (covered && kinds[index] == WATER) roofedWater[index] = true;
+            }
+        }
+        lines.add(r6Bodies("underground water (roofed)", kinds, roofedWater, reached, WATER, plane, height, minY));
+        boolean[] wetReached = new boolean[kinds.length];
+        IntArrayFIFOQueue wetQueue = new IntArrayFIFOQueue();
+        for (int cell = 0; cell < plane; cell++) {
+            int index = (height - 1) * plane + cell;
+            if (kinds[index] != VOID) continue;
+            wetReached[index] = true;
+            wetQueue.enqueue(index);
+        }
+        while (!wetQueue.isEmpty()) {
+            int index = wetQueue.dequeueInt();
+            int y = index / plane;
+            int cell = index % plane;
+            int x = cell % WINDOW;
+            int z = cell / WINDOW;
+            int[] next = {x > 0 ? index - 1 : -1, x < WINDOW - 1 ? index + 1 : -1, z > 0 ? index - WINDOW : -1,
+                    z < WINDOW - 1 ? index + WINDOW : -1, y > 0 ? index - plane : -1, y < height - 1 ? index + plane : -1};
+            for (int other : next) {
+                if (other < 0 || wetReached[other] || (kinds[other] != VOID && kinds[other] != WATER)) continue;
+                wetReached[other] = true;
+                wetQueue.enqueue(other);
+            }
+        }
+        long wetSky = 0;
+        for (int index = 0; index < kinds.length; index++) if (roofed[index] && wetReached[index]) wetSky++;
+        lines.add("  sky-connected share of roofed void if water were passable: %.1f%%".formatted(
+                voidTotal > 0 ? 100.0 * wetSky / voidTotal : 0.0));
+        long[] floors = new long[24];
+        for (int cell = 0; cell < plane; cell++) {
+            for (int y = 1; y < height; y++) {
+                int index = y * plane + cell;
+                if (!roofed[index] || kinds[index - plane] == VOID || kinds[index - plane] == SKY) continue;
+                int below = surface[cell] - (minY + y);
+                if (below >= 0 && below < 96) floors[below / 4]++;
+            }
+        }
+        StringBuilder floorLine = new StringBuilder("  cave floors by depth below the pre-carve surface (4-block bins from 0):");
+        for (long count : floors) floorLine.append(' ').append(count);
+        lines.add(floorLine.toString());
+        //endregion
+
         long carvedColumns = 0;
         long canyonColumns = 0;
         for (int cell = 0; cell < plane; cell++) {
@@ -701,6 +754,74 @@ final class TerrainAtlasSections {
             sources.merge(biome + at, 1, Integer::sum);
         }
         return sources;
+    }
+
+    // r6 snapshot only: 6-connected bodies of one block kind inside the mask. Reports the count of bodies of >= 64
+    // blocks, the volume share held by bodies of >= 10,000 blocks, the share of volume in bodies that never reach the
+    // sky, and the five largest bodies with their footprint, y range and whether they touch the window side.
+    private static String r6Bodies(String label, byte[] kinds, boolean[] mask, boolean[] reached, byte kind,
+            int plane, int height, int minY) {
+        int[] label3 = new int[kinds.length];
+        IntArrayFIFOQueue queue = new IntArrayFIFOQueue();
+        List<long[]> bodies = new ArrayList<>();
+        boolean[] footprint = new boolean[plane];
+        int[] touched = new int[plane];
+        int touchedCount;
+        long total = 0;
+        for (int start = 0; start < kinds.length; start++) {
+            if (!mask[start] || kinds[start] != kind || label3[start] != 0) continue;
+            int id = bodies.size() + 1;
+            label3[start] = id;
+            queue.enqueue(start);
+            long volume = 0;
+            boolean sky = false;
+            boolean side = false;
+            int low = Integer.MAX_VALUE;
+            int high = Integer.MIN_VALUE;
+            touchedCount = 0;
+            while (!queue.isEmpty()) {
+                int index = queue.dequeueInt();
+                volume++;
+                sky |= reached[index];
+                int y = index / plane;
+                int cell = index % plane;
+                int x = cell % WINDOW;
+                int z = cell / WINDOW;
+                low = Math.min(low, y);
+                high = Math.max(high, y);
+                if (!footprint[cell]) {
+                    footprint[cell] = true;
+                    touched[touchedCount++] = cell;
+                }
+                if (x == 0 || z == 0 || x == WINDOW - 1 || z == WINDOW - 1) side = true;
+                int[] next = {x > 0 ? index - 1 : -1, x < WINDOW - 1 ? index + 1 : -1, z > 0 ? index - WINDOW : -1,
+                        z < WINDOW - 1 ? index + WINDOW : -1, y > 0 ? index - plane : -1,
+                        y < height - 1 ? index + plane : -1};
+                for (int other : next) {
+                    if (other < 0 || label3[other] != 0 || !mask[other] || kinds[other] != kind) continue;
+                    label3[other] = id;
+                    queue.enqueue(other);
+                }
+            }
+            for (int i = 0; i < touchedCount; i++) footprint[touched[i]] = false;
+            bodies.add(new long[]{volume, touchedCount, sky ? 1 : 0, side ? 1 : 0, low, high});
+            total += volume;
+        }
+        long big = 0;
+        long sealed = 0;
+        int counted = 0;
+        for (long[] body : bodies) {
+            if (body[0] >= 64) counted++;
+            if (body[0] >= 10_000) big += body[0];
+            if (body[2] == 0) sealed += body[0];
+        }
+        bodies.sort(Comparator.comparingLong((long[] body) -> body[0]).reversed());
+        String top = bodies.stream().limit(5).map(body -> "%d (footprint %d, y %d..%d%s%s)".formatted(body[0], body[1],
+                body[4] + minY, body[5] + minY, body[2] == 1 ? ", sky" : "", body[3] == 1 ? ", window side" : ""))
+                .collect(Collectors.joining("; "));
+        return "  %s: %d blocks in %d bodies of >= 64; %.1f%% in bodies of >= 10000, %.1f%% never reach the sky; largest: %s"
+                .formatted(label, total, counted, total > 0 ? 100.0 * big / total : 0.0,
+                        total > 0 ? 100.0 * sealed / total : 0.0, top.isEmpty() ? "none" : top);
     }
 
     private static boolean isOpenSky(int index, byte[] kinds, boolean[] roofed, boolean[] reached) {

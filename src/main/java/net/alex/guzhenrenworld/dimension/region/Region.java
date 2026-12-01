@@ -85,13 +85,23 @@ public record Region(String name, String title, int seaLevel, boolean dry, Water
 
     public record Hooks(Function<HolderGetter<NormalNoise.NoiseParameters>, DensityFunction> oceanOffset,
             double verticalScale, double dunes, BiFunction<String, JsonElement, JsonElement> reshape,
-            Map<String, NormalNoise.NoiseParameters> noises) {
+            Map<String, NormalNoise.NoiseParameters> noises, double entranceOffset) {
 
         public static final BiFunction<String, JsonElement, JsonElement> AS_PORTED = (name, function) -> function;
+
+        public Hooks(Function<HolderGetter<NormalNoise.NoiseParameters>, DensityFunction> oceanOffset,
+                double verticalScale, double dunes, BiFunction<String, JsonElement, JsonElement> reshape,
+                Map<String, NormalNoise.NoiseParameters> noises) {
+            this(oceanOffset, verticalScale, dunes, reshape, noises, 0.0);
+        }
 
         public Hooks(DensityFunction oceanOffset, double verticalScale, double dunes,
                 BiFunction<String, JsonElement, JsonElement> reshape) {
             this(noises -> oceanOffset, verticalScale, dunes, reshape, Map.of());
+        }
+
+        public Hooks withEntranceOffset(double offset) {
+            return new Hooks(oceanOffset, verticalScale, dunes, reshape, noises, offset);
         }
     }
 }

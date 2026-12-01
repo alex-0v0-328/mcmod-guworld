@@ -121,7 +121,7 @@ public final class RegionBootstraps {
 
     private static BiFunction<String, JsonElement, JsonElement> getPatch(Region.Hooks hooks, int seaLevel) {
         BiFunction<String, JsonElement, JsonElement> columnCaches = ColumnCaches.ofPorted();
-        BiFunction<String, JsonElement, JsonElement> caves = SurfaceCaves.ofPorted(seaLevel);
+        BiFunction<String, JsonElement, JsonElement> caves = SurfaceCaves.ofPorted(seaLevel, hooks.entranceOffset());
         return (function, json) -> columnCaches.apply(function, caves.apply(function,
                 Reshaping.fillValleys(function, hooks.reshape().apply(function, json))));
     }

@@ -38,6 +38,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       </li>
  *   <li>重塑后的函数与其余水平列函数均由 {@link ColumnCaches} 自动套上列缓存，确保每个水平列仅求值一次。</li>
  *   <li>山地带经 {@link ErosionFilter#ofPorted} 在 {@code terrain/tectonic/depth} 上加冲沟，强度 {@link #GULLY_STRENGTH}。</li>
+ *   <li>洞口偏移 {@link #ENTRANCE_OFFSET} 为负：北原山低，洞口多开一些。</li>
  * </ul>
  */
 
@@ -67,10 +68,11 @@ public final class NorthernPlainsTerrain {
     private static final double MICRO_BLOCKS = 2.5;
     private static final double MICRO_EROSION_FROM = 0.45;
     private static final double MICRO_EROSION_TO = 0.55;
+    private static final double ENTRANCE_OFFSET = -0.08;
     private static final double GULLY_STRENGTH = 0.2;
     public static final Region.Hooks HOOKS = new Region.Hooks(noises -> DensityFunctions.constant(OCEAN_OFFSET),
             VERTICAL_SCALE, DUNES, ErosionFilter.ofPorted(GULLY_STRENGTH, NorthernPlainsTerrain::getReshaped),
-            Map.of(MICRO, MICRO_NOISE));
+            Map.of(MICRO, MICRO_NOISE)).withEntranceOffset(ENTRANCE_OFFSET);
 
     private NorthernPlainsTerrain() {}
 

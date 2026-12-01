@@ -47,6 +47,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       {@code net.alex.guzhenrenworld.secretrealm.SoulsunderMountain}。</li>
  *   <li>⚠ 维度路径必须与主模组 {@code ModDimensions} 中的同名维度键一致，否则 {@code /guworld enter} 找不到目标维度。
  *       </li>
+ *   <li>洞口偏移 {@link #ENTRANCE_OFFSET} 为正：福地地形近原版，山地洞口簇原比原版参考（80）还多。</li>
  * </ul>
  */
 
@@ -74,6 +75,7 @@ public final class BlissfulLandFoxImmortal {
     private static final boolean ORE_VEINS = true;
     private static final boolean LEGACY_RANDOM_SOURCE = false;
     private static final double OCEAN_OFFSET = -0.1;
+    private static final double ENTRANCE_OFFSET = 0.04;
     private static final double VERTICAL_SCALE = 0.8;
     private static final double KEEP_OUT = 256;
     private static final int WATERWAYS_CELL = 32;
@@ -99,7 +101,8 @@ public final class BlissfulLandFoxImmortal {
 
     private static Region.Hooks getHooks() {
         return new Region.Hooks(noises -> DensityFunctions.constant(OCEAN_OFFSET), VERTICAL_SCALE, 0.0,
-                BlissfulLandRelief.of(Ports.getVariant("vanilla")), BlissfulLandRelief.NOISES);
+                BlissfulLandRelief.of(Ports.getVariant("vanilla")), BlissfulLandRelief.NOISES)
+                .withEntranceOffset(ENTRANCE_OFFSET);
     }
 
     public static void registerNoiseSettings(BootstrapContext<NoiseGeneratorSettings> context) {
