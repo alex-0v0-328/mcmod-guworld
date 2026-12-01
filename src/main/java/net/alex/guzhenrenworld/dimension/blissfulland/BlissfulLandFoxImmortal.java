@@ -97,8 +97,8 @@ public final class BlissfulLandFoxImmortal {
     }
 
     private static Region.Hooks getHooks() {
-        return new Region.Hooks(DensityFunctions.constant(OCEAN_OFFSET), VERTICAL_SCALE, 0.0,
-                Ports.getVariant("vanilla"));
+        return new Region.Hooks(noises -> DensityFunctions.constant(OCEAN_OFFSET), VERTICAL_SCALE, 0.0,
+                BlissfulLandRelief.of(Ports.getVariant("vanilla")), BlissfulLandRelief.NOISES);
     }
 
     public static void registerNoiseSettings(BootstrapContext<NoiseGeneratorSettings> context) {

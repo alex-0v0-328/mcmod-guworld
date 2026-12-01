@@ -95,6 +95,7 @@ public final class TerrainAtlasMaps {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String SWITCH = "guworld.terrainAtlas";
+    private static final int HIGH_LAND = 120;
     private static final String ONLY = "guworld.terrainAtlasRegions";
     private static final String SECTIONS = "guworld.terrainAtlasSections";
     private static final String WINDOWS_FROM = "guworld.terrainAtlasWindowsFrom";
@@ -367,6 +368,9 @@ public final class TerrainAtlasMaps {
         int[] land = Arrays.stream(ground).filter(h -> h >= grid.sea()).sorted().toArray();
         int[] all = Arrays.stream(ground).sorted().toArray();
         for (int h : ground) histogram[Math.clamp((h - grid.minY()) / BAND, 0, bands - 1)]++;
+        long highLand = Arrays.stream(land).filter(h -> h >= HIGH_LAND).count();
+        lines.add("land at or above y %d: %.2f%% of land cells".formatted(HIGH_LAND,
+                land.length > 0 ? 100.0 * highLand / land.length : 0.0));
         StringBuilder text = new StringBuilder("elevation per 16 blocks (ground y, share of all cells):");
         for (int b = 0; b < bands; b++) {
             if (histogram[b] == 0) continue;

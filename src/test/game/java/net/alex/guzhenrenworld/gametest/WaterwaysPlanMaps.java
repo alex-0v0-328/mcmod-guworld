@@ -30,6 +30,7 @@ import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
 import net.alex.guzhenrenworld.waterways.WaterwaysIndex;
 import net.alex.guzhenrenworld.waterways.WaterwaysPlan;
 import net.alex.guzhenrenworld.waterways.WaterwaysPlanner;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
@@ -63,6 +64,7 @@ public final class WaterwaysPlanMaps {
     private static final int IMAGE = 1024;
     private static final double DEEP = 1.0;
     private static final int FALL_SEGMENTS = 12;
+    private static final double SURROUNDING = 1024.0;
     private static final int FALL_PIXELS = 4;
     private static final int FALL_STRIDE = 4;
     private static final List<ResourceKey<LevelStem>> STEMS = List.of(SouthernBorder.REGION.levelStem(),
@@ -101,8 +103,14 @@ public final class WaterwaysPlanMaps {
             write(plan, directory.resolve(region.name() + ".png"));
             fall(region.name(), plan.seaLevel(), index, ground, directory.resolve(region.name() + "-fall.png"));
             if (region.keepOut() > 0) {
-                LOGGER.info("waterways keep-out {}: centre {}", region.name(),
-                        Waterways.getKeepOutCentre(probe.getGenerator(), probe.getRandomState()).toShortString());
+                BlockPos centre = Waterways.getKeepOutCentre(probe.getGenerator(), probe.getRandomState());
+                float highest = Float.NEGATIVE_INFINITY;
+                for (int cell = 0; cell < plan.count(); cell++) {
+                    double away = Math.hypot(plan.x(cell) - centre.getX(), plan.z(cell) - centre.getZ());
+                    if (away >= region.keepOut() && away <= SURROUNDING) highest = Math.max(highest, plan.ground(cell));
+                }
+                LOGGER.info("waterways keep-out {}: centre {}, highest ground {} between {} and {} blocks out",
+                        region.name(), centre.toShortString(), highest, region.keepOut(), SURROUNDING);
             }
             LOGGER.info("waterways pans {}: {}", region.name(), index.pans());
         }
