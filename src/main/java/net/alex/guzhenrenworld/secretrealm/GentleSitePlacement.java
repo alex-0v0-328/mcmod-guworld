@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>结构状态只带 {@code RandomState}，经 {@link BoundedNoiseGenerator#of} 找回建它的福地生成器；别的生成器建的状态
  *       找不到，处处不命中，所以群系标签含共用复刻也只在福地生成。</li>
- *   <li>主模组按 ID 取本结构集的放置器，在原点 ±33 区块内扫 {@link #isStructureChunk} 找山心（{@code SecretRealms}），
+ *   <li>主模组按 ID 取本结构集的放置器，在原点 ±81 区块内扫 {@link #isStructureChunk} 找山心（{@code SecretRealms}），
  *       不引本类。</li>
  *   <li>原版 {@code /locate structure} 与探险地图只认同心环和随机散布两种放置，找不到荡魂山；只影响显示。</li>
  *   <li>五参构造器的形参由原版 {@code placementCodec} 定死（{@code Optional<ExclusionZone>}，排除区在原版已弃用），只供

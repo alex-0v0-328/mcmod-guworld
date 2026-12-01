@@ -79,9 +79,9 @@ import org.slf4j.Logger;
  *   <li>注册：结构集用缓地放置（{@code guworld:gentle_site}），结构在 {@code SURFACE_STRUCTURES} 步、地形适配
  *       {@code beard_thin}，群系是福地全部群系。</li>
  *   <li>挑址：{@link #SITE_SEEDS} 三个种子下，各建两份互不相干的福地生成器与 {@code RandomState}，挑出的区块相同（确定
- *       性），在原点 ±32 区块内、合格（无水、起伏不超过 24 格、山底不高于 y 190，山巅不超建造上限）；山心周围
- *       {@link #DRY_CHECK} 格 3×3 列的噪声地形上没有水；放置器只在该区块命中；原版主世界的结构状态处处不命中。日志
- *       {@code soulsunder mountain site} 记每次挑址毫秒数、区块、山底、起伏与草原占比。</li>
+ *       性），在原点 ±{@link BlissfulLandSite#REACH_CHUNKS} 区块内、合格（无水、起伏不超过 24 格、山底不高于 y 190，
+ *       山巅不超建造上限）；山心周围 {@link #DRY_CHECK} 格 3×3 列的噪声地形上没有水；放置器只在该区块命中；原版主世界的
+ *       结构状态处处不命中。日志 {@code soulsunder mountain site} 记每次挑址毫秒数、区块、山底、起伏与草原占比。</li>
  *   <li>生成：福地里挑址区块起点有效、山心为挑址给出的山心、结构片边界框最高顶是山巅（山底 + 117）、每个区块一片；山体区块并行做噪声填充两遍（无胡须、有胡须，
  *       不含地表、雕刻与地物；先空跑一遍预热），各由结构片逐区块写入并计时，日志 {@code soulsunder mountain fill} 记噪
  *       声与写入毫秒数、山石、补石与清除数；有胡须时补石不多于无胡须，写入后贴地列的最低山石下方是实心方块（无浮空），

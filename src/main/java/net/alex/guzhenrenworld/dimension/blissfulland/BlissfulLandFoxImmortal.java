@@ -43,7 +43,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *   <li>水系：{@link #WATERWAYS} 边长同疆域，疆域为四域的 5.7 倍，16 格网格首次建图要 30–60 秒，故用
  *       {@link #WATERWAYS_CELL}（32 格）将耗时降至约四分之一（Alex 定）；荡魂山山心 {@link #KEEP_OUT} 格内（盖住山体与正
  *       南 160 格的入口，主模组在主线程同步生成这两处，不能等建图）和疆域最外一圈是墙，河床砾石为主夹黏土和沙。</li>
- *   <li>荡魂山在原点 ±32 区块内自动挑缓地落位（{@link BlissfulLandSite}），见
+ *   <li>荡魂山在原点 ±{@link BlissfulLandSite#REACH_CHUNKS} 区块内自动挑缓地落位（{@link BlissfulLandSite}），见
  *       {@code net.alex.guzhenrenworld.secretrealm.SoulsunderMountain}。</li>
  *   <li>⚠ 维度路径必须与主模组 {@code ModDimensions} 中的同名维度键一致，否则 {@code /guworld enter} 找不到目标维度。
  *       </li>
