@@ -13,6 +13,7 @@ import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Replicas;
 import net.alex.guzhenrenworld.biome.Reshaping;
 import net.alex.guzhenrenworld.biome.SurfaceCaves;
+import net.alex.guzhenrenworld.biome.SurfaceDepths;
 import net.alex.guzhenrenworld.biome.SurfacePruning;
 import net.alex.guzhenrenworld.biome.TerrainHooks;
 import net.alex.guzhenrenworld.waterways.WaterwaysDensity;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *   <li>噪声生成设置采用与 Tectonic + Terralith 一致的 4×4 水平网格单元（{@code size_vertical = 1}），将本域的
  *       Tectonic 噪声路由副本（{@link Ports#getNoiseRouter}）外包水系河道雕刻（{@link WaterwaysDensity}），并拼接经
  *       {@link SurfacePruning} 按本域群系名单裁剪后的 Terralith 与原版复刻表层规则
- *       （{@link Replicas#getSurfaceRules}）。</li>
+ *       （{@link Replicas#getSurfaceRules}），再经 {@link SurfaceDepths} 改写 {@code rocky_peaks} 表皮并让深处方块跳过浅层规则。</li>
  *   <li>维度不设置出生参数（玩家默认出生在主世界）；由于本域群系均不加入原版结构群系标签，原版在首个区块生成前会自动过
  *       滤掉所有不匹配的结构集（{@code ChunkGeneratorStructureState.createForNormal}），实现零结构探测开销。</li>
  *   <li>{@link #registerDensityFunctions} 将各域自定义的 {@code ocean_offset}、{@code vertical_scale}、{@code dunes}
@@ -138,8 +139,8 @@ public final class RegionBootstraps {
                 Blocks.WATER.defaultBlockState(),
                 WaterwaysDensity.getCarved(context, Ports.getNoiseRouter(context, region.name()),
                         region.waterways()),
-                SurfacePruning.getPruned(SurfaceRules.sequence(Ports.getSurfaceRules(),
-                        Replicas.getSurfaceRules(replicas)), region.biomes().roster()),
+                SurfaceDepths.getGated(SurfaceDepths.getSkinned(SurfacePruning.getPruned(SurfaceRules.sequence(
+                        Ports.getSurfaceRules(), Replicas.getSurfaceRules(replicas)), region.biomes().roster()))),
                 List.of(),
                 region.seaLevel(),
                 MOB_GENERATION_DISABLED,

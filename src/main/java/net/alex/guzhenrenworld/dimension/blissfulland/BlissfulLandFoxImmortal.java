@@ -5,6 +5,7 @@ import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.SurfaceDimensionTypes;
 import net.alex.guzhenrenworld.biome.Ports;
 import net.alex.guzhenrenworld.biome.Replicas;
+import net.alex.guzhenrenworld.biome.SurfaceDepths;
 import net.alex.guzhenrenworld.biome.SurfacePruning;
 import net.alex.guzhenrenworld.dimension.region.Region;
 import net.alex.guzhenrenworld.dimension.region.RegionBootstraps;
@@ -107,8 +108,8 @@ public final class BlissfulLandFoxImmortal {
                 Blocks.STONE.defaultBlockState(),
                 Blocks.WATER.defaultBlockState(),
                 BlissfulLandTerrain.getRouter(context, NAME, WATERWAYS),
-                SurfacePruning.getPruned(Replicas.getSurfaceRules(BlissfulLandBiomes.getSurfaceTemplates()),
-                        BlissfulLandBiomes.ROSTER),
+                SurfaceDepths.getGated(SurfacePruning.getPruned(Replicas.getSurfaceRules(
+                        BlissfulLandBiomes.getSurfaceTemplates()), BlissfulLandBiomes.ROSTER)),
                 List.of(),
                 SEA_LEVEL,
                 MOB_GENERATION_DISABLED,
