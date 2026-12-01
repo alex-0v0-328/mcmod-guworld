@@ -70,11 +70,13 @@ import org.slf4j.Logger;
  * <ul>
  *   <li>仅当 GameTest 服务端带 {@code -Dguworld.waterwaysCarve=<directory>} 时单独成批；四域各经 {@link RegionProbe}
  *       （种子 12345）建雕刻器索引，按 128 格扫描挑线段总长最大、与区块对齐的 256 格窗口；带 {@code -Dguworld.waterwaysWindows=<区域>:<x>:<z>;…}
- *       时按给定左上角取窗（对照前后同一处）。</li>
+ *       时按给定左上角取窗（对照前后同一处；{@code <区域>-lake:<x>:<z>} 钉住湖窗）。</li>
  *   <li>窗口 16×16 区块照 {@link SouthernBorderNoiseBenchmark} 填进 {@link ProtoChunk} 两遍：先由包装原样放过地形，
  *       再在区域 {@link RandomState} 上挂雕刻器；每遍先空跑一排区块。</li>
  *   <li>记建图耗时、全区与窗口线段数、窗口内 {@code OCEAN_FLOOR_WG} 变动列占比及降、升列数（刻河只削，升应为 0）、
- *       最大与平均下切、{@link WaterwaysCarver#getSurface(int, int)} 有限的列、前后每区块毫秒数。</li>
+ *       最大与平均下切（另记最深处坐标与刻河目标面低于原地面的最大格数，两者差得多说明是削穿了洞顶）、
+ *       {@link WaterwaysCarver#getSurface(int, int)} 有限的列、前后每区块毫秒数；{@code -Dguworld.waterwaysFillOrder=reverse} 时放水按
+ *       区块倒序跑（东、南邻区块先放水，模拟实机里邻区块先生成）。</li>
  *   <li>写 {@code <region>-before.png}、{@code <region>-after.png}（海底晕渲，{@code WORLD_SURFACE_WG} 高于海底处水蓝，
  *       每格 2 像素）与 {@code <region>-cut.png}（下切深度：0 灰，1 到 8 及以上黄渐红，抬高品红）。</li>
  *   <li>写 {@code <region>-section.png}：窗口最长三条线段中点的高度剖面，每侧 24 格，每格 8 像素；灰为刻前，黑为刻后，
@@ -83,7 +85,8 @@ import org.slf4j.Logger;
  *   <li>记河道列（湿河道分有水、缺水、溢出，溢出指底低于刻河河底而留干；干沟另计）、海平面以上河道外水列、水深、
  *       窗口内海平面及以上侧面挨空格的水块（地物在此排流体刻：台阶、矮岸与溢出；其中空格在河道外的另记，
  *       即漏出河道的）、河床方块直方图；有水河道列里无水、顶层水块上一格是实地的记石槛（按方块判，地物改的方块不一定进高度图），湖区列（不在河道内）另记有水列与湖深，不算河道外水；有湖的区域另挑湖区格最多的 256 格窗口再放一次水，
- *       记同样的数并写 {@code <region>-lake-water.png}。</li>
+ *       记同样的数并写 {@code <region>-lake-water.png}；另记湖区列里湖水位那一格不是水源（空着或是流动水）的列数及其中在区块边上的，
+ *       与水体底面以下 {@value #HOLLOW} 格内有空气（假湖底下的空腔）的列数。</li>
  *   <li>写 {@code <region>-water.png}：每格 1 像素，地面晕渲，水蓝且越深越暗，湖水青，干沟沙色，露空水面红，河道外水品红；
  *       另记按宽度分档的线段长度及 3 到 18 格宽的累计长度；只在文件写不出时失败。</li>
  * </ul>
@@ -107,6 +110,9 @@ public final class WaterwaysCarveMaps {
     private static final int PROFILES = 3;
     private static final int EDGE = HALF + 2;
     private static final int MAX_CUT = 8;
+    private static final int LEAK_LOG = 12;
+    private static final int HOLLOW = 8;
+    private static final String FILL_ORDER = "guworld.waterwaysFillOrder";
     private static final int BED_LIST = 5;
     private static final double[] WIDTH_EDGES = {2, 3, 4, 5, 6, 7, 10, 14};
     private static final double[] WIDTH_STEPS = {3, 4, 5, 6, 7, 10, 14, 18};
@@ -163,6 +169,9 @@ public final class WaterwaysCarveMaps {
             int down = 0;
             int up = 0;
             int deepest = 0;
+            int deepestX = 0;
+            int deepestZ = 0;
+            double target = 0;
             int finite = 0;
             long cut = 0;
             for (int z = 0; z < WINDOW; z++) {
@@ -171,19 +180,29 @@ public final class WaterwaysCarveMaps {
                     if (difference > 0) {
                         down++;
                         cut += difference;
-                        deepest = Math.max(deepest, difference);
+                        if (difference > deepest) {
+                            deepest = difference;
+                            deepestX = window.x() + x;
+                            deepestZ = window.z() + z;
+                        }
                     } else if (difference < 0) {
                         up++;
                     }
-                    if (Double.isFinite(carver.getSurface(window.x() + x, window.z() + z))) finite++;
+                    double carved = carver.getSurface(window.x() + x, window.z() + z);
+                    if (Double.isFinite(carved)) {
+                        finite++;
+                        target = Math.max(target, before.floor()[z * WINDOW + x] - carved);
+                    }
                 }
             }
             int columns = WINDOW * WINDOW;
             LOGGER.info("waterways carve {}: build {} s, {} segments, window x {} z {} ({} segments, {} blocks), "
-                            + "changed {}% ({} down, {} up), cut max {} mean {}, surface columns {}, ms per chunk {} "
-                            + "before, {} after, overhead {}%", region.name(), "%.1f".formatted(seconds),
+                            + "changed {}% ({} down, {} up), cut max {} at x {} z {} (carve target at most {} below), "
+                            + "mean {}, surface columns {}, ms per chunk {} before, {} after, overhead {}%",
+                    region.name(), "%.1f".formatted(seconds),
                     index.segments(), window.x(), window.z(), window.segments(), "%.0f".formatted(window.length()),
-                    "%.2f".formatted(100.0 * (down + up) / columns), down, up, deepest,
+                    "%.2f".formatted(100.0 * (down + up) / columns), down, up, deepest, deepestX, deepestZ,
+                    "%.0f".formatted(target),
                     "%.2f".formatted(down > 0 ? (double) cut / down : 0.0), finite,
                     "%.1f".formatted(before.millis()), "%.1f".formatted(after.millis()),
                     "%.1f".formatted(100.0 * (after.millis() / before.millis() - 1)));
@@ -218,7 +237,14 @@ public final class WaterwaysCarveMaps {
             //region Water [水体]
             widths(region.name(), index);
             water(terrain, carver, window, directory, region.name());
-            Window lakes = pickLakes(region, carver);
+            Window lakes = null;
+            for (String entry : System.getProperty(WINDOWS, "").split(";")) {
+                String[] parts = entry.split(":");
+                if (parts.length == 3 && parts[0].equals(region.name() + "-lake")) {
+                    lakes = window(index, Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+                }
+            }
+            if (lakes == null) lakes = pickLakes(region, carver);
             if (lakes != null) water(terrain, carver, lakes, directory, region.name() + "-lake");
             //endregion
         }
@@ -242,7 +268,9 @@ public final class WaterwaysCarveMaps {
         }
         WindowBlocks blocks = new WindowBlocks(chunks, chunkX, chunkZ, terrain.column());
         long started = System.nanoTime();
-        for (ProtoChunk chunk : chunks) {
+        boolean reverse = "reverse".equals(System.getProperty(FILL_ORDER));
+        for (int i = 0; i < chunks.length; i++) {
+            ProtoChunk chunk = chunks[reverse ? chunks.length - 1 - i : i];
             WaterwaysFeature.fill(carver, chunk.getPos(), blocks, blocks::set);
         }
         double millis = (System.nanoTime() - started) / 1e6 / chunks.length;
@@ -269,6 +297,12 @@ public final class WaterwaysCarveMaps {
         int strays = 0;
         int uncontained = 0;
         int leaks = 0;
+        List<String> leakAt = new ArrayList<>();
+        int unsourced = 0;
+        int unsourcedEdge = 0;
+        List<String> unsourcedAt = new ArrayList<>();
+        int hollow = 0;
+        List<String> hollowAt = new ArrayList<>();
         int deepest = 0;
         long depthSum = 0;
         int watered = 0;
@@ -287,11 +321,34 @@ public final class WaterwaysCarveMaps {
                     depth++;
                 }
                 depths[column] = depth;
+                double lakeLevel = carver.getLake(wx, wz);
+                if (!Double.isNaN(lakeLevel) && carver.getChannel(wx, wz) == null && depth > 0) {
+                    int bottom = top - depth + 1;
+                    for (int y = bottom - 1; y >= bottom - HOLLOW; y--) {
+                        if (blocks.getBlockState(new BlockPos(wx, y, wz)).isAir()) {
+                            hollow++;
+                            if (hollowAt.size() < LEAK_LOG) hollowAt.add(wx + " " + y + " " + wz);
+                            break;
+                        }
+                    }
+                }
+                if (!Double.isNaN(lakeLevel) && carver.getChannel(wx, wz) == null) {
+                    BlockState atLevel = blocks.getBlockState(new BlockPos(wx, Mth.ceil(lakeLevel) - 1, wz));
+                    boolean source = atLevel.getFluidState().isSource() && atLevel.getFluidState().is(FluidTags.WATER);
+                    if (!source && (WaterwaysFeature.isOpen(atLevel) || !atLevel.getFluidState().isEmpty())) {
+                        unsourced++;
+                        if ((wx & 15) == 15 || (wz & 15) == 15 || (wx & 15) == 0 || (wz & 15) == 0) unsourcedEdge++;
+                        if (unsourcedAt.size() < LEAK_LOG) unsourcedAt.add(wx + " " + wz);
+                    }
+                }
                 for (int y = top; y > top - depth; y--) {
                     if (y >= sea && blocks.touchesOpen(wx, y, wz)) {
                         uncontained++;
                         open[column] = true;
-                        if (blocks.leaksPastBank(carver, wx, y, wz)) leaks++;
+                        if (blocks.leaksPastBank(carver, wx, y, wz)) {
+                            if (leaks < LEAK_LOG) leakAt.add(wx + " " + y + " " + wz);
+                            leaks++;
+                        }
                     }
                 }
                 WaterwaysIndex.Channel channel = carver.getChannel(wx, wz);
@@ -347,6 +404,11 @@ public final class WaterwaysCarveMaps {
                 "%.2f".formatted(watered > 0 ? (double) depthSum / watered : 0.0), uncontained, leaks, lakes,
                 lakeWater, lakeDeepest, "%.2f".formatted(lakeWater > 0 ? (double) lakeDepthSum / lakeWater : 0.0),
                 histogram);
+        if (!leakAt.isEmpty()) LOGGER.info("waterways leaks {}: first past the bank at {}", name, leakAt);
+        LOGGER.info("waterways lake sources {}: {} lake columns without a water source at the lake level ({} on a "
+                + "chunk edge), first at {}", name, unsourced, unsourcedEdge, unsourcedAt);
+        LOGGER.info("waterways lake floors {}: {} lake columns with air within {} blocks under the water, first at {}",
+                name, hollow, HOLLOW, hollowAt);
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
         for (int i = 0; i < columns; i++) {

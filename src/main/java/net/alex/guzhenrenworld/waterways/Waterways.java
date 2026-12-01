@@ -91,6 +91,9 @@ public final class Waterways {
     public static final double LAKE_MAX_DEPTH = 24.0;
     public static final double BREACH_LENGTH = 200.0;
     public static final double BREACH_CUT = 32.0;
+    public static final double LAKE_KEEP = 0.4;
+    public static final double RIM_QUANTILE = 0.15;
+    public static final int OUTLET_REACH = 2;
     public static final double DRY_CATCHMENT = 2.25;
     public static final double PAN_MIN = 6.0;
     public static final double PAN_MAX = 20.0;
@@ -143,7 +146,9 @@ public final class Waterways {
     private static final double LAKE_GRAVEL = 0.3;
     public static final int BEACH_DEPTH = 1;
     public static final int SHALLOW_DEPTH = 3;
-    public static final String PARAMETERS = String.join("/", "v10", String.valueOf(CELL), String.valueOf(JITTER),
+    public static final String PARAMETERS = String.join("/", "v11", String.valueOf(LAKE_KEEP),
+            String.valueOf(OUTLET_REACH), String.valueOf(RIM_QUANTILE),
+            String.valueOf(WaterwaysProfile.MOUTH_STATIONS), String.valueOf(CELL), String.valueOf(JITTER),
             String.valueOf(MIN_CATCHMENT), String.valueOf(WIDTH_SCALE), String.valueOf(STREAM_WIDTH),
             String.valueOf(MAX_WIDTH), String.valueOf(TRUNK_CATCHMENT), String.valueOf(TRUNK_TOP),
             String.valueOf(LAKE_DEPTH), String.valueOf(LAKE_MIN), String.valueOf(INCISION), String.valueOf(MEANDER),

@@ -154,7 +154,8 @@ final class WaterwaysCourse {
         control[Z][index] = plan.z(cell);
         control[WIDTH][index] = plan.width(plan.isStream(cell, threshold) ? cell : previous, threshold);
         control[PLANNED][index] = plan.kind(cell) == WaterwaysPlan.Kind.WATER ? plan.seaLevel()
-                : plan.lake(cell) >= 0 ? Math.max(plan.lakeLevel(cell) + Waterways.INCISION, plan.seaLevel())
+                : plan.lake(cell) >= 0 && !Float.isNaN(plan.lakeLevel(cell))
+                ? Math.max(plan.lakeLevel(cell) + Waterways.INCISION, plan.seaLevel())
                 : Math.max(plan.ground(cell), plan.seaLevel());
     }
 

@@ -54,6 +54,7 @@ import org.slf4j.Logger;
  *       总长），一致性至少 0.85、间距不超过 40 格的窗口记为平行扇，记窗口数与面积，并在俯视图上用红框标出；另记顺流连续 8 步同向的河段起点占比（平行直溪与 45° 长直线都算）；带
  *       {@code -Dguworld.waterwaysFanBox=<区域>:x0,z0,x1,z1} 时另记框内的窗口数、平均一致性、平行扇数、河段总长与连续 8 步同向的起点占比，
  *       并写 {@code <region>-fan.png}（框内放大，1024 像素对应框边长）。</li>
+ *   <li>记湖区外有水线段起点水面高出地面的段数与最高处（悬空水）。</li>
  *   <li>写 {@code <region>-fall.png}：水位降得最陡的线段前后各至多 {@value #FALL_SEGMENTS} 段的纵剖面，每格
  *       {@value #FALL_PIXELS} 像素；褐为刻前地面，蓝为现行水位（站间线性），红为瀑布方案（守住上游水位直到地面低下去，
  *       再贴地面落下，不低于现行水位）。</li>
@@ -117,6 +118,7 @@ public final class WaterwaysPlanMaps {
             write(plan, fans, directory.resolve(region.name() + ".png"));
             zoom(plan, directory.resolve(region.name() + "-fan.png"));
             fall(region.name(), plan.seaLevel(), index, ground, directory.resolve(region.name() + "-fall.png"));
+            hanging(region.name(), plan.seaLevel(), index, ground);
             if (region.keepOut() > 0) {
                 BlockPos centre = Waterways.getKeepOutCentre(probe.getGenerator(), probe.getRandomState());
                 float highest = Float.NEGATIVE_INFINITY;
@@ -142,6 +144,31 @@ public final class WaterwaysPlanMaps {
             parts.add("%s %.1f%%".formatted(kind.name().toLowerCase(), 100.0 * counts[kind.ordinal()] / plan.count()));
         }
         return String.join(", ", parts);
+    }
+
+    private static void hanging(String name, int sea, WaterwaysIndex index, GroundHeights ground) {
+        int hanging = 0;
+        double worst = 0;
+        int worstX = 0;
+        int worstZ = 0;
+        for (int segment = 0; segment < index.segments(); segment++) {
+            if (!index.wet(segment)) continue;
+            double level = index.level(segment, 0);
+            if (level <= sea) continue;
+            int x = (int) Math.floor(index.x0(segment));
+            int z = (int) Math.floor(index.z0(segment));
+            if (!Double.isNaN(index.getLake(x, z))) continue;
+            double above = level - ground.sample(x, z, (int) Math.round(level));
+            if (above <= 0) continue;
+            hanging++;
+            if (above > worst) {
+                worst = above;
+                worstX = x;
+                worstZ = z;
+            }
+        }
+        LOGGER.info("waterways hanging {}: {} wet segment starts with the water above the ground, highest {} at "
+                + "x {} z {}", name, hanging, "%.1f".formatted(worst), worstX, worstZ);
     }
 
     private static void fall(String name, int sea, WaterwaysIndex index, GroundHeights ground, Path file) {
@@ -228,7 +255,7 @@ public final class WaterwaysPlanMaps {
         for (int cell = 0; cell < plan.count(); cell++) {
             if (!Float.isNaN(plan.lakeLevel(cell))) footprint++;
             int lake = plan.lake(cell);
-            if (lake < 0) continue;
+            if (lake < 0 || Float.isNaN(plan.lakeLevel(cell))) continue;
             double[] stats = lakes.computeIfAbsent(lake, key -> new double[3]);
             double depth = plan.lakeLevel(cell) + Waterways.INCISION - plan.ground(cell);
             stats[0]++;

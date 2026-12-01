@@ -1,5 +1,6 @@
 package net.alex.guzhenrenworld.waterways;
 
+import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import org.slf4j.Logger;
 
 /**
  * 域水文网格规划（{@link WaterwaysPlan}）的构建器，完全由世界种子与地形决定。
@@ -28,12 +30,19 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       溪流汇成树状，再把并排一格的成河溪流并进汇流更大的那条（{@link WaterwaysFlood#mergeParallel}）。</li>
  *   <li>第三阶段为认湖（非干旱域）：{@link WaterwaysFlood#getLakes} 给出湖心格，外圈一格陆地并入湖区；水位取溢出口
  *       高度减下切再减 {@link Waterways#FREEBOARD} 格，网格之间略低的岸也兜得住水；深于
- *       {@link Waterways#LAKE_MAX_DEPTH} 格的先破口（{@link WaterwaysFlood#breach}）再重填一遍。⚠ 不能沿湖区外边读地面取最低：出口
+ *       {@link Waterways#LAKE_MAX_DEPTH} 格的先破口（{@link WaterwaysFlood#breach}）再重填一遍。
+ *       整湖统一水位（只降不升）：沿湖区外边界（湖区格与湖区外格相邻的那条边，离出口格 {@link Waterways#OUTLET_REACH} 格内的不算）
+ *       按 {@value #RIM_STEP} 格间距读真实地面，水位取溢出口水位与湖周地面 {@link Waterways#RIM_QUANTILE} 分位减 1 的较小值（零星
+ *       低点留给放水时垫岸）；降完后湖区里低于水位的格不到原来
+ *       {@link Waterways#LAKE_KEEP} 的整湖不放水（干盆地，湖心格照旧不成河）。逐区块放水只照这个水位，不再逐列压低。⚠ 不能沿湖区外边读地面取最低：出口
  *       那一侧本来就更低，试过湖全被抽干（湖面平均低于湖底 8 格），入湖河段末端还刻出 38 格深沟。</li>
  * </ul>
  */
 
 public final class WaterwaysPlanner {
+
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final int RIM_STEP = 4;
 
     private WaterwaysPlanner() {}
 
@@ -90,13 +99,16 @@ public final class WaterwaysPlanner {
             spills.clear();
             lake = WaterwaysFlood.getLakes(kind, ground, filled, size, spills);
         }
-        float[] lakeLevel = getLakeLevels(size, kind, lake, spills);
+        float[] lakeLevel = getLakeLevels(region, size, kind, ground, lake, spills, receiver, heights);
         return new WaterwaysPlan(region, seaLevel, seed, x, z, ground, filled, receiver, catchment, kind, lake,
                 lakeLevel, breaches);
     }
 
-    private static float[] getLakeLevels(int size, WaterwaysPlan.Kind[] kind, int[] lake, List<Double> spills) {
+    private static float[] getLakeLevels(Waterways.Region region, int size, WaterwaysPlan.Kind[] kind, float[] ground,
+            int[] lake, List<Double> spills, int[] receiver, GroundHeights heights) {
+        long started = System.nanoTime();
         int count = size * size;
+        int lakes = spills.size();
         int[] owner = lake.clone();
         for (int cell = 0; cell < count; cell++) {
             if (lake[cell] < 0) continue;
@@ -105,13 +117,98 @@ public final class WaterwaysPlanner {
                 if (next >= 0 && owner[next] < 0 && kind[next] == WaterwaysPlan.Kind.LAND) owner[next] = lake[cell];
             }
         }
+        int[] outlet = new int[lakes];
+        Arrays.fill(outlet, -1);
+        for (int cell = 0; cell < count; cell++) {
+            int id = lake[cell];
+            if (id < 0 || receiver[cell] < 0 || lake[receiver[cell]] == id) continue;
+            if (outlet[id] < 0 || ground[receiver[cell]] < ground[outlet[id]]) outlet[id] = receiver[cell];
+        }
+        List<List<int[]>> rims = new ArrayList<>();
+        for (int id = 0; id < lakes; id++) rims.add(new ArrayList<>());
+        for (int cell = 0; cell < count; cell++) {
+            int id = owner[cell];
+            if (id < 0) continue;
+            for (int side = 0; side < 4; side++) {
+                int next = WaterwaysFlood.neighbor(cell, side * 2, size);
+                if (next < 0 || owner[next] == id) continue;
+                if (kind[next] == WaterwaysPlan.Kind.WALL || isNearOutlet(next, outlet[id], size)) continue;
+                rims.get(id).add(new int[] {cell, side});
+            }
+        }
+        double[] level = new double[lakes];
+        int[] samples = new int[lakes];
+        WaterwaysPool.forEach(lakes, id -> {
+            double spill = Math.floor(spills.get(id)) - Waterways.INCISION - Waterways.FREEBOARD;
+            List<Integer> heightsAround = new ArrayList<>();
+            for (int[] edge : rims.get(id)) {
+                int cell = edge[0];
+                int minX = region.origin() + cell % size * region.cell();
+                int minZ = region.origin() + cell / size * region.cell();
+                int last = region.cell() - 1;
+                for (int along = RIM_STEP / 2; along < region.cell(); along += RIM_STEP) {
+                    int bx = switch (edge[1]) {
+                        case 0 -> minX + last;
+                        case 2 -> minX;
+                        default -> minX + along;
+                    };
+                    int bz = switch (edge[1]) {
+                        case 1 -> minZ + last;
+                        case 3 -> minZ;
+                        default -> minZ + along;
+                    };
+                    heightsAround.add(heights.sample(bx, bz, (int) spill));
+                    samples[id]++;
+                }
+            }
+            if (heightsAround.isEmpty()) {
+                level[id] = spill;
+                return;
+            }
+            heightsAround.sort(null);
+            int rim = heightsAround.get((int) Math.floor(Waterways.RIM_QUANTILE * (heightsAround.size() - 1)));
+            level[id] = Math.min(spill, rim - 1);
+        });
+        int[] before = new int[lakes];
+        int[] after = new int[lakes];
+        for (int cell = 0; cell < count; cell++) {
+            int id = owner[cell];
+            if (id < 0) continue;
+            double spill = Math.floor(spills.get(id)) - Waterways.INCISION - Waterways.FREEBOARD;
+            if (ground[cell] < spill) before[id]++;
+            if (ground[cell] < level[id]) after[id]++;
+        }
+        int kept = 0;
+        int lowered = 0;
+        int dried = 0;
+        long sampled = 0;
+        boolean[] dry = new boolean[lakes];
+        for (int id = 0; id < lakes; id++) {
+            sampled += samples[id];
+            double spill = Math.floor(spills.get(id)) - Waterways.INCISION - Waterways.FREEBOARD;
+            if (after[id] < Waterways.LAKE_KEEP * before[id] || after[id] == 0) {
+                dry[id] = true;
+                dried++;
+            } else if (level[id] < spill) {
+                lowered++;
+            } else {
+                kept++;
+            }
+        }
         float[] water = new float[count];
         Arrays.fill(water, Float.NaN);
         for (int cell = 0; cell < count; cell++) {
-            if (owner[cell] < 0) continue;
-            water[cell] = (float) (Math.floor(spills.get(owner[cell])) - Waterways.INCISION - Waterways.FREEBOARD);
+            if (owner[cell] >= 0 && !dry[owner[cell]]) water[cell] = (float) level[owner[cell]];
         }
+        LOGGER.info("Waterways lakes of {}: {} kept at the spill, {} lowered to the rim, {} dry; rim scan {} samples "
+                + "in {} ms", region.name(), kept, lowered, dried, sampled, (System.nanoTime() - started) / 1_000_000);
         return water;
+    }
+
+    private static boolean isNearOutlet(int cell, int outlet, int size) {
+        if (outlet < 0) return false;
+        return Math.abs(cell % size - outlet % size) <= Waterways.OUTLET_REACH
+                && Math.abs(cell / size - outlet / size) <= Waterways.OUTLET_REACH;
     }
 
     private static void sample(Waterways.Region region, NoiseBasedChunkGenerator generator, RandomState random,

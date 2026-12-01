@@ -19,7 +19,9 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       该格的到达水位，入湖的取湖水位与段末水位的较小值），保证多支流交汇处水位严格齐平；湖出口格起头的段，段首水位
  *       不高于湖水位；两站之间的点按河长线性取水位；跌水段（两站落差至少 {@value #FALL_DROP} 格且坡度至少 {@value #FALL_GRADE}）
  *       改为逐点读地面：守住上游水位直到地面落下去，再贴地面减下切落到下游站，崖前不再先切出一段长坡（瀑布的最小实现，
- *       只在跌水段多读地面）。⚠ 读地面是建图最贵的一步，
+ *       只在跌水段多读地面）；两站之间地面落到下游站水位以下（横穿冲沟或洞口）时水位贴着地面走，不悬在空中。
+ *       入湖段末 {@value #MOUTH_STATIONS} 站改成线性降到湖水位（取与原水位的较小值），湖面压低后河口不留悬空小跌水。
+ *       ⚠ 读地面是建图最贵的一步，
  *       站距减半福地建图约多 6 s。</li>
  * </ul>
  */
@@ -29,6 +31,7 @@ public final class WaterwaysProfile {
     static final double STATION = 10.0;
     static final double FALL_DROP = 3.0;
     static final double FALL_GRADE = 0.25;
+    static final int MOUTH_STATIONS = 3;
 
     private final float[][] levels;
 
@@ -50,7 +53,7 @@ public final class WaterwaysProfile {
         double[] outflow = new double[plan.count()];
         Arrays.fill(outflow, Double.POSITIVE_INFINITY);
         for (int cell = 0; cell < arrival.length; cell++) {
-            if (plan.lake(cell) < 0) continue;
+            if (plan.lake(cell) < 0 || Float.isNaN(plan.lakeLevel(cell))) continue;
             arrival[cell] = plan.lakeLevel(cell);
             int next = plan.receiver(cell);
             if (next >= 0 && plan.lake(next) < 0) outflow[next] = Math.min(outflow[next], plan.lakeLevel(cell));
@@ -85,12 +88,37 @@ public final class WaterwaysProfile {
                     : plan.lake(course.end()) >= 0 ? Math.min(levels[reach][last], (float) arrival[course.end()])
                     : (float) arrival[course.end()];
         }
-        WaterwaysPool.forEach(count, reach -> grade(reaches.get(reach), readings[reach], levels[reach], ground));
+        WaterwaysPool.forEach(count, reach -> {
+            WaterwaysCourse.Reach course = reaches.get(reach);
+            grade(course, readings[reach], levels[reach], ground);
+            boolean mouth = course.downstream() < 0 && plan.lake(course.end()) >= 0
+                    && !Float.isNaN(plan.lakeLevel(course.end()));
+            if (mouth) ease(course, readings[reach], levels[reach]);
+        });
         return new WaterwaysProfile(levels);
     }
 
     public float level(int reach, int point) {
         return levels[reach][point];
+    }
+
+    private static void ease(WaterwaysCourse.Reach course, double[] readings, float[] level) {
+        int last = level.length - 1;
+        int from = last;
+        for (int stations = 0; from > 0 && stations < MOUTH_STATIONS; ) {
+            from--;
+            if (!Double.isNaN(readings[from])) stations++;
+        }
+        double[] along = new double[level.length];
+        for (int point = from + 1; point <= last; point++) {
+            along[point] = along[point - 1] + Math.hypot(course.x()[point] - course.x()[point - 1],
+                    course.z()[point] - course.z()[point - 1]);
+        }
+        if (along[last] <= 0) return;
+        for (int point = from + 1; point < last; point++) {
+            double share = along[point] / along[last];
+            level[point] = (float) Math.min(level[point], level[from] + share * (level[last] - level[from]));
+        }
     }
 
     private static void grade(WaterwaysCourse.Reach course, double[] readings, float[] level, GroundHeights ground) {
@@ -107,9 +135,10 @@ public final class WaterwaysProfile {
             for (int between = from + 1; between < point; between++) {
                 if (fall) {
                     int guess = (int) Math.round(held);
-                    held = Math.min(held, ground.sample((int) Math.floor(course.x()[between]),
-                            (int) Math.floor(course.z()[between]), guess) - Waterways.INCISION);
-                    level[between] = (float) Math.max(level[point], held);
+                    double floor = ground.sample((int) Math.floor(course.x()[between]),
+                            (int) Math.floor(course.z()[between]), guess) - Waterways.INCISION;
+                    held = Math.min(held, floor);
+                    level[between] = (float) Math.min(Math.max(level[point], held), floor);
                     continue;
                 }
                 double share = (along[between] - along[from]) / (along[point] - along[from]);
