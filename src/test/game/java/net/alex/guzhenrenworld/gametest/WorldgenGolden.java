@@ -19,15 +19,12 @@ import org.slf4j.Logger;
  *   <li>{@link #verify} 拿三者比对 {@value #RESOURCE} 的 {@code <region>.hash}、{@code <region>.floorSum}、
  *       {@code <region>.surfaceSum}，重构挪动地形时失败并给出期望与实际值；有意改地形时更新该文件。</li>
  *   <li>带 {@code -Dguworld.recordGolden=true} 时按该文件格式记 {@code golden-record <key>=<value>} 行，不比对。</li>
- *   <li>⚠ {@link #PAUSED}：2026-11-30 Alex 定，世界生成多轮优化期间暂停 golden 比对，四域测试的地形占比区间断言
- *       （{@link #assertRange}）也一并只记日志不失败；全部轮次结束后一次性重录 golden、重设区间，再关掉开关。</li>
  * </ul>
  */
 
 public final class WorldgenGolden {
 
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final boolean PAUSED = true;
     private static final String RECORD_SWITCH = "guworld.recordGolden";
     private static final String RESOURCE = "worldgen_golden.properties";
     private static final String SOURCE = "src/test/game/resources/net/alex/guzhenrenworld/gametest/" + RESOURCE;
@@ -60,7 +57,7 @@ public final class WorldgenGolden {
         actual.put(region + ".hash", "%016x".formatted(hash));
         actual.put(region + ".floorSum", Long.toString(floorSum));
         actual.put(region + ".surfaceSum", Long.toString(surfaceSum));
-        if (Boolean.getBoolean(RECORD_SWITCH) || PAUSED) {
+        if (Boolean.getBoolean(RECORD_SWITCH)) {
             actual.forEach((key, value) -> LOGGER.info("golden-record {}={}", key, value));
             return;
         }
@@ -75,14 +72,6 @@ public final class WorldgenGolden {
                 + "\nIf the change is deliberate, set $env:JAVA_TOOL_OPTIONS='-D" + RECORD_SWITCH
                 + "=true' in PowerShell, rerun the gametest stage and copy the golden-record lines of the log into "
                 + SOURCE);
-    }
-
-    public static void assertRange(GameTestHelper helper, boolean condition, String message) {
-        if (PAUSED) {
-            if (!condition) LOGGER.warn("terrain range paused: {}", message);
-            return;
-        }
-        helper.assertTrue(condition, message);
     }
 
     private void mix(int value) {

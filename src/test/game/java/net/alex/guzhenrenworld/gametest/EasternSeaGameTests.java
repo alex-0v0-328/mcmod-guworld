@@ -30,7 +30,7 @@ import org.slf4j.Logger;
  *   <li>水面占全部列 {@link #WATER_MIN}% 到 {@link #WATER_MAX}%，西三分之一（陆地聚集）{@link #WEST_WATER_MIN}% 到
  *       {@link #WEST_WATER_MAX}%，东三分之一（开阔海）至少 {@link #EAST_WATER_MIN}%。</li>
  *   <li>陆地列至多 {@link #DRY_SEA_MAX}% 带水体群系而非 {@link EasternSeaLayout#LAND}：群系表与地形不符的海岸格。</li>
- *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败；该比对与地形占比区间断言现暂停（{@link WorldgenGolden#PAUSED}）。</li>
+ *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败。</li>
  * </ul>
  */
 
@@ -43,7 +43,7 @@ public final class EasternSeaGameTests {
     private static final int HIGHEST_PEAK = 260;
     private static final int WATER_MIN = 75;
     private static final int WATER_MAX = 88;
-    private static final int WEST_WATER_MIN = 55;
+    private static final int WEST_WATER_MIN = 45;
     private static final int WEST_WATER_MAX = 70;
     private static final int EAST_WATER_MIN = 95;
     private static final int THIRD = RegionProbe.SAMPLES * RegionProbe.SPACING / 6;
@@ -105,16 +105,16 @@ public final class EasternSeaGameTests {
                 getDeciles(erosion), getDeciles(continents), getDeciles(temperature));
         LOGGER.info("eastern sea biomes {}", shares);
 
-        WorldgenGolden.assertRange(helper, highest >= LOWEST_PEAK && highest <= HIGHEST_PEAK,
+        helper.assertTrue(highest >= LOWEST_PEAK && highest <= HIGHEST_PEAK,
                 "the highest column stands at y " + highest);
-        WorldgenGolden.assertRange(helper, wet * 100 >= total * WATER_MIN && wet * 100 <= total * WATER_MAX,
+        helper.assertTrue(wet * 100 >= total * WATER_MIN && wet * 100 <= total * WATER_MAX,
                 wet + " of " + total + " columns are under water");
-        WorldgenGolden.assertRange(helper, wetThirds[0] * 100 >= thirds[0] * WEST_WATER_MIN
+        helper.assertTrue(wetThirds[0] * 100 >= thirds[0] * WEST_WATER_MIN
                 && wetThirds[0] * 100 <= thirds[0] * WEST_WATER_MAX,
                 wetThirds[0] + " of " + thirds[0] + " western columns are under water");
-        WorldgenGolden.assertRange(helper, wetThirds[2] * 100 >= thirds[2] * EAST_WATER_MIN,
+        helper.assertTrue(wetThirds[2] * 100 >= thirds[2] * EAST_WATER_MIN,
                 wetThirds[2] + " of " + thirds[2] + " eastern columns are under water");
-        WorldgenGolden.assertRange(helper, drySea * 100 <= (total - wet) * DRY_SEA_MAX,
+        helper.assertTrue(drySea * 100 <= (total - wet) * DRY_SEA_MAX,
                 drySea + " of " + (total - wet) + " dry columns carry a water biome");
         helper.succeed();
     }

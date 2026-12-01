@@ -24,12 +24,12 @@ import org.slf4j.Logger;
  * 北原地形与群系的运行时检查。
  * <ul>
  *   <li>经 {@link RegionProbe} 读取，种子 12345，32×32 网格间距 256 格覆盖全区 8 km，每列只采一次。</li>
- *   <li>最高实心列在 y 190 到 240，约 y 220；水面 5% 到 12%，只有河与湖。</li>
+ *   <li>最高实心列在 y 190 到 240，约 y 220；水面至多 12%：基础地形无海，河与湖由水系刻出，不在本扫描内。</li>
  *   <li>按地表群系：平地与河流 55% 到 75%，丘陵与高原 15% 到 35%，山地（含冰川裂谷）2% 到 20%，约 65 / 25 / 10。</li>
  *   <li>纬度梯度：北侧带（z -2048 及以下）至少 80% 的列属冰冻段（{@link NorthernPlainsLayout#FROZEN}），南侧带
  *       （z 2048 及以上）至多 20%。</li>
  *   <li>记高度分位、侵蚀、大陆度与温度十分位、各群系占比，供调参。</li>
- *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败；该比对与地形占比区间断言现暂停（{@link WorldgenGolden#PAUSED}）。</li>
+ *   <li>同批列喂 {@link WorldgenGolden} 哈希，与 golden 文件记录不再逐字节一致即失败。</li>
  * </ul>
  */
 
@@ -97,18 +97,13 @@ public final class NorthernPlainsGameTests {
         LOGGER.info("northern plains {}", deciles);
         LOGGER.info("northern plains biomes {}", shares);
 
-        WorldgenGolden.assertRange(helper, highest >= 190 && highest <= 240,
-                "the highest column stands at y " + highest);
-        WorldgenGolden.assertRange(helper, wet * 20 >= total && wet * 25 <= total * 3,
-                wet + " of " + total + " columns are wet");
-        WorldgenGolden.assertRange(helper, flats * 20 >= total * 11 && flats * 20 <= total * 15, "flats take " + flats);
-        WorldgenGolden.assertRange(helper, hills * 20 >= total * 3 && hills * 20 <= total * 7, "hills take " + hills);
-        WorldgenGolden.assertRange(helper, mountains * 50 >= total && mountains * 5 <= total,
-                "mountains take " + mountains);
-        WorldgenGolden.assertRange(helper, frozen[0] * 5 >= strip[0] * 4,
-                frozen[0] + " of " + strip[0] + " northern columns freeze");
-        WorldgenGolden.assertRange(helper, frozen[1] * 5 <= strip[1],
-                frozen[1] + " of " + strip[1] + " southern columns freeze");
+        helper.assertTrue(highest >= 190 && highest <= 240, "the highest column stands at y " + highest);
+        helper.assertTrue(wet * 25 <= total * 3, wet + " of " + total + " columns are wet");
+        helper.assertTrue(flats * 20 >= total * 11 && flats * 20 <= total * 15, "flats take " + flats);
+        helper.assertTrue(hills * 20 >= total * 3 && hills * 20 <= total * 7, "hills take " + hills);
+        helper.assertTrue(mountains * 50 >= total && mountains * 5 <= total, "mountains take " + mountains);
+        helper.assertTrue(frozen[0] * 5 >= strip[0] * 4, frozen[0] + " of " + strip[0] + " northern columns freeze");
+        helper.assertTrue(frozen[1] * 5 <= strip[1], frozen[1] + " of " + strip[1] + " southern columns freeze");
         helper.succeed();
     }
 
