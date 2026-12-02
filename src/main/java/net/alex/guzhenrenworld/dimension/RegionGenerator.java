@@ -54,7 +54,8 @@ import org.jetbrains.annotations.Nullable;
  *       界外区块跳过噪声填充、表层、雕刻、装饰和初始生物，高度查询直接答虚空（{@link #getBaseHeight}），不花生成时间，
  *       也不会有含水层在虚空里按海平面灌水。疆域边线落在区块边界上，按区块判定就精确到格。</li>
  *   <li>装饰阶段能写相邻区块：紧挨界外的界内区块经 {@link BoundedLevel} 装饰，界外读作默认方块、写入丢弃；断面封成断崖
- *       （Alex 定）：噪声填充后朝界外那一排边缘列里的流体换成默认方块，没有流体挨着虚空。</li>
+ *       （Alex 定，{@link #sealEdges}）：噪声填充后与每步雕刻后（雕刻器会把边列写成水或深处岩浆）各封一次，朝界外那一排
+ *       边缘列里的流体换成默认方块，没有流体挨着虚空。</li>
  *   <li>荡魂山落位（{@link #getSite}）：每个 {@link RandomState}（一个维度一份）记一次 {@link BlissfulLandSite#pick} 的
  *       结果，多线程首次同时取时只算一次、其余等它；有疆域的维度在 {@link #createState} 里先把该 {@link RandomState}
  *       登记给本生成器（{@link #of}，结构放置器 {@code guworld:gentle_site} 只拿得到结构状态，经它找回生成器），再在原版
@@ -168,7 +169,7 @@ public final class RegionGenerator extends NoiseBasedChunkGenerator {
         return new NoiseColumn(level.getMinBuildHeight(), air);
     }
 
-    private ChunkAccess sealEdges(ChunkAccess chunk) {
+    public ChunkAccess sealEdges(ChunkAccess chunk) {
         ChunkPos position = chunk.getPos();
         BlockState solid = generatorSettings().value().defaultBlock();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -196,9 +197,10 @@ public final class RegionGenerator extends NoiseBasedChunkGenerator {
     public void applyCarvers(@NotNull WorldGenRegion level, long seed, @NotNull RandomState random,
             @NotNull BiomeManager biomeManager, @NotNull StructureManager structureManager,
             @NotNull ChunkAccess chunk, GenerationStep.@NotNull Carving step) {
-        if (!isOutside(chunk.getPos())) {
-            super.applyCarvers(level, seed, random, biomeManager, structureManager, chunk, step);
-        }
+        if (isOutside(chunk.getPos())) return;
+
+        super.applyCarvers(level, seed, random, biomeManager, structureManager, chunk, step);
+        if (touchesOutside(chunk.getPos())) sealEdges(chunk);
     }
 
     @Override

@@ -360,6 +360,31 @@ public final class SoulsunderMountainGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty9x9x9", timeoutTicks = 1200)
+    public static void blissfulLandSealsWhatCarversOpen(GameTestHelper helper) {
+        BlissfulLand land = BlissfulLand.create(helper, SEED);
+        RegionGenerator generator = land.generator();
+        int edge = Regions.BLISSFUL_LAND.halfSizeChunks() * 16 - 1;
+        Registry<Biome> biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        ProtoChunk chunk = fill(generator, land.random(), new ChunkPos(new BlockPos(edge, 0, 0)), biomes);
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int y = HEIGHTS.getMinBuildHeight(); y < HEIGHTS.getMaxBuildHeight(); y += 16) {
+            BlockState fluid = (y < -54 ? Blocks.LAVA : Blocks.WATER).defaultBlockState();
+            chunk.setBlockState(cursor.set(edge, y, 0), fluid, false);
+            chunk.setBlockState(cursor.set(edge - 1, y, 0), Blocks.WATER.defaultBlockState(), false);
+        }
+        generator.sealEdges(chunk);
+        int rim = 0;
+        int inner = 0;
+        for (int y = HEIGHTS.getMinBuildHeight(); y < HEIGHTS.getMaxBuildHeight(); y += 16) {
+            if (!chunk.getBlockState(cursor.set(edge, y, 0)).getFluidState().isEmpty()) rim++;
+            if (!chunk.getBlockState(cursor.set(edge - 1, y, 0)).getFluidState().isEmpty()) inner++;
+        }
+        helper.assertTrue(rim == 0, rim + " carved fluid blocks still face the void");
+        helper.assertTrue(inner > 0, "sealing also took the fluid one column inside the rim");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty9x9x9")
     public static void snowSlidesOffSoulsunderStone(GameTestHelper helper) {
         BlockPos ground = new BlockPos(1, 1, 1);
