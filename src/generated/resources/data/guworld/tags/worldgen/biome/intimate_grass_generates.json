@@ -55,10 +55,6 @@
     "guworld:stony_spires",
     "guworld:tropical_jungle",
     "guworld:yellowstone",
-    "guworld:yosemite_cliffs",
-    "guworld:blooming_valley",
-    "guworld:lush_valley",
-    "guworld:shrubland",
-    "guworld:valley_clearing"
+    "guworld:yosemite_cliffs"
   ]
 }

@@ -22,7 +22,8 @@ import net.minecraft.world.level.Level;
  *   <li>种子盐（{@link #salt}）与世界种子异或后建本维度的 {@code RandomState}：同一世界种子下各域的噪声互不相同；由
  *       {@link #name} 定出（{@link #getSalt}），中州为 0。</li>
  *   <li>群系名单（{@link #roster}）：本维度生成的全部群系 ID；空表示照用整张 Terralith 表（中州）。名单外的表项由数据生成按
- *       洞穴、海、河、陆地四类换成同类名单内气候最近的群系（{@code datagen.RegionDimensions}）。</li>
+ *       洞穴、海、河、陆地四类换成同类名单内气候最近的群系（{@code datagen.RegionDimensions}）；{@link #fill} 非空时名单
+ *       外的陆地只换成其中的群系（福地：名单外群系一律不添林子，Alex 定）。</li>
  *   <li>疆域（{@link #halfSizeChunks}，0 为无界）与结构集白名单（{@link #structureSets}）写进本维度的生成器
  *       （{@code dimension.RegionGenerator}）；世界边界边长 {@link #borderSize}（0 为不设）由
  *       {@code dimension.RegionBorders} 施加。</li>
@@ -32,7 +33,7 @@ import net.minecraft.world.level.Level;
  */
 
 public record Region(String name, String title, ResourceKey<Level> level, long salt, Map<String, Double> knobs,
-        Map<String, Noise> noises, List<ResourceLocation> roster, int halfSizeChunks,
+        Map<String, Noise> noises, List<ResourceLocation> roster, List<ResourceLocation> fill, int halfSizeChunks,
         List<ResourceLocation> structureSets, double borderSize) {
 
     public static final Map<String, Double> DEFAULTS = Map.ofEntries(
@@ -54,37 +55,46 @@ public record Region(String name, String title, ResourceKey<Level> level, long s
         knobs = getChecked(knobs, DEFAULTS);
         noises = getChecked(noises, NOISE_DEFAULTS);
         roster = List.copyOf(roster);
+        fill = List.copyOf(fill);
         structureSets = List.copyOf(structureSets);
     }
 
     public static Region of(String name, String title, List<String> roster) {
         return new Region(name, title, GuWorld.key(Registries.DIMENSION, name), getSalt(name), Map.of(), Map.of(),
-                roster.stream().map(ResourceLocation::parse).toList(), 0, List.of(), 0.0);
+                roster.stream().map(ResourceLocation::parse).toList(), List.of(), 0, List.of(), 0.0);
     }
 
     public static Region central() {
-        return new Region("central", "中州", Level.OVERWORLD, 0L, Map.of(), Map.of(), List.of(), 0, List.of(), 0.0);
+        return new Region("central", "中州", Level.OVERWORLD, 0L, Map.of(), Map.of(), List.of(), List.of(), 0, List.of(),
+                0.0);
     }
 
     public Region withKnob(String key, double value) {
         Map<String, Double> changed = new HashMap<>(knobs);
         changed.put(key, value);
-        return new Region(name, title, level, salt, changed, noises, roster, halfSizeChunks, structureSets, borderSize);
+        return new Region(name, title, level, salt, changed, noises, roster, fill, halfSizeChunks, structureSets,
+                borderSize);
     }
 
     public Region withNoise(String key, double scale, double offset) {
         Map<String, Noise> changed = new HashMap<>(noises);
         changed.put(key, new Noise(scale, 1.0, offset));
-        return new Region(name, title, level, salt, knobs, changed, roster, halfSizeChunks, structureSets, borderSize);
+        return new Region(name, title, level, salt, knobs, changed, roster, fill, halfSizeChunks, structureSets,
+                borderSize);
     }
 
     public Region withBounds(int halfSizeChunks, List<String> structureSets) {
-        return new Region(name, title, level, salt, knobs, noises, roster, halfSizeChunks,
+        return new Region(name, title, level, salt, knobs, noises, roster, fill, halfSizeChunks,
                 structureSets.stream().map(ResourceLocation::parse).toList(), halfSizeChunks * 2 * 16.0);
     }
 
+    public Region withFill(List<String> biomes) {
+        return new Region(name, title, level, salt, knobs, noises, roster,
+                biomes.stream().map(ResourceLocation::parse).toList(), halfSizeChunks, structureSets, borderSize);
+    }
+
     public Region withBorder(double size) {
-        return new Region(name, title, level, salt, knobs, noises, roster, halfSizeChunks, structureSets, size);
+        return new Region(name, title, level, salt, knobs, noises, roster, fill, halfSizeChunks, structureSets, size);
     }
 
     public double getKnob(String key) {

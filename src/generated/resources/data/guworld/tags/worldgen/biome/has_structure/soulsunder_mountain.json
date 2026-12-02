@@ -1,25 +1,21 @@
 {
   "values": [
     "minecraft:birch_forest",
-    "guworld:blooming_valley",
     "minecraft:cherry_grove",
     "minecraft:dark_forest",
     "minecraft:dripstone_caves",
     "minecraft:flower_forest",
     "minecraft:forest",
     "minecraft:lush_caves",
-    "guworld:lush_valley",
     "minecraft:meadow",
     "minecraft:old_growth_birch_forest",
     "minecraft:old_growth_pine_taiga",
     "minecraft:old_growth_spruce_taiga",
     "minecraft:plains",
     "minecraft:river",
-    "guworld:shrubland",
     "minecraft:sunflower_plains",
     "minecraft:swamp",
     "minecraft:taiga",
-    "guworld:valley_clearing",
     "minecraft:windswept_hills"
   ]
 }

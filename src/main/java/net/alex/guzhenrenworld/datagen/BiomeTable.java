@@ -26,7 +26,8 @@ import net.minecraft.resources.ResourceLocation;
  *   <li>四类（{@link Category}）：洞穴 = 每一行深度下限都大于 {@value #CAVE_DEPTH} 的群系；海、河按 ID 名单
  *       （{@link #OCEANS}、{@link #RIVERS}）；其余是陆地。</li>
  *   <li>换表（{@link #getMapped}）：名单内的行原样留；名单外的行换成同类名单内气候最近的群系（各群系所有行六个参数区间中点
- *       的平均值之间的欧氏距离）；该域没有同类群系时海退到河、河与洞穴退到陆地。只换群系不删行，所以表的格子形状不变：
+ *       的平均值之间的欧氏距离）；该域设了 {@code Region#fill} 时名单外的陆地只在其中挑；该域没有同类群系时海退到河、河与
+ *       洞穴退到陆地。只换群系不删行，所以表的格子形状不变：
  *       洞穴群系不会因为附近的地表行被删而浮到地表，海也不会多吞陆地。</li>
  *   <li>⚠ 名单里的群系必须在表里（或自制行里）出现过，否则直接报错：多半是拼错 ID。</li>
  * </ul>
@@ -112,7 +113,8 @@ public final class BiomeTable {
         for (JsonObject row : rows) {
             ResourceLocation biome = getBiome(row);
             ResourceLocation kept = roster.contains(biome) ? biome
-                    : replacements.computeIfAbsent(biome, key -> getNearest(key, roster));
+                    : replacements.computeIfAbsent(biome, key -> getNearest(key, getCategory(key) == Category.LAND
+                            && !region.fill().isEmpty() ? Set.copyOf(region.fill()) : roster));
             JsonObject copy = row.deepCopy();
             copy.addProperty("biome", kept.toString());
             if (seen.add(copy.toString())) mapped.add(copy);

@@ -123,6 +123,7 @@ public final class Regions {
                     "guworld:white_cliffs",
                     "minecraft:river",
                     "minecraft:lush_caves"))
+            .withKnob("ocean_offset", -1.18)
             .withKnob("vertical_scale", 0.9)
             .withNoise("temperature", 0.25, 0.3)
             .withBorder(REGION_BORDER);
@@ -163,10 +164,6 @@ public final class Regions {
                     "minecraft:plains",
                     "minecraft:sunflower_plains",
                     "minecraft:meadow",
-                    "guworld:shrubland",
-                    "guworld:blooming_valley",
-                    "guworld:valley_clearing",
-                    "guworld:lush_valley",
                     "minecraft:forest",
                     "minecraft:flower_forest",
                     "minecraft:birch_forest",
@@ -183,7 +180,8 @@ public final class Regions {
                     "minecraft:dripstone_caves"))
             .withKnob("ocean_offset", -0.1)
             .withKnob("vertical_scale", 0.8)
-            .withNoise("vegetation", 0.25, -0.3)
+            .withNoise("vegetation", 0.25, -0.2)
+            .withFill(List.of("minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow"))
             .withBounds(612, List.of("guworld:soulsunder_mountain"));
 
     //endregion

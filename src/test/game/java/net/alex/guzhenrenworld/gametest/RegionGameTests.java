@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.dimension.RegionGenerator;
+import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandSite;
 import net.alex.guzhenrenworld.dimension.blissfulland.GroundHeights;
 import net.alex.guzhenrenworld.terrain.Region;
 import net.alex.guzhenrenworld.terrain.Regions;
@@ -49,7 +50,9 @@ import org.slf4j.Logger;
  *       （{@link GroundHeights} 最终密度扫描）与地面那格的群系。</li>
  *   <li>断言：群系全在名单内；海平面以上的地面不出洞穴群系，水下地面至多 {@value #MAX_DROWNED_CAVES}（Tectonic 河谷切到
  *       深度场以下时谷底取到洞穴格，上游同样如此，种子 12345 下南疆、北原各 1/576 列）；地面在 y −64 至 320 之间；四域与福地（东海除外）陆地列
- *       （地面不低于海平面）不少于 {@value #MIN_LAND}；在 {@code check.log} 记陆地占比、高度十分位与前五群系占比。</li>
+ *       （地面不低于海平面）不少于 {@value #MIN_LAND}；东海水面在 {@value #MIN_SEA}–{@value #MAX_SEA} 之间（Alex 定的目标）；
+ *       福地取全疆域（间距随疆域放大），草原（{@code BlissfulLandSite#PRAIRIE}）不少于 {@value #MIN_PRAIRIE}（草原地貌，
+ *       Alex 定）；在 {@code check.log} 记陆地占比、高度十分位与前八群系占比。</li>
  *   <li>海底神殿只在移植地形下沉（{@code mixin.OceanMonumentMixin}）：生成器认法与神殿片底高。</li>
  *   <li>各域互不相同：两两比同一批列的地面高度，相同的列不得超过 {@value #MAX_SAME}。</li>
  * </ul>
@@ -66,6 +69,9 @@ public final class RegionGameTests {
     private static final int SEA_LEVEL = 63;
     private static final double MIN_LAND = 0.7;
     private static final double MAX_SAME = 0.25;
+    private static final double MIN_PRAIRIE = 0.5;
+    private static final double MIN_SEA = 0.75;
+    private static final double MAX_SEA = 0.88;
     private static final double MAX_DROWNED_CAVES = 0.01;
 
     private RegionGameTests() {}
@@ -109,9 +115,18 @@ public final class RegionGameTests {
                         + "biomes {}", region.name(), "%.2f".formatted(share), caves.size(), caves,
                 sorted[sorted.length / 10], sorted[sorted.length / 2],
                 sorted[sorted.length * 9 / 10], sorted[sorted.length - 1], getTop(counts, sorted.length));
+        if (region == Regions.BLISSFUL_LAND) {
+            long prairie = sample.biomes.stream().filter(biome -> biome.is(BlissfulLandSite.PRAIRIE::contains)).count();
+            double prairieShare = (double) prairie / sample.heights.length;
+            LOGGER.info("region {}: prairie {}", region.name(), "%.2f".formatted(prairieShare));
+            helper.assertTrue(prairieShare >= MIN_PRAIRIE, region.name() + " is only " + prairieShare + " prairie");
+        }
         helper.assertTrue(caves.size() <= sample.heights.length * MAX_DROWNED_CAVES,
                 region.name() + " has cave biomes on " + caves.size() + " drowned grounds");
-        if (region != Regions.EASTERN_SEA) {
+        if (region == Regions.EASTERN_SEA) {
+            helper.assertTrue(1 - share >= MIN_SEA && 1 - share <= MAX_SEA,
+                    region.name() + " is " + (1 - share) + " sea");
+        } else {
             helper.assertTrue(share >= MIN_LAND, region.name() + " is only " + share + " land");
         }
         helper.succeed();
@@ -163,7 +178,7 @@ public final class RegionGameTests {
 
     private static String getTop(Map<ResourceLocation, Integer> counts, int total) {
         return counts.entrySet().stream().sorted(Map.Entry.<ResourceLocation, Integer>comparingByValue().reversed())
-                .limit(5).map(entry -> entry.getKey().getPath() + " " + 100 * entry.getValue() / total + "%")
+                .limit(8).map(entry -> entry.getKey().getPath() + " " + 100 * entry.getValue() / total + "%")
                 .collect(Collectors.joining(", "));
     }
 
@@ -177,23 +192,27 @@ public final class RegionGameTests {
             NoiseSettings noise = generator.generatorSettings().value().noiseSettings();
             GroundHeights ground = new GroundHeights(random.router(), noise.minY(), noise.minY() + noise.height());
             int[] heights = IntStream.range(0, SIDE * SIDE).parallel()
-                    .map(i -> ground.sample(getX(i), getZ(i))).toArray();
+                    .map(i -> ground.sample(getX(region, i), getZ(region, i))).toArray();
             List<Holder<Biome>> biomes = IntStream.range(0, SIDE * SIDE).mapToObj(i -> generator.getBiomeSource()
-                    .getNoiseBiome(QuartPos.fromBlock(getX(i)), QuartPos.fromBlock(heights[i]),
-                            QuartPos.fromBlock(getZ(i)), random.sampler())).toList();
+                    .getNoiseBiome(QuartPos.fromBlock(getX(region, i)), QuartPos.fromBlock(heights[i]),
+                            QuartPos.fromBlock(getZ(region, i)), random.sampler())).toList();
             return new Sample(region, heights, biomes);
         }
 
         String getPosition(int index) {
-            return getX(index) + ", " + heights[index] + ", " + getZ(index);
+            return getX(region, index) + ", " + heights[index] + ", " + getZ(region, index);
         }
 
-        private static int getX(int index) {
-            return (index % SIDE - SIDE / 2) * SPACING;
+        private static int getSpacing(Region region) {
+            return region.halfSizeChunks() > 0 ? region.halfSizeChunks() * 2 * 16 / SIDE : SPACING;
         }
 
-        private static int getZ(int index) {
-            return (index / SIDE - SIDE / 2) * SPACING;
+        private static int getX(Region region, int index) {
+            return (index % SIDE - SIDE / 2) * getSpacing(region);
+        }
+
+        private static int getZ(Region region, int index) {
+            return (index / SIDE - SIDE / 2) * getSpacing(region);
         }
 
         private static RegionGenerator readGenerator(GameTestHelper helper, Region region) {

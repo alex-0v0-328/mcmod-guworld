@@ -5,9 +5,7 @@ import java.util.Comparator;
 import java.util.Set;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
-import net.alex.guzhenrenworld.GuWorld;
 import net.minecraft.core.QuartPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
@@ -43,8 +41,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 
 public record BlissfulLandSite(ChunkPos chunk, int floor, int relief, int wet, int prairie, int overlook) {
 
-    public static final Set<ResourceKey<Biome>> PRAIRIE = Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
-            ResourceKey.create(Registries.BIOME, GuWorld.id("shrubland")));
+    public static final Set<ResourceKey<Biome>> PRAIRIE = Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
     public static final int REACH_CHUNKS = 80;
     public static final int CANDIDATE_STEP = 4;
     public static final int LATTICE = 32;
