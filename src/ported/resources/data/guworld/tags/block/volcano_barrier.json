@@ -4,6 +4,7 @@
     "minecraft:gravel",
     "minecraft:blackstone",
     "minecraft:basalt",
-    "minecraft:smooth_basalt"
+    "minecraft:smooth_basalt",
+    "#base_stone_overworld"
   ]
 }

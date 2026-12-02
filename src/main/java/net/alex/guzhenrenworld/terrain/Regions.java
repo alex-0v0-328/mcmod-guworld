@@ -5,8 +5,12 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -22,9 +26,10 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *       六个维度共用的那份不动），再以世界种子异或 {@link Region#salt} 建 {@code RandomState}；结构放置仍用原世界种子
  *       （原版另传）；Mixin 随后把气候取样器换成按点记忆的版本（{@link ColumnMemo#getSampler}）。表外的维度原样建
  *       （宝黄天、下界、末地与别的模组维度）。</li>
- *   <li>Tectonic 的两处全局改动照搬：雪线上抬 {@link #SNOW_LINE_LIFT} 格（{@code mixin.BiomeMixin} 与
- *       {@code mixin.FrozenTemperatureMixin}），海底神殿下沉 {@link #MONUMENT_SINK} 格（{@code mixin.StructurePieceMixin}）。
- *       </li>
+ *   <li>Tectonic 的两处改动：雪线上抬 {@link #SNOW_LINE_LIFT} 格（{@code mixin.BiomeMixin} 与
+ *       {@code mixin.FrozenTemperatureMixin}），群系拿不到维度，所以同 Tectonic 全局生效；海底神殿下沉
+ *       {@link #MONUMENT_SINK} 格只限移植地形（{@link #isPorted}：生成器的噪声设置是 {@code guworld:terrain}），
+ *       由 {@code mixin.OceanMonumentMixin} 设线程局部的 {@link #SINKING}、{@code mixin.StructurePieceMixin} 读。</li>
  *   <li>⚠ 维度名（{@link Region#name}）与主模组 {@code ModDimensions} 的维度键路径一致，改名两仓齐改。</li>
  * </ul>
  */
@@ -33,6 +38,10 @@ public final class Regions {
 
     public static final int SNOW_LINE_LIFT = 128;
     public static final int MONUMENT_SINK = 30;
+    public static final int MONUMENT_FLOOR = 39;
+    public static final ThreadLocal<Boolean> SINKING = ThreadLocal.withInitial(() -> false);
+    private static final ResourceKey<NoiseGeneratorSettings> TERRAIN =
+            ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.fromNamespaceAndPath("guworld", "terrain"));
     public static final double REGION_BORDER = 8192.0;
     public static final Region CENTRAL = Region.central();
 
@@ -186,6 +195,10 @@ public final class Regions {
             .collect(Collectors.toUnmodifiableMap(Region::level, Function.identity()));
 
     private Regions() {}
+
+    public static boolean isPorted(ChunkGenerator generator) {
+        return generator instanceof NoiseBasedChunkGenerator noise && noise.generatorSettings().is(TERRAIN);
+    }
 
     public static Region of(ResourceKey<Level> level) {
         return BY_LEVEL.get(level);

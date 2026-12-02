@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * 海底神殿下沉 {@link Regions#MONUMENT_SINK} 格，复刻 Tectonic 3.0.28 {@code StructurePieceMixin}：Tectonic 的海比原版
  * 深（海洋深度 −0.22、深海 −0.45），原高度的神殿会悬在海底上方。
  * <ul>
- *   <li>⚠ 全局生效；四域不出原版结构，只有中州受影响。</li>
+ *   <li>只在 {@link Regions#SINKING} 为真时下沉，由 {@link OceanMonumentMixin} 按生成器设（只限移植地形，Tectonic 是全局的）。
+ *       </li>
  * </ul>
  */
 
@@ -23,6 +24,7 @@ public abstract class StructurePieceMixin {
             + "ILnet/minecraft/world/level/levelgen/structure/BoundingBox;)V", at = @At("HEAD"), ordinal = 0,
             argsOnly = true)
     private static BoundingBox guworld$sinkMonument(BoundingBox box, StructurePieceType type) {
-        return type == StructurePieceType.OCEAN_MONUMENT_BUILDING ? box.moved(0, -Regions.MONUMENT_SINK, 0) : box;
+        return type == StructurePieceType.OCEAN_MONUMENT_BUILDING && Regions.SINKING.get()
+                ? box.moved(0, -Regions.MONUMENT_SINK, 0) : box;
     }
 }

@@ -8,6 +8,7 @@
     "ChunkGeneratorMixin",
     "ChunkMapMixin",
     "FrozenTemperatureMixin",
+    "OceanMonumentMixin",
     "RandomStateAccessor",
     "StructurePieceMixin"
   ],

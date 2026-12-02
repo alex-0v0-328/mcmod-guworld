@@ -18,20 +18,27 @@ import net.alex.guzhenrenworld.dimension.RegionGenerator;
 import net.alex.guzhenrenworld.dimension.blissfulland.GroundHeights;
 import net.alex.guzhenrenworld.terrain.Region;
 import net.alex.guzhenrenworld.terrain.Regions;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.structures.OceanMonumentPieces;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slf4j.Logger;
 
 /**
@@ -43,11 +50,13 @@ import org.slf4j.Logger;
  *   <li>断言：群系全在名单内；海平面以上的地面不出洞穴群系，水下地面至多 {@value #MAX_DROWNED_CAVES}（Tectonic 河谷切到
  *       深度场以下时谷底取到洞穴格，上游同样如此，种子 12345 下南疆、北原各 1/576 列）；地面在 y −64 至 320 之间；四域与福地（东海除外）陆地列
  *       （地面不低于海平面）不少于 {@value #MIN_LAND}；在 {@code check.log} 记陆地占比、高度十分位与前五群系占比。</li>
+ *   <li>海底神殿只在移植地形下沉（{@code mixin.OceanMonumentMixin}）：生成器认法与神殿片底高。</li>
  *   <li>各域互不相同：两两比同一批列的地面高度，相同的列不得超过 {@value #MAX_SAME}。</li>
  * </ul>
  */
 
 @GameTestHolder(GuWorld.MOD_ID)
+@PrefixGameTestTemplate(false)
 public final class RegionGameTests {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -120,6 +129,30 @@ public final class RegionGameTests {
                         + samples.get(b).region.name() + " share " + share + " of their ground heights");
             }
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty9x9x9")
+    public static void monumentsSinkOnlyInPortedTerrain(GameTestHelper helper) {
+        RegionGenerator ported = Sample.readGenerator(helper, Regions.SOUTHERN_BORDER);
+        Holder<NoiseGeneratorSettings> vanilla = helper.getLevel().registryAccess()
+                .registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD);
+        helper.assertTrue(Regions.isPorted(ported), "the region generator does not count as ported terrain");
+        helper.assertFalse(Regions.isPorted(new NoiseBasedChunkGenerator(ported.getBiomeSource(), vanilla)),
+                "the vanilla overworld settings count as ported terrain");
+        int[] floors = new int[2];
+        for (int sinking = 0; sinking < 2; sinking++) {
+            Regions.SINKING.set(sinking == 1);
+            try {
+                floors[sinking] = new OceanMonumentPieces.MonumentBuilding(RandomSource.create(SEED), 0, 0,
+                        Direction.NORTH).getBoundingBox().minY();
+            } finally {
+                Regions.SINKING.remove();
+            }
+        }
+        helper.assertTrue(floors[0] == Regions.MONUMENT_FLOOR
+                && floors[1] == Regions.MONUMENT_FLOOR - Regions.MONUMENT_SINK, "monument floors " + floors[0]
+                + " and " + floors[1]);
         helper.succeed();
     }
 
