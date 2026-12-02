@@ -7,6 +7,7 @@
   "modFolders": {
     "guworld": ["build/classes/java/main", "build/resources/main", "build/classes/java/gametest", "build/resources/gametest"]
   },
+  "pack": "../mcmod-guzhenren/run",
   "tempRoot": "../../Temps/guworld",
   "mcpfabric": { "jar": "../mcmod-bgtest/launcher/cache/mcpfabric-neoforge-1.0.1+1.21.1.jar", "port": 25599 }
 }
