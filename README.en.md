@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | English
 
-The companion world mod for [Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren), providing all dimensions, terrain generation, waterways, biomes, and natural structures. Must be installed together with Guzhenren.
+The companion world mod for [Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren), providing all dimensions, terrain generation, biomes, and natural structures. Must be installed together with Guzhenren.
 
 > Currently in development. Gameplay mechanics and balance are not yet final; this document covers project structure, environment requirements, and dependencies only.
 
@@ -24,7 +24,7 @@ Gu World works alongside Guzhenren and decouples cross-mod references via regist
 | Mod | Repository | Scope |
 |---|---|---|
 | [Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) | `mcmod-guzhenren` | Cultivation systems, Gu worms and refinement,<br>block and fluid definitions, entities, dimension travel, and guards |
-| Gu World | `mcmod-guworld` (this repo) | All dimensions, regional terrain generation, waterways,<br>biomes, primeval spring worldgen, and natural structures |
+| Gu World | `mcmod-guworld` (this repo) | All dimensions, regional terrain generation,<br>biomes, primeval spring worldgen, and natural structures |
 
 ## Dependencies
 

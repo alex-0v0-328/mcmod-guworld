@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | 繁體中文 | [English](README.en.md)
 
-[蠱真人 Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) 的配套世界模組，負責全部維度、地形生成、水系、生態域與自然結構。必須與蠱真人主模組同時安裝。
+[蠱真人 Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) 的配套世界模組，負責全部維度、地形生成、生態域與自然結構。必須與蠱真人主模組同時安裝。
 
 > 目前處於開發階段，具體玩法與數值尚未定型，本文僅說明工程結構、執行環境與依賴關係。
 
@@ -24,7 +24,7 @@
 | 模組 | 儲存庫 | 職責範圍 |
 |---|---|---|
 | [蠱真人 Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) | `mcmod-guzhenren` | 修行體系、蠱蟲與煉蠱、方塊與流體定義、實體、維度旅行與守衛 |
-| 蠱界 Gu World | `mcmod-guworld`（本儲存庫） | 全部維度、四域地形生成、水系、生態域、元泉世界生成與自然結構 |
+| 蠱界 Gu World | `mcmod-guworld`（本儲存庫） | 全部維度、四域地形生成、生態域、元泉世界生成與自然結構 |
 
 ## 前置依賴
 

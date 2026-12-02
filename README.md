@@ -2,7 +2,7 @@
 
 简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md)
 
-[蛊真人 Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) 的配套世界模组，负责全部维度、地形生成、水系、生物群系与自然结构。必须与蛊真人主模组同时安装。
+[蛊真人 Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) 的配套世界模组，负责全部维度、地形生成、生物群系与自然结构。必须与蛊真人主模组同时安装。
 
 > 当前处于开发阶段，具体玩法与数值尚未定型，本文仅说明工程结构、运行环境与依赖关系。
 
@@ -22,7 +22,7 @@
 | 模组 | 仓库 | 职责范围 |
 |---|---|---|
 | [蛊真人 Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren) | `mcmod-guzhenren` | 修行体系、蛊虫与炼蛊、方块与流体定义、实体、维度旅行与守卫 |
-| 蛊界 Gu World | `mcmod-guworld`（本仓库） | 全部维度、四域地形生成、水系、生物群系、元泉世界生成与自然结构 |
+| 蛊界 Gu World | `mcmod-guworld`（本仓库） | 全部维度、四域地形生成、生物群系、元泉世界生成与自然结构 |
 
 ## 前置依赖
 

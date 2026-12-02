@@ -10,9 +10,10 @@ import net.minecraft.world.level.biome.Biome;
  * 农夫乐事[Farmer's Delight]野生作物在各域中的生长气候分类枚举。
  * <ul>
  *   <li>农夫乐事原本通过自带的群系修改器，依据原版与通用标签（{@code #minecraft:is_overworld} 配温度区间、
- *       {@code #minecraft:is_beach}、{@code #c:is_wet/overworld}、{@code #c:is_hot/overworld}）投放野生作物；但本模组各
- *       域不生成原版要塞与埋藏的宝藏等结构，因此域群系不加入 {@code is_overworld} 或 {@code is_beach} 等标签。</li>
- *   <li>各域改为将自身群系归入本枚举的 5 类气候，由 {@link net.alex.guzhenrenworld.datagen.BiomeTagsProvider} 汇总写出
+ *       {@code #minecraft:is_beach}、{@code #c:is_wet/overworld}、{@code #c:is_hot/overworld}）投放野生作物；移植群系都在
+ *       Terralith 写的这些标签里，由那套修改器覆盖，本枚举只给自制群系（竹海）分类；四域与福地挡原版结构靠生成器的
+ *       结构集白名单，不靠群系标签。</li>
+ *   <li>自制群系归入本枚举的 5 类气候，由 {@link net.alex.guzhenrenworld.datagen.BiomeTagsProvider} 汇总写出
  *       为{@code guworld:farmersdelight/<climate>} 群系标签；
  *       {@code data/guworld/neoforge/biome_modifier/farmersdelight/} 下的手写群系修改器通过 {@code neoforge:conditions}
  *       仅在安装农夫乐事时加载，将对应作物丛注入这些标签。</li>
