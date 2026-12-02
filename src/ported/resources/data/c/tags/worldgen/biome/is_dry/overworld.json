@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/badlands_all",
+    "#guworld:reference/desert_all",
+    "#guworld:reference/savanna"
+  ]
+}

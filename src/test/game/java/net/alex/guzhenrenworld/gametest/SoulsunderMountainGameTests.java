@@ -16,16 +16,15 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.GuzhenrenBlocks;
-import net.alex.guzhenrenworld.biome.Replicas;
-import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandBiomes;
+import net.alex.guzhenrenworld.dimension.RegionGenerator;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandFoxImmortal;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandSite;
-import net.alex.guzhenrenworld.dimension.blissfulland.BoundedNoiseGenerator;
 import net.alex.guzhenrenworld.secretrealm.GentleSitePlacement;
 import net.alex.guzhenrenworld.secretrealm.SoulsunderClearance;
 import net.alex.guzhenrenworld.secretrealm.SoulsunderMountain;
 import net.alex.guzhenrenworld.secretrealm.SoulsunderMountainPiece;
 import net.alex.guzhenrenworld.secretrealm.SoulsunderShape;
+import net.alex.guzhenrenworld.terrain.Regions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -35,6 +34,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -152,9 +152,10 @@ public final class SoulsunderMountainGameTests {
         helper.assertTrue(structure.terrainAdaptation() == TerrainAdjustment.BEARD_THIN,
                 "terrain adaptation " + structure.terrainAdaptation());
         Registry<Biome> biomes = registries.registryOrThrow(Registries.BIOME);
-        helper.assertTrue(structure.biomes().size() == BlissfulLandBiomes.ROSTER.size()
-                && BlissfulLandBiomes.ROSTER.stream().allMatch(key -> structure.biomes()
-                .contains(biomes.getHolderOrThrow(key))), "the mountain may stand in " + structure.biomes());
+        helper.assertTrue(structure.biomes().size() == Regions.BLISSFUL_LAND.roster().size()
+                && Regions.BLISSFUL_LAND.roster().stream().allMatch(id -> structure.biomes()
+                .contains(biomes.getHolderOrThrow(ResourceKey.create(Registries.BIOME, id)))),
+                "the mountain may stand in " + structure.biomes());
         helper.succeed();
     }
 
@@ -308,9 +309,9 @@ public final class SoulsunderMountainGameTests {
     @GameTest(template = "empty9x9x9", timeoutTicks = 1200)
     public static void blissfulLandIsVoidOutside(GameTestHelper helper) {
         BlissfulLand land = BlissfulLand.create(helper, SEED);
-        BoundedNoiseGenerator generator = land.generator();
+        RegionGenerator generator = land.generator();
         RandomState random = land.random();
-        int edge = BlissfulLandFoxImmortal.HALF_SIZE_CHUNKS;
+        int edge = Regions.BLISSFUL_LAND.halfSizeChunks();
         Registry<Biome> biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
         for (ChunkPos position : List.of(new ChunkPos(edge - 1, 0), new ChunkPos(-edge, edge - 1))) {
             helper.assertFalse(generator.isOutside(position), position + " lies outside");
@@ -328,8 +329,8 @@ public final class SoulsunderMountainGameTests {
     @GameTest(template = "empty9x9x9", timeoutTicks = 1200)
     public static void blissfulLandSealsItsEdge(GameTestHelper helper) {
         BlissfulLand land = BlissfulLand.create(helper, SEED);
-        BoundedNoiseGenerator generator = land.generator();
-        int edge = BlissfulLandFoxImmortal.HALF_SIZE_CHUNKS * 16 - 1;
+        RegionGenerator generator = land.generator();
+        int edge = Regions.BLISSFUL_LAND.halfSizeChunks() * 16 - 1;
         BlockPos found = null;
         String fluid = null;
         for (int z = -edge; z < edge && found == null; z += EDGE_STEP) {
@@ -380,11 +381,11 @@ public final class SoulsunderMountainGameTests {
         Holder<StructureSet> mountainSet = sets.getHolderOrThrow(SoulsunderMountain.STRUCTURE_SET);
         Holder<StructureSet> villages = sets.getHolderOrThrow(BuiltinStructureSets.VILLAGES);
         Registry<Biome> biomes = registries.registryOrThrow(Registries.BIOME);
-        BoundedNoiseGenerator generator = new BoundedNoiseGenerator(new CheckerboardColumnBiomeSource(
+        RegionGenerator generator = new RegionGenerator(new CheckerboardColumnBiomeSource(
                 HolderSet.direct(biomes.getHolderOrThrow(Biomes.PLAINS),
-                        biomes.getHolderOrThrow(Replicas.PLAINS)), CHECKER_SIZE),
+                        biomes.getHolderOrThrow(Biomes.SUNFLOWER_PLAINS)), CHECKER_SIZE),
                 registries.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD),
-                BlissfulLandFoxImmortal.HALF_SIZE_CHUNKS);
+                Regions.BLISSFUL_LAND.halfSizeChunks(), List.of(SoulsunderMountain.ID));
         for (long seed = 1; seed <= VILLAGE_SEEDS; seed++) {
             Overworld world = new Overworld(generator, RandomState.create(generator.generatorSettings().value(),
                     registries.lookupOrThrow(Registries.NOISE), seed), null, sets);
@@ -533,7 +534,7 @@ public final class SoulsunderMountainGameTests {
         }
     }
 
-    private static void sampleTerrain(GameTestHelper helper, BoundedNoiseGenerator generator, RandomState random) {
+    private static void sampleTerrain(GameTestHelper helper, RegionGenerator generator, RandomState random) {
         List<int[]> samples = new ArrayList<>();
         for (int z = -TERRAIN_REACH; z <= TERRAIN_REACH; z += TERRAIN_STEP) {
             for (int x = -TERRAIN_REACH; x <= TERRAIN_REACH; x += TERRAIN_STEP) samples.add(new int[]{x, z});
@@ -690,22 +691,22 @@ public final class SoulsunderMountainGameTests {
         }
     }
 
-    private record BlissfulLand(BoundedNoiseGenerator generator, RandomState random,
+    private record BlissfulLand(RegionGenerator generator, RandomState random,
             ChunkGeneratorStructureState structures) {
 
         static BlissfulLand create(GameTestHelper helper, long seed) {
             RegistryAccess registries = helper.getLevel().registryAccess();
             ResourceLocation file = BlissfulLandFoxImmortal.LEVEL_STEM.location()
                     .withPath(path -> "dimension/" + path + ".json");
-            BoundedNoiseGenerator generator;
+            RegionGenerator generator;
             try (Reader reader = helper.getLevel().getServer().getResourceManager().openAsReader(file)) {
-                generator = (BoundedNoiseGenerator) LevelStem.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE,
+                generator = (RegionGenerator) LevelStem.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE,
                         registries), JsonParser.parseReader(reader)).getOrThrow(IllegalStateException::new).generator();
             } catch (IOException exception) {
                 throw new IllegalStateException("cannot read " + file, exception);
             }
-            RandomState random = RandomState.create(generator.generatorSettings().value(),
-                    registries.lookupOrThrow(Registries.NOISE), seed);
+            RandomState random = Regions.createRandomState(BlissfulLandFoxImmortal.LEVEL,
+                    generator.generatorSettings().value(), registries.lookupOrThrow(Registries.NOISE), seed);
             ChunkGeneratorStructureState structures = generator.createState(
                     registries.lookupOrThrow(Registries.STRUCTURE_SET), random, seed);
             structures.ensureStructuresGenerated();

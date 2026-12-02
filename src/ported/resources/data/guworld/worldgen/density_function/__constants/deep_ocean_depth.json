@@ -1,0 +1,7 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "guworld:knob",
+    "key": "deep_ocean_depth"
+  }
+}

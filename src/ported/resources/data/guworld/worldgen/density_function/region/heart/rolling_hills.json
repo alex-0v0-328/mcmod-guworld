@@ -1,0 +1,16 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": "guworld:__constants/rolling_hills",
+    "argument2": {
+      "type": "minecraft:abs",
+      "argument": {
+        "type": "minecraft:noise",
+        "noise": "guworld:region/heart/rolling_hills",
+        "xz_scale": 0.2,
+        "y_scale": 0
+      }
+    }
+  }
+}

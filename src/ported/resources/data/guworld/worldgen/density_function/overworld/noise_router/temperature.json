@@ -1,0 +1,8 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": 0,
+    "argument2": "guworld:overworld/temperature"
+  }
+}

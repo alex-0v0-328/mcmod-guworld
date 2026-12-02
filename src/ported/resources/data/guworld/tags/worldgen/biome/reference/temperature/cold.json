@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:alpine_highlands",
+    "guworld:cloud_forest",
+    "guworld:forested_highlands",
+    "guworld:lush_valley",
+    "guworld:moonlight_grove",
+    "guworld:moonlight_valley",
+    "guworld:rocky_mountains",
+    "guworld:shield_clearing",
+    "guworld:shield",
+    "guworld:white_cliffs",
+    "guworld:yellowstone",
+    "guworld:yosemite_cliffs",
+    "guworld:yosemite_lowlands"
+  ]
+}

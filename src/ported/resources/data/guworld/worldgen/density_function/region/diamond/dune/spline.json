@@ -1,0 +1,135 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:cache_2d",
+      "argument": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "guworld:noise/raw_continents",
+          "points": [
+            {
+              "location": 0,
+              "derivative": 0,
+              "value": 0
+            },
+            {
+              "location": 0.05,
+              "derivative": 0,
+              "value": {
+                "coordinate": "guworld:noise/continent/erosion_folded",
+                "points": [
+                  {
+                    "location": 0.4,
+                    "derivative": 0,
+                    "value": 0
+                  },
+                  {
+                    "location": 0.45,
+                    "derivative": 0,
+                    "value": {
+                      "coordinate": "guworld:noise/temperature_index",
+                      "points": [
+                        {
+                          "location": 4,
+                          "derivative": 0,
+                          "value": 0
+                        },
+                        {
+                          "location": 5,
+                          "derivative": 0,
+                          "value": {
+                            "coordinate": "guworld:noise/region_selector",
+                            "points": [
+                              {
+                                "location": 0,
+                                "derivative": 0,
+                                "value": 0
+                              },
+                              {
+                                "location": 0.1,
+                                "derivative": 0,
+                                "value": {
+                                  "coordinate": "guworld:noise/continent/ridges_folded",
+                                  "points": [
+                                    {
+                                      "location": 0,
+                                      "derivative": 0,
+                                      "value": 0
+                                    },
+                                    {
+                                      "location": 0.25,
+                                      "derivative": 0,
+                                      "value": 6
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "location": 0.8,
+                    "derivative": 0,
+                    "value": {
+                      "coordinate": "guworld:noise/temperature_index",
+                      "points": [
+                        {
+                          "location": 4,
+                          "derivative": 0,
+                          "value": 0
+                        },
+                        {
+                          "location": 5,
+                          "derivative": 0,
+                          "value": {
+                            "coordinate": "guworld:noise/region_selector",
+                            "points": [
+                              {
+                                "location": 0,
+                                "derivative": 0,
+                                "value": 0
+                              },
+                              {
+                                "location": 0.1,
+                                "derivative": 0,
+                                "value": {
+                                  "coordinate": "guworld:noise/continent/ridges_folded",
+                                  "points": [
+                                    {
+                                      "location": 0,
+                                      "derivative": 0,
+                                      "value": 0
+                                    },
+                                    {
+                                      "location": 0.25,
+                                      "derivative": 0,
+                                      "value": 6
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "location": 0.85,
+                    "derivative": 0,
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

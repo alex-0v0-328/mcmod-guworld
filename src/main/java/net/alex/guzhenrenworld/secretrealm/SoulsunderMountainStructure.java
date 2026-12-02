@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import java.util.Arrays;
 import java.util.Optional;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandSite;
-import net.alex.guzhenrenworld.dimension.blissfulland.BoundedNoiseGenerator;
+import net.alex.guzhenrenworld.dimension.RegionGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -35,7 +35,7 @@ public final class SoulsunderMountainStructure extends Structure {
     protected @NotNull Optional<GenerationStub> findGenerationPoint(@NotNull GenerationContext context) {
         int x = context.chunkPos().getMiddleBlockX();
         int z = context.chunkPos().getMiddleBlockZ();
-        int floor = context.chunkGenerator() instanceof BoundedNoiseGenerator bounded
+        int floor = context.chunkGenerator() instanceof RegionGenerator bounded
                 ? bounded.getSite(context.randomState()).floor() : getBaseHeight(context, x, z);
         BlockPos centre = new BlockPos(x, Math.min(floor, BlissfulLandSite.MAX_FLOOR), z);
         int bottom = context.heightAccessor().getMinBuildHeight();

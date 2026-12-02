@@ -1,0 +1,35 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "guworld:invert",
+        "argument": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "guworld:knob",
+            "key": "depth_cutoff_size"
+          },
+          "min": 0.001,
+          "max": 64
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": "guworld:depth",
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -1,
+          "argument2": {
+            "type": "guworld:knob",
+            "key": "depth_cutoff_start"
+          }
+        }
+      }
+    },
+    "min": 0,
+    "max": 1
+  }
+}

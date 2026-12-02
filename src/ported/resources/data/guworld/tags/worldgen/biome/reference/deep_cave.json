@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:cave/deep_caves",
+    "guworld:cave/frostfire_caves",
+    "guworld:cave/mantle_caves",
+    "guworld:cave/tuff_caves"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:blooming_valley",
+    "guworld:cloud_forest",
+    "guworld:lavender_forest",
+    "guworld:lavender_valley",
+    "guworld:moonlight_grove",
+    "guworld:moonlight_valley",
+    "guworld:sakura_grove",
+    "guworld:sakura_valley"
+  ]
+}

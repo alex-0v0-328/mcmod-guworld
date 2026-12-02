@@ -1,0 +1,7 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:cache_once",
+    "argument": "guworld:overworld/spikes/tendrils"
+  }
+}

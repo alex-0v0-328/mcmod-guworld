@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/taiga",
+    "#guworld:reference/jungle"
+  ]
+}

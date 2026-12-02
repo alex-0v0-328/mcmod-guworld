@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:diamond_ore",
+    "minecraft:lapis_ore",
+    "minecraft:coal_ore",
+    "minecraft:calcite",
+    "minecraft:diorite",
+    "minecraft:blue_ice",
+    "minecraft:packed_ice"
+  ]
+}

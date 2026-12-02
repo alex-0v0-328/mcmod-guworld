@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "guworld:cave/frostfire/pillar_huge",
+    "features": [
+      {
+        "chance": 0.965,
+        "feature": "guworld:cave/frostfire/pillar"
+      }
+    ]
+  }
+}

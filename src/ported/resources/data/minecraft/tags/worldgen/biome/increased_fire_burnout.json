@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/swamp",
+    "#guworld:reference/jungle"
+  ]
+}

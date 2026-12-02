@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:cave/andesite_caves",
+    "guworld:cave/diorite_caves",
+    "guworld:cave/fungal_caves",
+    "guworld:cave/granite_caves",
+    "guworld:cave/infested_caves",
+    "guworld:cave/thermal_caves",
+    "guworld:cave/underground_jungle"
+  ]
+}

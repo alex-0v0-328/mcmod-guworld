@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:arid_highlands",
+    "guworld:ashen_savanna",
+    "guworld:fractured_savanna",
+    "guworld:savanna_badlands",
+    "guworld:savanna_slopes"
+  ]
+}

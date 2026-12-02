@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:cave/frostfire_caves",
+    "guworld:cave/infested_caves"
+  ]
+}

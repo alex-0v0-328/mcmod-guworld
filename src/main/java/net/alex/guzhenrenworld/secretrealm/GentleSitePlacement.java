@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandSite;
-import net.alex.guzhenrenworld.dimension.blissfulland.BoundedNoiseGenerator;
+import net.alex.guzhenrenworld.dimension.RegionGenerator;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
  * 缓地结构放置（{@code guworld:gentle_site}）：每个维度只命中一个区块，即福地生成器挑出的荡魂山山心区块
  * （{@link BlissfulLandSite}）。
  * <ul>
- *   <li>结构状态只带 {@code RandomState}，经 {@link BoundedNoiseGenerator#of} 找回建它的福地生成器；别的生成器建的状态
+ *   <li>结构状态只带 {@code RandomState}，经 {@link RegionGenerator#of} 找回建它的福地生成器；别的生成器建的状态
  *       找不到，处处不命中，所以群系标签含共用复刻也只在福地生成。</li>
  *   <li>主模组按 ID 取本结构集的放置器，在原点 ±81 区块内扫 {@link #isStructureChunk} 找山心（{@code SecretRealms}），
  *       不引本类。</li>
@@ -43,7 +43,7 @@ public final class GentleSitePlacement extends StructurePlacement {
     }
 
     public static @Nullable ChunkPos find(ChunkGeneratorStructureState state) {
-        BoundedNoiseGenerator generator = BoundedNoiseGenerator.of(state.randomState());
+        RegionGenerator generator = RegionGenerator.of(state.randomState());
         return generator == null ? null : generator.getSite(state.randomState()).chunk();
     }
 

@@ -1,0 +1,19 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:mul",
+      "argument1": -1,
+      "argument2": {
+        "type": "minecraft:abs",
+        "argument": {
+          "type": "minecraft:noise",
+          "noise": "guworld:region/diamond/dune_base",
+          "xz_scale": 0.76,
+          "y_scale": 0
+        }
+      }
+    }
+  }
+}

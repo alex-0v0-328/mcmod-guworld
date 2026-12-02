@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:skylands_winter",
+    "guworld:skylands_spring",
+    "guworld:skylands_summer",
+    "guworld:skylands_autumn"
+  ]
+}

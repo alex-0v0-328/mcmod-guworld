@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:fractured_savanna",
+    "guworld:haze_mountain",
+    "guworld:stony_spires",
+    "guworld:windswept_spires"
+  ]
+}

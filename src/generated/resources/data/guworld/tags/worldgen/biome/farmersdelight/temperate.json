@@ -1,29 +1,3 @@
 {
-  "values": [
-    "guworld:plains",
-    "guworld:plateau",
-    "guworld:orchid_swamp",
-    "guworld:peach_grove",
-    "guworld:granite_cliffs",
-    "guworld:alpine_meadow",
-    "guworld:karst_peak_forest",
-    "guworld:hot_shrubland",
-    "guworld:beach",
-    "guworld:gravel_beach",
-    "guworld:isles",
-    "guworld:mirage_isles",
-    "guworld:basalt_cliffs",
-    "guworld:white_cliffs",
-    "guworld:steppe",
-    "guworld:shield",
-    "guworld:alpine_highlands",
-    "guworld:sunflower_plains",
-    "guworld:meadow",
-    "guworld:forest",
-    "guworld:flower_forest",
-    "guworld:birch_forest",
-    "guworld:old_growth_birch_forest",
-    "guworld:dark_forest",
-    "guworld:cherry_grove"
-  ]
+  "values": []
 }

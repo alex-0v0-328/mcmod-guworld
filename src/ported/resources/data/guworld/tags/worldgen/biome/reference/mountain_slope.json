@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:alpine_grove",
+    "guworld:ashen_savanna",
+    "guworld:caldera",
+    "guworld:savanna_slopes",
+    "guworld:siberian_grove",
+    "guworld:snowy_maple_forest",
+    "guworld:snowy_shield",
+    "guworld:tropical_jungle",
+    "guworld:volcanic_crater"
+  ]
+}

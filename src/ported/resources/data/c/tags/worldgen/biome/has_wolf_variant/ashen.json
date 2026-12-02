@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:snowy_taiga",
+    "guworld:wintry_forest",
+    "guworld:wintry_lowlands",
+    "guworld:siberian_taiga"
+  ]
+}

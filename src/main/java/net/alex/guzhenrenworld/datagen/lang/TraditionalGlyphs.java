@@ -19,10 +19,13 @@ import java.util.Map;
 
 public final class TraditionalGlyphs {
 
-    private static final String PAIRS = "丛叢 东東 云雲 亚亞 兰蘭 冻凍 台地臺地 叶葉 宝寶 屿嶼 岗崗 岛島 岩谷岩谷 峡峽 峡谷峽谷 干草乾草 恶惡"
-            + " 树樹 桦樺 樱櫻 泽澤 温溫 滩灘 热熱 砾礫 积積 红紅 绿綠 荆荊 蚀蝕 袭襲 裂谷裂谷 针針 间間 雾霧 风風 黄黃";
-    private static final String UNCHANGED = "丘之仙伯低冰利刺北南原口古向喀地坡壁天始寒封尖山岩岸峭峰崖嶂川平彩戈斯日旱暖木杉松林柱桃"
-            + "森武水沙河沼洋洞洲流海深溶漠灌火特狐玄甸疆疏白盾石砂福穴竹繁翠花茂草葵蜃裸西陵雨雪高黑";
+    private static final String PAIRS = "丛叢 东東 云雲 亚亞 兰蘭 冻凍 台地臺地 叶葉 宝寶 屿嶼 岗崗 岛島 岩谷岩谷 峡峽"
+            + " 峡谷峽谷 带帶 干旱乾旱 干草乾草 开開 异異 恶惡 旧舊 枫楓 树樹 桦樺 楼樓 樱櫻 泽澤 温溫 滩灘 热熱 砾礫"
+            + " 积積 红紅 约約 绘繪 绿綠 荆荊 荫蔭 莱萊 蚀蝕 袭襲 裂谷裂谷 远遠 针針 长長 闪閃 间間 雾霧 顶頂 风風"
+            + " 黄黃";
+    private static final String UNCHANGED = "下丘之仙伯低侵光冬冰冷凝利刺北南原口古向喀地坡塞壁夏多天奇始季安寒封尖山"
+            + "岩岸峭峰崖嶂川布幔平彩戈斯日旱春晶暖月木杉松林染柱桃森武水沙河沼洋洞洲流海深溶漠灌火灰炎焚特狐猩玄甸疆"
+            + "疏痕白的盛盾真石砂破福秋穴空竹米紫繁群翠色花茂草菌葵蒂薄薰蜃衣裂裸西邃陵雨雪霜高黑";
     private static final Map<String, String> TOKENS = parseTokens();
     private static final int LONGEST = TOKENS.keySet().stream().mapToInt(String::length).max().orElse(1);
 

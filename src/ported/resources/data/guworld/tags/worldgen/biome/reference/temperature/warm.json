@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/badlands_all",
+    "#guworld:reference/desert_all",
+    "guworld:granite_cliffs",
+    "guworld:warm_river",
+    "guworld:white_mesa",
+    "guworld:deep_warm_ocean"
+  ]
+}

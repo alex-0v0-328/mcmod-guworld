@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:old_growth_pine_taiga",
+    "guworld:alpine_highlands",
+    "guworld:birch_taiga",
+    "guworld:cold_shrubland",
+    "guworld:rocky_shrubland"
+  ]
+}

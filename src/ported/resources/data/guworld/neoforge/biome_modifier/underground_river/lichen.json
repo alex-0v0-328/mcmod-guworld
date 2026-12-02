@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "guworld:underground_river/lichen",
+  "step": "vegetal_decoration"
+}

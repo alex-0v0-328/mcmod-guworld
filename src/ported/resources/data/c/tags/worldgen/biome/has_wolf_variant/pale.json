@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:taiga",
+    "guworld:alpha_islands",
+    "guworld:alpha_islands_winter",
+    "guworld:gravel_desert"
+  ]
+}

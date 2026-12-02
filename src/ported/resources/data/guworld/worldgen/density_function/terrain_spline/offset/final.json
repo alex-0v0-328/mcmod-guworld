@@ -1,0 +1,64 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:cache_2d",
+      "argument": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:blend_offset"
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 1,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1,
+              "argument2": "guworld:blend_alpha"
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": -0.5037500262260437,
+            "argument2": {
+              "type": "guworld:knob_clamp",
+              "input": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": "guworld:island_selector",
+                  "argument2": "guworld:terrain_spline/offset/islands"
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": "guworld:continent_selector",
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": {
+                      "type": "minecraft:range_choice",
+                      "input": "guworld:terrain_spline/offset/continents",
+                      "min_inclusive": 0,
+                      "max_exclusive": 64,
+                      "when_in_range": "guworld:__constants/vertical_scale",
+                      "when_out_of_range": 1
+                    },
+                    "argument2": "guworld:terrain_spline/offset/continents"
+                  }
+                }
+              },
+              "min": "guworld:__constants/min_offset",
+              "max": "guworld:__constants/max_offset"
+            }
+          },
+          "argument2": "guworld:blend_alpha"
+        }
+      }
+    }
+  }
+}

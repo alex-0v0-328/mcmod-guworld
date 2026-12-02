@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/jungle",
+    "#guworld:reference/savanna",
+    "guworld:basalt_cliffs",
+    "guworld:brushland",
+    "guworld:granite_cliffs",
+    "guworld:hot_shrubland",
+    "guworld:skylands_summer",
+    "guworld:tropical_jungle",
+    "guworld:volcanic_crater",
+    "guworld:volcanic_peaks"
+  ]
+}

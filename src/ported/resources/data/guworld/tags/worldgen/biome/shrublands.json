@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:shrubland",
+    "guworld:hot_shrubland",
+    "guworld:cold_shrubland",
+    "guworld:rocky_shrubland"
+  ]
+}

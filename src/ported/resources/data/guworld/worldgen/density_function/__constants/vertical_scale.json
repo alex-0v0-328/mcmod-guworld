@@ -1,0 +1,21 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "guworld:knob",
+        "key": "elevation_boost"
+      },
+      "argument2": {
+        "type": "minecraft:square",
+        "argument": "guworld:terrain_spline/offset/continents"
+      }
+    },
+    "argument2": {
+      "type": "guworld:knob",
+      "key": "vertical_scale"
+    }
+  }
+}

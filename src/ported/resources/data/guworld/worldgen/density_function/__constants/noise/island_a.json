@@ -1,0 +1,10 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "guworld:knob_noise",
+    "noise": "guworld:island/continents_a",
+    "key": "island",
+    "shift_x": 0,
+    "shift_z": 0
+  }
+}

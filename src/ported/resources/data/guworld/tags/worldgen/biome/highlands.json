@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:highlands",
+    "guworld:arid_highlands",
+    "guworld:alpine_highlands",
+    "guworld:forested_highlands",
+    "guworld:temperate_highlands"
+  ]
+}

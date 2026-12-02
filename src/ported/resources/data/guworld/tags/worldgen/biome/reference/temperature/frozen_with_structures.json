@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:alpine_grove",
+    "guworld:cold_shrubland",
+    "guworld:emerald_peaks",
+    "guworld:rocky_shrubland",
+    "guworld:scarlet_mountains",
+    "guworld:siberian_grove",
+    "guworld:siberian_taiga",
+    "guworld:snowy_badlands",
+    "guworld:snowy_cherry_grove",
+    "guworld:snowy_maple_forest",
+    "guworld:snowy_shield",
+    "guworld:wintry_forest",
+    "guworld:wintry_lowlands"
+  ]
+}

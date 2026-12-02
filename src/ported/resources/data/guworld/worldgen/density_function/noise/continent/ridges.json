@@ -1,0 +1,10 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:cache_2d",
+      "argument": "guworld:__constants/noise/ridge"
+    }
+  }
+}

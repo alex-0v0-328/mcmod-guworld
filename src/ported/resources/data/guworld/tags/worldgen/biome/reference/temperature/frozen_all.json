@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/temperature/frozen_with_structures",
+    "guworld:frozen_cliffs",
+    "guworld:glacial_chasm",
+    "guworld:gravel_desert",
+    "guworld:ice_marsh"
+  ]
+}

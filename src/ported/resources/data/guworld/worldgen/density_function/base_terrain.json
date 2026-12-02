@@ -1,0 +1,8 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:max",
+    "argument1": "guworld:sloped_cheese",
+    "argument2": "guworld:overworld/extra_terrain_sum"
+  }
+}

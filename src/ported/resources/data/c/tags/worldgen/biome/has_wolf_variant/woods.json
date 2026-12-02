@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "guworld:cloud_forest",
+    "guworld:lavender_forest",
+    "guworld:lavender_valley",
+    "guworld:temperate_highlands"
+  ]
+}

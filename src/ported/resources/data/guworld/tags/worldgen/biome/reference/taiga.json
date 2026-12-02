@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:alpine_grove",
+    "guworld:birch_taiga",
+    "guworld:forested_highlands",
+    "guworld:shield",
+    "guworld:siberian_grove",
+    "guworld:siberian_taiga",
+    "guworld:snowy_maple_forest",
+    "guworld:snowy_shield",
+    "guworld:wintry_forest",
+    "guworld:wintry_lowlands"
+  ]
+}

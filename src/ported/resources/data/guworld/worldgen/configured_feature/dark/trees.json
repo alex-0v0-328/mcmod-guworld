@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "guworld:dark/oak",
+    "features": [
+      {
+        "chance": 0.025,
+        "feature": "guworld:mushroom/vanilla_huge_brown_mushroom"
+      },
+      {
+        "chance": 0.0125,
+        "feature": "guworld:dark/brown_mushroom"
+      },
+      {
+        "chance": 0.0125,
+        "feature": "guworld:dark/brown_mushroom_2"
+      },
+      {
+        "chance": 0.025,
+        "feature": "guworld:mushroom/vanilla_huge_red_mushroom"
+      },
+      {
+        "chance": 0.025,
+        "feature": "guworld:dark/red_mushroom"
+      },
+      {
+        "chance": 0.34,
+        "feature": {
+          "feature": "guworld:dark/dark_oak",
+          "placement": [
+            {
+              "type": "minecraft:heightmap",
+              "heightmap": "WORLD_SURFACE"
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.175,
+        "feature": "guworld:dark/birch"
+      },
+      {
+        "chance": 0.34,
+        "feature": "guworld:dark/twilight_tree"
+      }
+    ]
+  }
+}

@@ -4,7 +4,12 @@
   "package": "net.alex.guzhenrenworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ChunkGeneratorMixin"
+    "BiomeMixin",
+    "ChunkGeneratorMixin",
+    "ChunkMapMixin",
+    "FrozenTemperatureMixin",
+    "RandomStateAccessor",
+    "StructurePieceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

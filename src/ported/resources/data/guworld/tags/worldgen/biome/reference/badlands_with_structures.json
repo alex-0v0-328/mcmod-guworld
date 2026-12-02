@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:bryce_canyon",
+    "guworld:painted_mountains",
+    "guworld:red_oasis",
+    "guworld:savanna_badlands",
+    "guworld:white_mesa"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/temperature/frozen_all",
+    "guworld:emerald_peaks",
+    "guworld:rocky_mountains"
+  ]
+}

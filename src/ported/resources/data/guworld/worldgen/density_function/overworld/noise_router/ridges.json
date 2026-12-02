@@ -1,0 +1,8 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "guworld:biome_parameter/ridges",
+    "argument2": 0
+  }
+}

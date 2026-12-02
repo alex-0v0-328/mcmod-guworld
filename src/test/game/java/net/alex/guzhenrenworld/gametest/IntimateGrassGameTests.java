@@ -5,11 +5,10 @@ import java.util.List;
 import java.util.Set;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.GuzhenrenBlocks;
-import net.alex.guzhenrenworld.dimension.Regions;
-import net.alex.guzhenrenworld.dimension.blissfulland.BlissfulLandBiomes;
-import net.alex.guzhenrenworld.dimension.region.Region;
-import net.alex.guzhenrenworld.dimension.southernborder.SouthernBorder;
 import net.alex.guzhenrenworld.feature.IntimateGrass;
+import net.alex.guzhenrenworld.feature.SpiritSpring;
+import net.alex.guzhenrenworld.terrain.Region;
+import net.alex.guzhenrenworld.terrain.Regions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -19,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -91,13 +91,14 @@ public final class IntimateGrassGameTests {
         helper.assertTrue(hasPatch(biomes.getHolderOrThrow(Biomes.PLAINS)), "plains lack the patch");
         helper.assertFalse(hasPatch(biomes.getHolderOrThrow(Biomes.OCEAN)), "the ocean carries the patch");
 
-        Set<ResourceKey<Biome>> southern = new HashSet<>(SouthernBorder.REGION.biomes().land());
-        southern.addAll(BlissfulLandBiomes.GRASSLAND);
+        Set<ResourceKey<Biome>> southern = new HashSet<>(getLand(biomes, Regions.SOUTHERN_BORDER));
+        southern.addAll(getLand(biomes, Regions.BLISSFUL_LAND));
+        southern.addAll(SpiritSpring.LAND_BIOMES);
         for (ResourceKey<Biome> biome : southern) {
             helper.assertTrue(hasPatch(biomes.getHolderOrThrow(biome)), biome.location() + " lacks the patch");
         }
-        for (Region region : Regions.ALL) {
-            for (ResourceKey<Biome> biome : region.biomes().land()) {
+        for (Region region : Regions.GENERATED) {
+            for (ResourceKey<Biome> biome : getLand(biomes, region)) {
                 if (southern.contains(biome)) continue;
 
                 helper.assertFalse(hasPatch(biomes.getHolderOrThrow(biome)),
@@ -105,6 +106,15 @@ public final class IntimateGrassGameTests {
             }
         }
         helper.succeed();
+    }
+
+    private static List<ResourceKey<Biome>> getLand(Registry<Biome> biomes, Region region) {
+        return region.roster().stream().map(id -> ResourceKey.create(Registries.BIOME, id))
+                .filter(key -> !biomes.getHolderOrThrow(key).is(BiomeTags.IS_OCEAN)
+                        && !biomes.getHolderOrThrow(key).is(BiomeTags.IS_RIVER)
+                        && !key.location().getPath().startsWith("cave/")
+                        && !key.location().getPath().endsWith("_caves"))
+                .toList();
     }
 
     private static boolean hasPatch(Holder<Biome> biome) {

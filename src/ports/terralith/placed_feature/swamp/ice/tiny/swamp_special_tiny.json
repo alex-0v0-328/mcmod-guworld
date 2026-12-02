@@ -1,9 +1,0 @@
-{
-  "feature": "guworld:swamp/ice/tiny/swamp_special_tiny",
-  "placement": [
-    {
-      "count": 3,
-      "type": "minecraft:count"
-    }
-  ]
-}

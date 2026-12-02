@@ -1,0 +1,8 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "guworld:noise/full_continents",
+    "argument2": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:amethyst_canyon",
+    "guworld:amethyst_rainforest",
+    "guworld:lavender_forest",
+    "guworld:lavender_valley",
+    "guworld:mirage_isles",
+    "guworld:moonlight_grove",
+    "guworld:moonlight_valley",
+    "guworld:painted_mountains",
+    "guworld:scarlet_mountains",
+    "guworld:warped_mesa",
+    "#guworld:skylands"
+  ]
+}

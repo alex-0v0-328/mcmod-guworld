@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:amethyst_canyon",
+    "guworld:amethyst_rainforest",
+    "guworld:jungle_mountains",
+    "guworld:rocky_jungle",
+    "guworld:tropical_jungle"
+  ]
+}

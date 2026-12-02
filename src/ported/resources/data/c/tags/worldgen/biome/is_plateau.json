@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:blooming_plateau",
+    "guworld:savanna_badlands",
+    "guworld:white_mesa",
+    "guworld:yosemite_cliffs"
+  ]
+}

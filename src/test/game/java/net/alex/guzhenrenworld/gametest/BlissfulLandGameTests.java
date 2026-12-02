@@ -2,7 +2,7 @@ package net.alex.guzhenrenworld.gametest;
 
 import java.util.function.Predicate;
 import net.alex.guzhenrenworld.GuWorld;
-import net.alex.guzhenrenworld.dimension.blissfulland.BoundedLevel;
+import net.alex.guzhenrenworld.dimension.BoundedLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;

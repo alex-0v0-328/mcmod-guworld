@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#guworld:reference/temperature/lukewarm",
+    "#guworld:reference/temperature/warm"
+  ]
+}

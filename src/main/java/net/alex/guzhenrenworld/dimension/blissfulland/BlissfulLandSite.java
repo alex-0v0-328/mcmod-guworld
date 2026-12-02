@@ -2,12 +2,17 @@ package net.alex.guzhenrenworld.dimension.blissfulland;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Set;
 import java.util.stream.IntStream;
-import net.alex.guzhenrenworld.waterways.GroundHeights;
 import net.minecraft.core.BlockPos;
+import net.alex.guzhenrenworld.GuWorld;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseSettings;
@@ -15,7 +20,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * 狐仙福地荡魂山的落位：在原点 ±{@link #REACH_CHUNKS} 区块内挑一处草原上的缓地作山心区块，并给出山底高度；只依赖世界种
- * 子与生成器，由 {@link BoundedNoiseGenerator#getSite} 按维度记忆。
+ * 子与生成器，由 {@link net.alex.guzhenrenworld.dimension.RegionGenerator#getSite} 按维度记忆。
  * <ul>
  *   <li>候选：每 {@link #CANDIDATE_STEP} 区块一个区块（41 × 41 = 1,681 个），山心是区块中心方块；地面取刻河前最终密度自顶向
  *       下扫描的高度（{@link GroundHeights}，实测约 75 µs/列，{@code getBaseHeight} 约 20 ms/列，后者一次挑址要几十
@@ -23,7 +28,7 @@ import net.minecraft.world.level.levelgen.RandomState;
  *       {@code (2 × (1280 + 256) / 32 + 1)²} = 9,409 列（并行取）；每列另取地面那一格的群系。</li>
  *   <li>每个候选看山心 {@link #FOOT_RADIUS} 格内的 29 个格点：地面低于海平面的格点算有水（含水层与湖都只在那里放水，
  *       溪流另由水系禁区绕开山心）；起伏 = 最高减最低；山底 = 山心周围 3 × 3 个格点的中位数。</li>
- *   <li>草原占比：山心 {@link #PRAIRIE_RADIUS} 格内地面不低于海平面的格点里，群系是草原（{@link BlissfulLandBiomes#PRAIRIE}）
+ *   <li>草原占比：山心 {@link #PRAIRIE_RADIUS} 格内地面不低于海平面的格点里，群系是草原（{@link #PRAIRIE}）
  *       的百分比（Alex 定：荡魂山立在草原上）。</li>
  *   <li>俯视：山心 {@link #PRAIRIE_RADIUS}–{@link #SURROUND_RADIUS} 格内每 {@link #COARSE} 格一个格点（另一张粗网格，
  *       并行取地面），最高地面减山巅（山底 + {@link #SUMMIT}）记为 {@code overlook}，须小于 0：荡魂山是周围 1 km 内最高处。</li>
@@ -32,12 +37,14 @@ import net.minecraft.world.level.levelgen.RandomState;
  *       最缓的一档，同档取离原点近的，再同距按先北后西；全不合格时依次比有水格点数、被俯视的格数、山底超限格数、起伏、离原点距离，
  *       取最不差的。</li>
  *   <li>⚠ 地面不经水系雕刻：雕刻要等水系建图（新档几十秒），而水系禁区反过来以本落位为心，见
- *       {@link BoundedNoiseGenerator}。</li>
+ *       {@link net.alex.guzhenrenworld.dimension.RegionGenerator}。</li>
  * </ul>
  */
 
 public record BlissfulLandSite(ChunkPos chunk, int floor, int relief, int wet, int prairie, int overlook) {
 
+    public static final Set<ResourceKey<Biome>> PRAIRIE = Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
+            ResourceKey.create(Registries.BIOME, GuWorld.id("shrubland")));
     public static final int REACH_CHUNKS = 80;
     public static final int CANDIDATE_STEP = 4;
     public static final int LATTICE = 32;
@@ -75,7 +82,7 @@ public record BlissfulLandSite(ChunkPos chunk, int floor, int relief, int wet, i
         for (int index = 0; index < prairie.length; index++) {
             prairie[index] = biomes.getNoiseBiome(QuartPos.fromBlock(toBlock(index % SIDE)),
                     QuartPos.fromBlock(ground[index]), QuartPos.fromBlock(toBlock(index / SIDE)), sampler)
-                    .is(BlissfulLandBiomes.PRAIRIE::contains);
+                    .is(PRAIRIE::contains);
         }
         int seaLevel = settings.seaLevel();
         return IntStream.rangeClosed(-REACH_CHUNKS / CANDIDATE_STEP, REACH_CHUNKS / CANDIDATE_STEP).boxed()

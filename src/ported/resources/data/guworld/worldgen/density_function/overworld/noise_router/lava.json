@@ -1,0 +1,9 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:noise",
+    "noise": "guworld:aquifer_lava",
+    "xz_scale": 1.0,
+    "y_scale": 1.0
+  }
+}

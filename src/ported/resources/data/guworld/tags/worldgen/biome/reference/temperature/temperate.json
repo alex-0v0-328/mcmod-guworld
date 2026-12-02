@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:birch_taiga",
+    "guworld:blooming_plateau",
+    "guworld:blooming_valley",
+    "guworld:caldera",
+    "guworld:gravel_beach",
+    "guworld:haze_mountain",
+    "guworld:highlands",
+    "guworld:lavender_forest",
+    "guworld:lavender_valley",
+    "guworld:orchid_swamp",
+    "guworld:sakura_grove",
+    "guworld:sakura_valley",
+    "guworld:shrubland",
+    "guworld:skylands_autumn",
+    "guworld:skylands_spring",
+    "guworld:steppe",
+    "guworld:stony_spires",
+    "guworld:temperate_highlands",
+    "guworld:valley_clearing"
+  ]
+}

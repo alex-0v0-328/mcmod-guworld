@@ -40,11 +40,10 @@ public final class DataGenerators {
             generator.addProvider(event.includeClient(), new Translations(packOutput, language));
         }
 
+        generator.addProvider(event.includeServer(), new RegionDimensions(packOutput));
         DatapackProvider datapackProvider = generator.addProvider(event.includeServer(),
                 new DatapackProvider(packOutput, lookupProvider));
         generator.addProvider(event.includeServer(), new BiomeTagsProvider(packOutput,
                 datapackProvider.getRegistryProvider(), existingFileHelper));
-        generator.addProvider(event.includeServer(), new BlockTagsProvider(packOutput, lookupProvider,
-                existingFileHelper));
     }
 }

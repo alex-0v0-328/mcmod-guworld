@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "guworld:nothing",
+    "features": [
+      {
+        "chance": 0.6,
+        "feature": "guworld:forest/flower/cloud_tree"
+      }
+    ]
+  }
+}

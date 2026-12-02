@@ -1,0 +1,9 @@
+{
+  "feature": "guworld:skylands/winter/oak",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 1
+    }
+  ]
+}

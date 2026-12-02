@@ -1,0 +1,15 @@
+{
+  "type": "guworld:shared",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "minecraft:y",
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -1,
+      "argument2": {
+        "type": "guworld:knob",
+        "key": "min_y"
+      }
+    }
+  }
+}

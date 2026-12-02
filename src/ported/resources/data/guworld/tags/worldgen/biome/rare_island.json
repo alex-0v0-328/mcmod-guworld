@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:alpha_islands",
+    "guworld:alpha_islands_winter",
+    "guworld:mirage_isles",
+    "guworld:warped_mesa"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:emerald_peaks",
+    "guworld:painted_mountains",
+    "guworld:rocky_mountains",
+    "guworld:scarlet_mountains",
+    "guworld:volcanic_peaks"
+  ]
+}

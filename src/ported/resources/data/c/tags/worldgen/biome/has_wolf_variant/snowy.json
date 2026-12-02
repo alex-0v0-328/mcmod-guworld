@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grove",
+    "guworld:siberian_grove",
+    "guworld:snowy_shield",
+    "guworld:snowy_maple_forest",
+    "guworld:snowy_cherry_grove"
+  ]
+}

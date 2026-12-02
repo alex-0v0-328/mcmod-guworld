@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "guworld:desert_oasis",
+    "guworld:desert_spires",
+    "guworld:lush_desert",
+    "guworld:sandstone_valley"
+  ]
+}
