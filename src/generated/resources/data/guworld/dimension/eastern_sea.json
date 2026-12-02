@@ -7716,7 +7716,7 @@
           }
         },
         {
-          "biome": "minecraft:beach",
+          "biome": "minecraft:jungle",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33186,7 +33186,7 @@
           }
         },
         {
-          "biome": "minecraft:beach",
+          "biome": "minecraft:jungle",
           "parameters": {
             "continentalness": [
               0.03,

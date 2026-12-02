@@ -22,7 +22,11 @@ import net.minecraft.resources.ResourceLocation;
  * 移植来的 Terralith 多噪声群系表（中州那张，1,713 行）加自制群系的行，按各域名单换成该域的表；数据生成专用。
  * <ul>
  *   <li>表从 {@code src/ported/resources} 的默认世界预设读（系统属性 {@value #PORTED_PROPERTY} 给出 {@code src/ported}），
- *       自制群系的行在 {@link #EXTRA_ROWS}（扩展口：新群系 = 群系 JSON + 这里一行气候区间 + 名单一行）。</li>
+ *       自制群系的行在 {@link #EXTRA_ROWS}（扩展口：新群系 = 群系 JSON + 这里一行气候区间 + 名单一行）。带 {@code region}
+ *       的行只进该域的表：名单里有几个 Terralith 群系的行落在该域取不到的气候里（侵蚀 ≥ 0.565、大陆性 ≤ −0.11 或 ≥ 0.62、
+ *       西漠湿度 ≥ 0.1），永远生成不出来，各补一行挪进该域地面实际取到的范围（见 {@code RegionGameTests} 的可达性检查）。</li>
+ *   <li>扩展行在自己的范围内优先：表里每处气候都有行覆盖，点落在几行内时多噪声取哪行是任意的，新加的行争不过；所以本域表里
+ *       与扩展行（群系在名单内）重叠的其他行 {@code offset} 记 {@value #YIELD}，重叠区内扩展行胜出，别处几乎不变。</li>
  *   <li>四类（{@link Category}）：洞穴 = 每一行深度下限都大于 {@value #CAVE_DEPTH} 的群系；海、河按 ID 名单
  *       （{@link #OCEANS}、{@link #RIVERS}）；其余是陆地。</li>
  *   <li>换表（{@link #getMapped}）：名单内的行原样留；名单外的行换成同类名单内气候最近的群系（各群系所有行六个参数区间中点
@@ -37,6 +41,8 @@ public final class BiomeTable {
 
     public static final String PORTED_PROPERTY = "guworld.ported";
     private static final double CAVE_DEPTH = 0.05;
+    private static final String EXTRA = "extra";
+    private static final double YIELD = 0.001;
     private static final List<String> PARAMETERS = List.of("temperature", "humidity", "continentalness", "erosion",
             "weirdness", "depth");
     private static final Set<String> OCEANS = Set.of("minecraft:ocean", "minecraft:deep_ocean",
@@ -44,10 +50,37 @@ public final class BiomeTable {
             "minecraft:deep_cold_ocean", "minecraft:frozen_ocean", "minecraft:deep_frozen_ocean",
             "guworld:deep_warm_ocean");
     private static final Set<String> RIVERS = Set.of("minecraft:river", "minecraft:frozen_river", "guworld:warm_river");
-    private static final List<String> EXTRA_ROWS = List.of("""
+    private static final List<String> EXTRA_ROWS = List.of(
+            """
             {"biome": "guworld:bamboo_sea", "parameters": {"temperature": [0.55, 1.0], "humidity": [0.3, 1.0],
-             "continentalness": [-0.11, 0.55], "erosion": [-0.375, 0.05], "weirdness": [-1.0, 1.0], "depth": 0.0,
-             "offset": 0.0}}""");
+             "continentalness": [-0.11, 0.55], "erosion": [-0.375, 0.05], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "southern_border", "biome": "guworld:haze_mountain", "parameters": {"temperature": [-0.155, 0.42], "humidity": [0.1, 0.88],
+             "continentalness": [0.3, 0.52], "erosion": [0.15, 0.3], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "southern_border", "biome": "guworld:granite_cliffs", "parameters": {"temperature": [0.0, 0.42], "humidity": [0.09, 0.88],
+             "continentalness": [-0.1, 0.1], "erosion": [-1.0, -0.2], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "southern_border", "biome": "guworld:yosemite_cliffs", "parameters": {"temperature": [-0.45, 0.2], "humidity": [0.09, 0.5],
+             "continentalness": [0.03, 0.4], "erosion": [0.0, 0.3], "weirdness": [-1.0, -0.2], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "southern_border", "biome": "guworld:orchid_swamp", "parameters": {"temperature": [-0.45, 0.2], "humidity": [0.5, 0.88],
+             "continentalness": [-0.1, 0.03], "erosion": [0.0, 0.3], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "western_desert", "biome": "guworld:red_oasis", "parameters": {"temperature": [0.55, 1.31], "humidity": [-0.35, 1.0],
+             "continentalness": [0.4, 0.52], "erosion": [-0.2225, 0.05], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "western_desert", "biome": "guworld:desert_oasis", "parameters": {"temperature": [0.55, 1.31], "humidity": [-0.35, 1.0],
+             "continentalness": [-0.09, 0.03], "erosion": [0.05, 0.5], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "western_desert", "biome": "guworld:desert_spires", "parameters": {"temperature": [0.55, 1.31], "humidity": [-1.0, 1.0],
+             "continentalness": [0.03, 0.3], "erosion": [0.35, 0.5], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "western_desert", "biome": "guworld:bryce_canyon", "parameters": {"temperature": [0.55, 1.31], "humidity": [-0.6, -0.35],
+             "continentalness": [0.03, 0.52], "erosion": [-1.0, -0.45], "weirdness": [-1.0, -0.3], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "northern_plains", "biome": "guworld:frozen_cliffs", "parameters": {"temperature": [-1.4, -0.45], "humidity": [-1.0, 1.0],
+             "continentalness": [-0.09, 0.0], "erosion": [-1.0, -0.375], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""");
 
     private final List<JsonObject> rows;
     private final Map<ResourceLocation, Category> categories = new LinkedHashMap<>();
@@ -87,7 +120,11 @@ public final class BiomeTable {
                     .getAsJsonObject("biome_source").getAsJsonArray("biomes");
             List<JsonObject> rows = new ArrayList<>();
             table.forEach(row -> rows.add(row.getAsJsonObject()));
-            EXTRA_ROWS.forEach(row -> rows.add(JsonParser.parseString(row).getAsJsonObject()));
+            for (String text : EXTRA_ROWS) {
+                JsonObject row = JsonParser.parseString(text).getAsJsonObject();
+                row.addProperty(EXTRA, true);
+                rows.add(row);
+            }
             return new BiomeTable(rows);
         } catch (IOException exception) {
             throw new IllegalStateException("cannot read " + preset, exception);
@@ -108,15 +145,23 @@ public final class BiomeTable {
         Map<ResourceLocation, ResourceLocation> replacements = new HashMap<>();
         Set<ResourceLocation> roster = new LinkedHashSet<>(region.roster());
         roster.forEach(this::getCategory);
+        List<JsonObject> claims = rows.stream().filter(row -> row.has(EXTRA) && isActive(row, region)
+                && roster.contains(getBiome(row))).toList();
         Set<String> seen = new LinkedHashSet<>();
         JsonArray mapped = new JsonArray();
         for (JsonObject row : rows) {
             ResourceLocation biome = getBiome(row);
+            if (!isActive(row, region)) continue;
             ResourceLocation kept = roster.contains(biome) ? biome
                     : replacements.computeIfAbsent(biome, key -> getNearest(key, getCategory(key) == Category.LAND
                             && !region.fill().isEmpty() ? Set.copyOf(region.fill()) : roster));
             JsonObject copy = row.deepCopy();
             copy.addProperty("biome", kept.toString());
+            copy.remove("region");
+            copy.remove(EXTRA);
+            if (!row.has(EXTRA) && claims.stream().anyMatch(claim -> overlaps(claim, row))) {
+                copy.getAsJsonObject("parameters").addProperty("offset", YIELD);
+            }
             if (seen.add(copy.toString())) mapped.add(copy);
         }
         return mapped;
@@ -128,6 +173,26 @@ public final class BiomeTable {
             if (getCategory(biome) == Category.LAND) land.add(biome);
         }
         return land;
+    }
+
+    private static boolean isActive(JsonObject row, Region region) {
+        return !row.has("region") || row.get("region").getAsString().equals(region.name());
+    }
+
+    private static boolean overlaps(JsonObject claim, JsonObject row) {
+        JsonObject first = claim.getAsJsonObject("parameters");
+        JsonObject second = row.getAsJsonObject("parameters");
+        for (String parameter : PARAMETERS) {
+            if (getHigh(first.get(parameter)) < getLow(second.get(parameter))
+                    || getHigh(second.get(parameter)) < getLow(first.get(parameter))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static double getHigh(JsonElement span) {
+        return span.isJsonArray() ? span.getAsJsonArray().get(1).getAsDouble() : span.getAsDouble();
     }
 
     private ResourceLocation getNearest(ResourceLocation biome, Set<ResourceLocation> roster) {

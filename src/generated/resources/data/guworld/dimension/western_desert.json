@@ -1416,7 +1416,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1446,7 +1446,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1986,7 +1986,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2064,7 +2064,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2094,7 +2094,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2124,7 +2124,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2154,7 +2154,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2184,7 +2184,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2694,7 +2694,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2724,7 +2724,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -2754,7 +2754,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -3126,7 +3126,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3504,7 +3504,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3534,7 +3534,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3564,7 +3564,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3594,7 +3594,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3624,7 +3624,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3654,7 +3654,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -3684,7 +3684,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -3984,7 +3984,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4014,7 +4014,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4044,7 +4044,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4074,7 +4074,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -4104,7 +4104,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -4134,7 +4134,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -4284,7 +4284,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4314,7 +4314,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               1
@@ -4344,7 +4344,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4374,7 +4374,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -4404,7 +4404,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -4974,7 +4974,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -5004,7 +5004,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -5034,7 +5034,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -5346,7 +5346,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5754,7 +5754,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5784,7 +5784,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5814,7 +5814,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5844,7 +5844,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5874,7 +5874,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5904,7 +5904,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5934,7 +5934,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -6144,7 +6144,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6474,7 +6474,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6504,7 +6504,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6534,7 +6534,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6564,7 +6564,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6594,7 +6594,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -6624,7 +6624,7 @@
               -0.35,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -6654,7 +6654,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -6684,7 +6684,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -6714,7 +6714,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -6744,7 +6744,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -6774,7 +6774,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -6894,7 +6894,7 @@
               -0.35,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -7254,7 +7254,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -7284,7 +7284,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -7314,7 +7314,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -7344,7 +7344,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -7374,7 +7374,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -7404,7 +7404,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -8184,7 +8184,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -8214,7 +8214,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -8766,7 +8766,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9546,7 +9546,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10026,7 +10026,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10074,7 +10074,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10104,7 +10104,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10134,7 +10134,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10164,7 +10164,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10194,7 +10194,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10224,7 +10224,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -10254,7 +10254,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -10554,7 +10554,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10584,7 +10584,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10644,7 +10644,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -10674,7 +10674,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -10704,7 +10704,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -10854,7 +10854,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10884,7 +10884,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               1
@@ -10944,7 +10944,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -10974,7 +10974,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -11286,7 +11286,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11784,7 +11784,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -11814,7 +11814,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -12174,7 +12174,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -12336,7 +12336,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -12504,7 +12504,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -12534,7 +12534,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -12594,7 +12594,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -12786,7 +12786,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -13074,7 +13074,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -13104,7 +13104,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -13524,7 +13524,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -13554,7 +13554,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13734,7 +13734,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13764,7 +13764,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13794,7 +13794,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13824,7 +13824,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -14226,7 +14226,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14304,7 +14304,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -14466,7 +14466,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14934,7 +14934,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -15354,7 +15354,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15384,7 +15384,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15444,7 +15444,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -15696,7 +15696,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -15744,7 +15744,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15774,7 +15774,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15804,7 +15804,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15924,7 +15924,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15954,7 +15954,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -15984,7 +15984,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -16014,7 +16014,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -16464,7 +16464,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16494,7 +16494,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16524,7 +16524,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16584,7 +16584,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16884,7 +16884,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16914,7 +16914,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17094,7 +17094,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17124,7 +17124,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17154,7 +17154,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17334,7 +17334,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17364,7 +17364,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17394,7 +17394,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17424,7 +17424,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17706,7 +17706,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -18534,7 +18534,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18564,7 +18564,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18594,7 +18594,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18654,7 +18654,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18684,7 +18684,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -19146,7 +19146,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -19194,7 +19194,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19224,7 +19224,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19254,7 +19254,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19284,7 +19284,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19314,7 +19314,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19524,7 +19524,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -19554,7 +19554,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -19824,7 +19824,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19854,7 +19854,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20004,7 +20004,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20034,7 +20034,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20334,7 +20334,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20364,7 +20364,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20676,7 +20676,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -21396,7 +21396,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -21474,7 +21474,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -21756,7 +21756,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -21834,7 +21834,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -21954,7 +21954,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -21984,7 +21984,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -22704,7 +22704,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -22794,7 +22794,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23346,7 +23346,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.3,
@@ -23394,7 +23394,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23424,7 +23424,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23454,7 +23454,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23994,7 +23994,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -24024,7 +24024,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -24054,7 +24054,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -24114,7 +24114,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -24144,7 +24144,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -24174,7 +24174,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -24204,7 +24204,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -24234,7 +24234,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -24264,7 +24264,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -24294,7 +24294,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -24846,7 +24846,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -25044,7 +25044,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -25164,7 +25164,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -25224,7 +25224,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -25254,7 +25254,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -25314,7 +25314,7 @@
               -1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -25404,7 +25404,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -25626,7 +25626,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.3,
@@ -25794,7 +25794,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -25854,7 +25854,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -25914,7 +25914,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -26196,7 +26196,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27756,7 +27756,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -27906,7 +27906,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -27966,7 +27966,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28674,7 +28674,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28704,7 +28704,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -28944,7 +28944,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28974,7 +28974,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               1
@@ -29004,7 +29004,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -29736,7 +29736,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29874,7 +29874,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30414,7 +30414,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30444,7 +30444,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30474,7 +30474,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30504,7 +30504,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -30804,7 +30804,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30834,7 +30834,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30864,7 +30864,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30894,7 +30894,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -31014,7 +31014,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -31284,7 +31284,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31776,7 +31776,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31824,7 +31824,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31854,7 +31854,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31884,7 +31884,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31914,7 +31914,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31944,7 +31944,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32274,7 +32274,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32304,7 +32304,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32334,7 +32334,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32364,7 +32364,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -32394,7 +32394,7 @@
               -0.35,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -32424,7 +32424,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -32454,7 +32454,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -32484,7 +32484,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -32514,7 +32514,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -32634,7 +32634,7 @@
               -0.35,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -32814,7 +32814,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32844,7 +32844,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32874,7 +32874,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32904,7 +32904,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32934,7 +32934,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -33714,7 +33714,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -33744,7 +33744,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34134,7 +34134,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34164,7 +34164,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34194,7 +34194,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34224,7 +34224,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34956,7 +34956,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -36366,7 +36366,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.3,
@@ -36414,7 +36414,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -36444,7 +36444,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -36474,7 +36474,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -36654,7 +36654,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -37146,7 +37146,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37194,7 +37194,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37224,7 +37224,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37254,7 +37254,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37284,7 +37284,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37584,7 +37584,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37614,7 +37614,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37644,7 +37644,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37669,6 +37669,816 @@
             "erosion": [
               0.05,
               0.4
+            ],
+            "humidity": [
+              0.1,
+              1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              0.55,
+              0.77
+            ],
+            "weirdness": [
+              0.26666668,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "minecraft:desert",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0.001,
+            "temperature": [
+              0.77,
+              1
+            ],
+            "weirdness": [
+              0.26666668,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:desert_oasis",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              0.3,
+              1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              0.77,
+              1
+            ],
+            "weirdness": [
+              0.26666668,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:gravel_desert",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -1,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.7273929370966008
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:gravel_desert",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.1,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.7273929370966008
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:gravel_desert",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -1,
+              -0.35
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:gravel_desert",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.35,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:gravel_desert",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.3,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:hot_shrubland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -1,
+              -0.585
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.585,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:desert_oasis",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:hot_shrubland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.585,
+              -0.35
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.35,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:hot_shrubland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -1,
+              -0.35
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.35,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:brushland",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:bryce_canyon",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              0.26666668,
+              0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:desert_oasis",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
             ],
             "humidity": [
               0.1,
@@ -37690,816 +38500,6 @@
           "parameters": {
             "continentalness": [
               -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              0.77,
-              1
-            ],
-            "weirdness": [
-              0.26666668,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:desert_oasis",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              0.3,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.77,
-              1
-            ],
-            "weirdness": [
-              0.26666668,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:gravel_desert",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -1,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.7273929370966008
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:gravel_desert",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.1,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.7273929370966008
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:gravel_desert",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -1,
-              -0.35
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:gravel_desert",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.35,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:gravel_desert",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.3,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:hot_shrubland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -1,
-              -0.585
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.585,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:desert_oasis",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:hot_shrubland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.585,
-              -0.35
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.35,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:bryce_canyon",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:hot_shrubland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -1,
-              -0.35
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.35,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:brushland",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:bryce_canyon",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              0.26666668,
-              0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:desert_oasis",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              0.77
-            ],
-            "weirdness": [
-              0.26666668,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "minecraft:desert",
-          "parameters": {
-            "continentalness": [
-              -0.2,
               -0.11
             ],
             "depth": [
@@ -39276,7 +39276,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -39324,7 +39324,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39384,7 +39384,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39414,7 +39414,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39996,7 +39996,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -40044,7 +40044,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40074,7 +40074,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40104,7 +40104,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40134,7 +40134,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40254,7 +40254,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40734,7 +40734,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41316,7 +41316,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41364,7 +41364,7 @@
               -1,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41394,7 +41394,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41424,7 +41424,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41454,7 +41454,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41784,7 +41784,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41814,7 +41814,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41844,7 +41844,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -43194,7 +43194,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43314,7 +43314,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43344,7 +43344,7 @@
               -1,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -43944,7 +43944,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43974,7 +43974,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -44106,7 +44106,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -44286,7 +44286,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -45054,7 +45054,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45084,7 +45084,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45474,7 +45474,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45504,7 +45504,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45534,7 +45534,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45654,7 +45654,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -45684,7 +45684,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -46356,7 +46356,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -47466,7 +47466,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47514,7 +47514,7 @@
               -1,
               -0.585
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47574,7 +47574,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47604,7 +47604,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48174,7 +48174,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48204,7 +48204,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48234,7 +48234,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48354,7 +48354,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48384,7 +48384,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48636,7 +48636,7 @@
           }
         },
         {
-          "biome": "minecraft:wooded_badlands",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -48684,7 +48684,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48714,7 +48714,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48744,7 +48744,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48894,7 +48894,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48924,7 +48924,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -49464,7 +49464,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49494,7 +49494,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -49776,7 +49776,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -49854,7 +49854,7 @@
               -0.585,
               -0.35
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49914,7 +49914,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50304,7 +50304,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50694,7 +50694,7 @@
               -0.35,
               -0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50724,7 +50724,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50754,7 +50754,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50916,7 +50916,7 @@
           }
         },
         {
-          "biome": "guworld:bryce_canyon",
+          "biome": "guworld:brushland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -51419,6 +51419,114 @@
             "weirdness": [
               -1.0,
               1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:red_oasis",
+          "parameters": {
+            "continentalness": [
+              0.4,
+              0.52
+            ],
+            "depth": 0.0,
+            "erosion": [
+              -0.2225,
+              0.05
+            ],
+            "humidity": [
+              -0.35,
+              1.0
+            ],
+            "offset": 0.0,
+            "temperature": [
+              0.55,
+              1.31
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:desert_oasis",
+          "parameters": {
+            "continentalness": [
+              -0.09,
+              0.03
+            ],
+            "depth": 0.0,
+            "erosion": [
+              0.05,
+              0.5
+            ],
+            "humidity": [
+              -0.35,
+              1.0
+            ],
+            "offset": 0.0,
+            "temperature": [
+              0.55,
+              1.31
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:desert_spires",
+          "parameters": {
+            "continentalness": [
+              0.03,
+              0.3
+            ],
+            "depth": 0.0,
+            "erosion": [
+              0.35,
+              0.5
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "offset": 0.0,
+            "temperature": [
+              0.55,
+              1.31
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:bryce_canyon",
+          "parameters": {
+            "continentalness": [
+              0.03,
+              0.52
+            ],
+            "depth": 0.0,
+            "erosion": [
+              -1.0,
+              -0.45
+            ],
+            "humidity": [
+              -0.6,
+              -0.35
+            ],
+            "offset": 0.0,
+            "temperature": [
+              0.55,
+              1.31
+            ],
+            "weirdness": [
+              -1.0,
+              -0.3
             ]
           }
         }

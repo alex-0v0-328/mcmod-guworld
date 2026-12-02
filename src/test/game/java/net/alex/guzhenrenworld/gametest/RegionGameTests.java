@@ -32,6 +32,7 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -48,13 +49,15 @@ import org.slf4j.Logger;
  *   <li>每域从数据包读维度 JSON 建 {@link RegionGenerator}（维度可加载），按该维度的旋钮与种子盐建 {@code RandomState}
  *       （种子 {@value #SEED}），取 {@value #SIDE}×{@value #SIDE} 列（间距 {@value #SPACING} 格，以原点为中心）的地面高度
  *       （{@link GroundHeights} 最终密度扫描）与地面那格的群系。</li>
- *   <li>断言：群系全在名单内；海平面以上的地面不出洞穴群系，水下地面至多 {@value #MAX_DROWNED_CAVES}（Tectonic 河谷切到
- *       深度场以下时谷底取到洞穴格，上游同样如此，种子 12345 下南疆、北原各 1/576 列）；地面在 y −64 至 320 之间；四域与福地（东海除外）陆地列
+ *   <li>断言：群系全在名单内；地面在 y {@value #MIN_Y} 以上、离顶 {@value #TOP_MARGIN} 格以下（既无虚空洞也无实心到顶的列）；海平面以上的地面不出洞穴群系，水下地面至多 {@value #MAX_DROWNED_CAVES}（Tectonic 河谷切到
+ *       深度场以下时谷底取到洞穴格，上游同样如此，种子 12345 下南疆、北原各 1/576 列）；四域与福地（东海除外）陆地列
  *       （地面不低于海平面）不少于 {@value #MIN_LAND}；东海水面在 {@value #MIN_SEA}–{@value #MAX_SEA} 之间（Alex 定的目标）；
  *       福地取全疆域（间距随疆域放大），草原（{@code BlissfulLandSite#PRAIRIE}）不少于 {@value #MIN_PRAIRIE}（草原地貌，
  *       Alex 定）；在 {@code check.log} 记陆地占比、高度十分位与前八群系占比。</li>
  *   <li>海底神殿只在移植地形下沉（{@code mixin.OceanMonumentMixin}）：生成器认法与神殿片底高。</li>
- *   <li>各域互不相同：两两比同一批列的地面高度，相同的列不得超过 {@value #MAX_SAME}。</li>
+ *   <li>每域另有一条可达性检查（{@value #REACH_SIDE}×{@value #REACH_SIDE} 列，同范围加密）：名单里的地表群系（洞穴除外）
+ *       每个都要在地面出现过，否则是名单死条目（群系的行与该域实际取到的气候不相交）；记各群系占比。</li>
+ *   <li>各域互不相同：同一批列（间距 {@value #SPACING} 格）两两比地面高度，相同的列不得超过 {@value #MAX_SAME}。</li>
  * </ul>
  */
 
@@ -73,6 +76,10 @@ public final class RegionGameTests {
     private static final double MIN_SEA = 0.75;
     private static final double MAX_SEA = 0.88;
     private static final double MAX_DROWNED_CAVES = 0.01;
+    private static final int REACH_SIDE = 96;
+    private static final int MIN_Y = -64;
+    private static final int TOP_Y = 320;
+    private static final int TOP_MARGIN = 16;
 
     private RegionGameTests() {}
 
@@ -82,6 +89,10 @@ public final class RegionGameTests {
         for (Region region : Regions.GENERATED) {
             tests.add(new TestFunction("regions", "region_" + region.name(), GuWorld.MOD_ID + ":empty9x9x9", 1200,
                     0, true, helper -> checkRegion(helper, region)));
+        }
+        for (Region region : Regions.GENERATED) {
+            tests.add(new TestFunction("regions", "reach_" + region.name(), GuWorld.MOD_ID + ":empty9x9x9", 2400,
+                    0, true, helper -> checkReach(helper, region)));
         }
         tests.add(new TestFunction("regions", "regions_differ", GuWorld.MOD_ID + ":empty9x9x9", 2400, 0, true,
                 RegionGameTests::checkDifferent));
@@ -104,8 +115,8 @@ public final class RegionGameTests {
                 helper.assertTrue(sample.heights[i] < SEA_LEVEL, region.name() + " has the cave biome " + id
                         + " on dry ground at " + sample.getPosition(i));
             }
-            helper.assertTrue(sample.heights[i] >= -64 && sample.heights[i] <= 320,
-                    region.name() + " ground at " + sample.getPosition(i) + " is y " + sample.heights[i]);
+            helper.assertTrue(sample.heights[i] > MIN_Y && sample.heights[i] < TOP_Y - TOP_MARGIN,
+                    region.name() + " has no ground or solid sky at " + sample.getPosition(i));
             if (sample.heights[i] >= SEA_LEVEL) land++;
         }
         double share = (double) land / sample.heights.length;
@@ -132,8 +143,24 @@ public final class RegionGameTests {
         helper.succeed();
     }
 
+    private static void checkReach(GameTestHelper helper, Region region) {
+        Sample base = Sample.of(helper, region);
+        Sample sample = Sample.of(helper, region, REACH_SIDE, base.spacing() * SIDE / REACH_SIDE);
+        Map<ResourceLocation, Integer> counts = new HashMap<>();
+        sample.biomes.forEach(biome -> counts.merge(biome.unwrapKey().orElseThrow().location(), 1, Integer::sum));
+        List<ResourceLocation> missing = region.roster().stream().filter(biome -> !isCave(biome))
+                .filter(biome -> !counts.containsKey(biome)).toList();
+        LOGGER.info("region {} reach: {} of {} surface biomes seen, missing {}, shares {}", region.name(),
+                region.roster().size() - missing.size(), region.roster().size(), missing,
+                getTop(counts, sample.heights.length, counts.size()));
+        LOGGER.info("region {} climate p5/p50/p95 at the ground: {}", region.name(), sample.getClimate());
+        helper.assertTrue(missing.isEmpty(), region.name() + " never grows " + missing + " on the ground");
+        helper.succeed();
+    }
+
     private static void checkDifferent(GameTestHelper helper) {
-        List<Sample> samples = Regions.GENERATED.stream().map(region -> Sample.of(helper, region)).toList();
+        List<Sample> samples = Regions.GENERATED.stream().map(region -> Sample.of(helper, region, SIDE, SPACING))
+                .toList();
         for (int a = 0; a < samples.size(); a++) {
             for (int b = a + 1; b < samples.size(); b++) {
                 int[] first = samples.get(a).heights;
@@ -177,42 +204,74 @@ public final class RegionGameTests {
     }
 
     private static String getTop(Map<ResourceLocation, Integer> counts, int total) {
+        return getTop(counts, total, 8);
+    }
+
+    private static String getTop(Map<ResourceLocation, Integer> counts, int total, int limit) {
         return counts.entrySet().stream().sorted(Map.Entry.<ResourceLocation, Integer>comparingByValue().reversed())
-                .limit(8).map(entry -> entry.getKey().getPath() + " " + 100 * entry.getValue() / total + "%")
+                .limit(limit).map(entry -> entry.getKey().getPath() + " " + 100 * entry.getValue() / total + "%")
                 .collect(Collectors.joining(", "));
     }
 
-    private record Sample(Region region, int[] heights, List<Holder<Biome>> biomes) {
+    private record Sample(Region region, int side, int spacing, int[] heights, List<Holder<Biome>> biomes,
+            String climate) {
 
         static Sample of(GameTestHelper helper, Region region) {
+            int spacing = region.halfSizeChunks() > 0 ? region.halfSizeChunks() * 2 * 16 / SIDE : SPACING;
+            return of(helper, region, SIDE, spacing);
+        }
+
+        static Sample of(GameTestHelper helper, Region region, int side, int spacing) {
             RegistryAccess registries = helper.getLevel().registryAccess();
             RegionGenerator generator = readGenerator(helper, region);
             RandomState random = Regions.createRandomState(region.level(), generator.generatorSettings().value(),
                     registries.lookupOrThrow(Registries.NOISE), SEED);
             NoiseSettings noise = generator.generatorSettings().value().noiseSettings();
             GroundHeights ground = new GroundHeights(random.router(), noise.minY(), noise.minY() + noise.height());
-            int[] heights = IntStream.range(0, SIDE * SIDE).parallel()
-                    .map(i -> ground.sample(getX(region, i), getZ(region, i))).toArray();
-            List<Holder<Biome>> biomes = IntStream.range(0, SIDE * SIDE).mapToObj(i -> generator.getBiomeSource()
-                    .getNoiseBiome(QuartPos.fromBlock(getX(region, i)), QuartPos.fromBlock(heights[i]),
-                            QuartPos.fromBlock(getZ(region, i)), random.sampler())).toList();
-            return new Sample(region, heights, biomes);
+            int[] heights = IntStream.range(0, side * side).parallel()
+                    .map(i -> ground.sample(getX(side, spacing, i), getZ(side, spacing, i))).toArray();
+            List<Holder<Biome>> biomes = IntStream.range(0, side * side).mapToObj(i -> generator.getBiomeSource()
+                    .getNoiseBiome(QuartPos.fromBlock(getX(side, spacing, i)), QuartPos.fromBlock(heights[i]),
+                            QuartPos.fromBlock(getZ(side, spacing, i)), random.sampler())).toList();
+            List<Climate.TargetPoint> points = IntStream.range(0, side * side).mapToObj(i -> random.sampler()
+                    .sample(QuartPos.fromBlock(getX(side, spacing, i)), QuartPos.fromBlock(heights[i]),
+                            QuartPos.fromBlock(getZ(side, spacing, i)))).toList();
+            return new Sample(region, side, spacing, heights, biomes, getPercentiles(points));
+        }
+
+        private static String getPercentiles(List<Climate.TargetPoint> points) {
+            StringBuilder text = new StringBuilder();
+            String[] names = {"temperature", "humidity", "continentalness", "erosion", "depth", "weirdness"};
+            for (int k = 0; k < names.length; k++) {
+                int parameter = k;
+                double[] values = points.stream().mapToDouble(point -> Climate.unquantizeCoord(switch (parameter) {
+                    case 0 -> point.temperature();
+                    case 1 -> point.humidity();
+                    case 2 -> point.continentalness();
+                    case 3 -> point.erosion();
+                    case 4 -> point.depth();
+                    default -> point.weirdness();
+                })).sorted().toArray();
+                text.append(names[k]).append(' ').append("%.2f/%.2f/%.2f".formatted(values[values.length / 20],
+                        values[values.length / 2], values[values.length * 19 / 20])).append("; ");
+            }
+            return text.toString();
+        }
+
+        String getClimate() {
+            return climate;
         }
 
         String getPosition(int index) {
-            return getX(region, index) + ", " + heights[index] + ", " + getZ(region, index);
+            return getX(side, spacing, index) + ", " + heights[index] + ", " + getZ(side, spacing, index);
         }
 
-        private static int getSpacing(Region region) {
-            return region.halfSizeChunks() > 0 ? region.halfSizeChunks() * 2 * 16 / SIDE : SPACING;
+        private static int getX(int side, int spacing, int index) {
+            return (index % side - side / 2) * spacing;
         }
 
-        private static int getX(Region region, int index) {
-            return (index % SIDE - SIDE / 2) * getSpacing(region);
-        }
-
-        private static int getZ(Region region, int index) {
-            return (index / SIDE - SIDE / 2) * getSpacing(region);
+        private static int getZ(int side, int spacing, int index) {
+            return (index / side - side / 2) * spacing;
         }
 
         private static RegionGenerator readGenerator(GameTestHelper helper, Region region) {

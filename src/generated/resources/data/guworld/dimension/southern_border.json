@@ -1344,7 +1344,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -1404,7 +1404,7 @@
               -1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -1464,7 +1464,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -1494,7 +1494,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               0.55
@@ -1524,7 +1524,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -1584,7 +1584,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -1644,7 +1644,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -1734,7 +1734,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -1764,7 +1764,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -1794,7 +1794,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -1824,7 +1824,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -1866,7 +1866,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:yosemite_cliffs",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1944,7 +1944,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -1974,7 +1974,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -2004,7 +2004,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -2124,7 +2124,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2154,7 +2154,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2184,7 +2184,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2214,7 +2214,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -2226,7 +2226,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2274,7 +2274,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -2574,7 +2574,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -2634,7 +2634,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -2664,7 +2664,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -2694,7 +2694,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -2784,7 +2784,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -2814,7 +2814,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -2934,7 +2934,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -3054,7 +3054,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -3084,7 +3084,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -3114,7 +3114,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -3144,7 +3144,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -3204,7 +3204,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -3264,7 +3264,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -3354,7 +3354,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -3384,7 +3384,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -3414,7 +3414,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -3426,7 +3426,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:yosemite_cliffs",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3474,7 +3474,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -3564,7 +3564,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3594,7 +3594,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3624,7 +3624,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -3684,7 +3684,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -3744,7 +3744,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -3804,7 +3804,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -3894,7 +3894,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -3924,7 +3924,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -4014,7 +4014,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4044,7 +4044,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -4074,7 +4074,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -4104,7 +4104,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -4134,7 +4134,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -4854,7 +4854,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -4914,7 +4914,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -4944,7 +4944,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -5004,7 +5004,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -5034,7 +5034,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -5124,7 +5124,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -5154,7 +5154,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -5274,7 +5274,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -5304,7 +5304,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -5334,7 +5334,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -5364,7 +5364,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -5424,7 +5424,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -5544,7 +5544,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -5574,7 +5574,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -5604,7 +5604,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -5664,7 +5664,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -5694,7 +5694,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -5814,7 +5814,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5844,7 +5844,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5874,7 +5874,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -5904,7 +5904,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6144,7 +6144,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6234,7 +6234,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -6294,7 +6294,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -6324,7 +6324,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -6384,7 +6384,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -6414,7 +6414,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -6444,7 +6444,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -6504,7 +6504,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6534,7 +6534,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6564,7 +6564,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -6624,7 +6624,7 @@
               -0.35,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -6654,7 +6654,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -6684,7 +6684,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -6774,7 +6774,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -7326,7 +7326,7 @@
           }
         },
         {
-          "biome": "guworld:jungle_mountains",
+          "biome": "guworld:haze_mountain",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7536,7 +7536,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7566,7 +7566,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7656,7 +7656,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.03,
@@ -8214,7 +8214,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -8436,1479 +8436,1479 @@
           }
         },
         {
+          "biome": "guworld:orchid_swamp",
+          "parameters": {
+            "continentalness": [
+              0.3,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -1,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:haze_mountain",
+          "parameters": {
+            "continentalness": [
+              0.3,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:jungle_mountains",
+          "parameters": {
+            "continentalness": [
+              0.3,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              0.1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:haze_mountain",
+          "parameters": {
+            "continentalness": [
+              0.3,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.5650000000000001,
+              1
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:painted_mountains",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.2225
+            ],
+            "humidity": [
+              -0.35,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -1,
+              -0.93333334
+            ]
+          }
+        },
+        {
+          "biome": "guworld:tropical_jungle",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -1,
+              -0.7666667
+            ]
+          }
+        },
+        {
+          "biome": "guworld:bamboo_sea",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.2225
+            ],
+            "humidity": [
+              0.3,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -1,
+              -0.7666667
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.78,
+              -0.2225
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -1,
+              -0.93333334
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.78,
+              -0.2225
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -1,
+              -0.93333334
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.78,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              -1,
+              -0.93333334
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.78,
+              -0.2225
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              -1,
+              -0.93333334
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.78,
+              -0.2225
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              -1,
+              -0.93333334
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -1,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.7273929370966008
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.3,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "minecraft:plains",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:alpine_highlands",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -0.585,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "minecraft:plains",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:tropical_jungle",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:painted_mountains",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              -1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.2225,
+              0.05
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:orchid_swamp",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.2225,
+              0.05
+            ],
+            "humidity": [
+              -1,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              0.2
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:stony_spires",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.2225,
+              0.05
+            ],
+            "humidity": [
+              -0.1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              0.2
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:haze_mountain",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.2225,
+              0.05
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:bamboo_sea",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.2225,
+              0.05
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              -0.35,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "guworld:tropical_jungle",
+          "parameters": {
+            "continentalness": [
+              0.62,
+              1
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              0.05,
+              0.4
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.55
+            ],
+            "weirdness": [
+              -1,
+              -0.05
+            ]
+          }
+        },
+        {
+          "biome": "guworld:tropical_jungle",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.375
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -0.45,
+              0.55
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.56666666
+            ]
+          }
+        },
+        {
+          "biome": "guworld:tropical_jungle",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.375
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.56666666
+            ]
+          }
+        },
+        {
+          "biome": "guworld:granite_cliffs",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.375
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              0.55,
+              1
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.56666666
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.05
+            ],
+            "humidity": [
+              -1,
+              -0.35
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.05
+            ],
+            "humidity": [
+              -0.35,
+              0.1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -1.0047858741932016,
+              -0.45
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.05
+            ],
+            "humidity": [
+              0.1,
+              1
+            ],
+            "offset": 0,
+            "temperature": [
+              -1.0047858741932016,
+              -0.7273929370966008
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.05
+            ],
+            "humidity": [
+              0.1,
+              1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -0.7273929370966008,
+              -0.45
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:forested_highlands",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.05
+            ],
+            "humidity": [
+              -1,
+              -0.585
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "minecraft:plains",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.4
+            ],
+            "humidity": [
+              -0.585,
+              -0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "minecraft:plains",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.4
+            ],
+            "humidity": [
+              -0.1,
+              0.1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -0.45,
+              0.2
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.4
+            ],
+            "humidity": [
+              0.1,
+              0.3
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yellowstone",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.4
+            ],
+            "humidity": [
+              0.3,
+              0.5650000000000001
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:sakura_grove",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.4
+            ],
+            "humidity": [
+              0.5650000000000001,
+              1
+            ],
+            "offset": 0.001,
+            "temperature": [
+              -0.45,
+              -0.155
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
+          "biome": "guworld:alpine_highlands",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              0.03
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              0.4
+            ],
+            "humidity": [
+              -1,
+              -0.585
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.155,
+              0.2
+            ],
+            "weirdness": [
+              -0.93333334,
+              -0.4
+            ]
+          }
+        },
+        {
           "biome": "guworld:yosemite_cliffs",
           "parameters": {
             "continentalness": [
-              0.3,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -1,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:haze_mountain",
-          "parameters": {
-            "continentalness": [
-              0.3,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:jungle_mountains",
-          "parameters": {
-            "continentalness": [
-              0.3,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              0.1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:haze_mountain",
-          "parameters": {
-            "continentalness": [
-              0.3,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.5650000000000001,
-              1
-            ],
-            "humidity": [
-              -1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:painted_mountains",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -1,
-              -0.2225
-            ],
-            "humidity": [
-              -0.35,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -1,
-              -0.93333334
-            ]
-          }
-        },
-        {
-          "biome": "guworld:tropical_jungle",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -1,
-              -0.2225
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -1,
-              -0.7666667
-            ]
-          }
-        },
-        {
-          "biome": "guworld:bamboo_sea",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -1,
-              -0.2225
-            ],
-            "humidity": [
-              0.3,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -1,
-              -0.7666667
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.78,
-              -0.2225
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -1,
-              -0.93333334
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.78,
-              -0.2225
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -1,
-              -0.93333334
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.78,
-              -0.2225
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              -1,
-              -0.93333334
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.78,
-              -0.2225
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              -1,
-              -0.93333334
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.78,
-              -0.2225
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              -1,
-              -0.93333334
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -1,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.7273929370966008
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              0.3,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "minecraft:plains",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:alpine_highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -0.585,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "minecraft:plains",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:tropical_jungle",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:painted_mountains",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              -0.2225
-            ],
-            "humidity": [
-              -1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.2225,
-              0.05
-            ],
-            "humidity": [
-              -1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:orchid_swamp",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.2225,
-              0.05
-            ],
-            "humidity": [
-              -1,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              0.2
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:stony_spires",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.2225,
-              0.05
-            ],
-            "humidity": [
-              -0.1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              0.2
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:haze_mountain",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.2225,
-              0.05
-            ],
-            "humidity": [
-              -1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.2225,
-              0.05
-            ],
-            "humidity": [
-              -1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              -0.35,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -1,
-              1
-            ]
-          }
-        },
-        {
-          "biome": "guworld:tropical_jungle",
-          "parameters": {
-            "continentalness": [
-              0.62,
-              1
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              0.05,
-              0.4
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              0.2,
-              0.55
-            ],
-            "weirdness": [
-              -1,
-              -0.05
-            ]
-          }
-        },
-        {
-          "biome": "guworld:tropical_jungle",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -1,
-              -0.375
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              0.55
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.56666666
-            ]
-          }
-        },
-        {
-          "biome": "guworld:tropical_jungle",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -1,
-              -0.375
-            ],
-            "humidity": [
-              -1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.56666666
-            ]
-          }
-        },
-        {
-          "biome": "guworld:granite_cliffs",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              -0.11
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -1,
-              -0.375
-            ],
-            "humidity": [
-              -1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              0.55,
-              1
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.56666666
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.05
-            ],
-            "humidity": [
-              -1,
-              -0.35
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.05
-            ],
-            "humidity": [
-              -0.35,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.45
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.05
-            ],
-            "humidity": [
-              0.1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -1.0047858741932016,
-              -0.7273929370966008
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.05
-            ],
-            "humidity": [
-              0.1,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.7273929370966008,
-              -0.45
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:forested_highlands",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.05
-            ],
-            "humidity": [
-              -1,
-              -0.585
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "minecraft:plains",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.4
-            ],
-            "humidity": [
-              -0.585,
-              -0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "minecraft:plains",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.4
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              0.2
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.4
-            ],
-            "humidity": [
-              0.1,
-              0.3
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:yellowstone",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.4
-            ],
-            "humidity": [
-              0.3,
-              0.5650000000000001
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:sakura_grove",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.4
-            ],
-            "humidity": [
-              0.5650000000000001,
-              1
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.45,
-              -0.155
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "guworld:alpine_highlands",
-          "parameters": {
-            "continentalness": [
-              -0.2,
-              0.03
-            ],
-            "depth": [
-              -0.005,
-              0
-            ],
-            "erosion": [
-              -0.375,
-              0.4
-            ],
-            "humidity": [
-              -1,
-              -0.585
-            ],
-            "offset": 0,
-            "temperature": [
-              -0.155,
-              0.2
-            ],
-            "weirdness": [
-              -0.93333334,
-              -0.4
-            ]
-          }
-        },
-        {
-          "biome": "minecraft:plains",
-          "parameters": {
-            "continentalness": [
               -0.2,
               0.03
             ],
@@ -9984,7 +9984,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -10014,7 +10014,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -10044,7 +10044,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -10134,7 +10134,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10164,7 +10164,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10194,7 +10194,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10254,7 +10254,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -10584,7 +10584,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10614,7 +10614,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -10644,7 +10644,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -10674,7 +10674,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -10704,7 +10704,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -11166,7 +11166,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:yosemite_cliffs",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11664,7 +11664,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -11724,7 +11724,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -11754,7 +11754,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -12054,7 +12054,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -12114,7 +12114,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -12144,7 +12144,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -12204,7 +12204,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -12234,7 +12234,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -12264,7 +12264,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -12294,7 +12294,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -12324,7 +12324,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -12354,7 +12354,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -12414,7 +12414,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -12534,7 +12534,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -12594,7 +12594,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -12864,7 +12864,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -12924,7 +12924,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -13014,7 +13014,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -13044,7 +13044,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -13074,7 +13074,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -13404,7 +13404,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -13464,7 +13464,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -13494,7 +13494,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -13524,7 +13524,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -13614,7 +13614,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -13704,7 +13704,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -13734,7 +13734,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13764,7 +13764,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13794,7 +13794,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -13824,7 +13824,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -14394,7 +14394,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -14424,7 +14424,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -14454,7 +14454,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -14844,7 +14844,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -14874,7 +14874,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -14964,7 +14964,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -14994,7 +14994,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -15264,7 +15264,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -15324,7 +15324,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -15384,7 +15384,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15414,7 +15414,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15534,7 +15534,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -15654,7 +15654,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -15684,7 +15684,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -15714,7 +15714,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -15804,7 +15804,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15834,7 +15834,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15864,7 +15864,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15894,7 +15894,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -15924,7 +15924,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -15984,7 +15984,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -16014,7 +16014,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -16314,7 +16314,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -16344,7 +16344,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -16404,7 +16404,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -16434,7 +16434,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -16524,7 +16524,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16554,7 +16554,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16584,7 +16584,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16914,7 +16914,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -16974,7 +16974,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17094,7 +17094,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17184,7 +17184,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17244,7 +17244,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -17364,7 +17364,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17394,7 +17394,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17424,7 +17424,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -17886,7 +17886,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -17964,7 +17964,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -17976,7 +17976,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -18024,7 +18024,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -18054,7 +18054,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -18264,7 +18264,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -18294,7 +18294,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -18324,7 +18324,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -18474,7 +18474,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -18594,7 +18594,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18624,7 +18624,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18654,7 +18654,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -18744,7 +18744,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -18804,7 +18804,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -18924,7 +18924,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -18954,7 +18954,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -19074,7 +19074,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -19104,7 +19104,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -19134,7 +19134,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -19164,7 +19164,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -19254,7 +19254,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19284,7 +19284,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19314,7 +19314,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -19524,7 +19524,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -19554,7 +19554,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -19884,7 +19884,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20034,7 +20034,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20364,7 +20364,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20766,7 +20766,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -20844,7 +20844,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -20904,7 +20904,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -21204,7 +21204,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -21324,7 +21324,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -21354,7 +21354,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -21384,7 +21384,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -21414,7 +21414,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -21474,7 +21474,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -21504,7 +21504,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -21534,7 +21534,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -21654,7 +21654,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -21744,7 +21744,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -21774,7 +21774,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -21834,7 +21834,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -22494,7 +22494,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -22734,7 +22734,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23454,7 +23454,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23484,7 +23484,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -23904,7 +23904,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -23934,7 +23934,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -23964,7 +23964,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -24024,7 +24024,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -24054,7 +24054,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -24114,7 +24114,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.55
@@ -24204,7 +24204,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -24234,7 +24234,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -24264,7 +24264,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -24804,7 +24804,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -24834,7 +24834,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -24864,7 +24864,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -24924,7 +24924,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -24954,7 +24954,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -24984,7 +24984,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -25014,7 +25014,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -25134,7 +25134,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -25194,7 +25194,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -25224,7 +25224,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -25254,7 +25254,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -25284,7 +25284,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -25314,7 +25314,7 @@
               -1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -25734,7 +25734,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -25764,7 +25764,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -25824,7 +25824,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -25854,7 +25854,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.55
@@ -25884,7 +25884,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -25926,7 +25926,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.3,
@@ -27456,7 +27456,7 @@
           }
         },
         {
-          "biome": "guworld:jungle_mountains",
+          "biome": "guworld:haze_mountain",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27954,7 +27954,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28404,7 +28404,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28434,7 +28434,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28524,7 +28524,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -28554,7 +28554,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -28566,7 +28566,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28644,7 +28644,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28674,7 +28674,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -28734,7 +28734,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -28764,7 +28764,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -29016,7 +29016,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -29664,7 +29664,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -29694,7 +29694,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -29724,7 +29724,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -29754,7 +29754,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -29874,7 +29874,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -29904,7 +29904,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -29934,7 +29934,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -29964,7 +29964,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -30114,7 +30114,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -30204,7 +30204,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -30264,7 +30264,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -30294,7 +30294,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -30354,7 +30354,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -30384,7 +30384,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -30474,7 +30474,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30504,7 +30504,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -30594,7 +30594,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -30714,7 +30714,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -30774,7 +30774,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -30804,7 +30804,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30834,7 +30834,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30864,7 +30864,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -30894,7 +30894,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -31224,7 +31224,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -31374,7 +31374,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -31494,7 +31494,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -31614,7 +31614,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -31644,7 +31644,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -31734,7 +31734,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -31764,7 +31764,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -31794,7 +31794,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -31854,7 +31854,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31884,7 +31884,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31914,7 +31914,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -31944,7 +31944,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32064,7 +32064,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -32154,7 +32154,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -32184,7 +32184,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -32214,7 +32214,7 @@
               -0.35,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -32244,7 +32244,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -32274,7 +32274,7 @@
               -1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32304,7 +32304,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32334,7 +32334,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -32394,7 +32394,7 @@
               -0.35,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -32424,7 +32424,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -32514,7 +32514,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -32886,7 +32886,7 @@
           }
         },
         {
-          "biome": "guworld:jungle_mountains",
+          "biome": "guworld:haze_mountain",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33036,7 +33036,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33066,7 +33066,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33126,7 +33126,7 @@
           }
         },
         {
-          "biome": "guworld:yosemite_cliffs",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33744,7 +33744,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34164,7 +34164,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -34194,7 +34194,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -35496,7 +35496,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:granite_cliffs",
           "parameters": {
             "continentalness": [
               -0.745,
@@ -36504,7 +36504,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -36534,7 +36534,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -36546,7 +36546,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "guworld:orchid_swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36624,7 +36624,7 @@
               -1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -36654,7 +36654,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -36804,7 +36804,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -36894,7 +36894,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -36954,7 +36954,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -36984,7 +36984,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -37104,7 +37104,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -37134,7 +37134,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -37164,7 +37164,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -37254,7 +37254,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37284,7 +37284,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37374,7 +37374,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -37494,7 +37494,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -37554,7 +37554,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -37584,7 +37584,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37614,7 +37614,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37644,7 +37644,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -37674,7 +37674,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               0.77
@@ -37704,7 +37704,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -37734,7 +37734,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.77,
               1
@@ -38874,7 +38874,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -38934,7 +38934,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -39024,7 +39024,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39054,7 +39054,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39264,7 +39264,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -39294,7 +39294,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -39414,7 +39414,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39564,7 +39564,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39594,7 +39594,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -39654,7 +39654,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               -0.45
@@ -39714,7 +39714,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -39834,7 +39834,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -39864,7 +39864,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -39984,7 +39984,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -40014,7 +40014,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -40074,7 +40074,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40104,7 +40104,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40134,7 +40134,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40734,7 +40734,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -40974,7 +40974,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.7273929370966008,
               -0.45
@@ -41064,7 +41064,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -41124,7 +41124,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -41154,7 +41154,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -41274,7 +41274,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -41304,7 +41304,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -41334,7 +41334,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -41424,7 +41424,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -41454,7 +41454,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -42144,7 +42144,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -42174,7 +42174,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -42204,7 +42204,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -42414,7 +42414,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -42444,7 +42444,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -42504,7 +42504,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -42564,7 +42564,7 @@
               -0.585,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -42594,7 +42594,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -42984,7 +42984,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -43044,7 +43044,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -43134,7 +43134,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43164,7 +43164,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43194,7 +43194,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43254,7 +43254,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -43494,7 +43494,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -43644,7 +43644,7 @@
               -0.585,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43674,7 +43674,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -43734,7 +43734,7 @@
               -0.35,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -43974,7 +43974,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -44304,7 +44304,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               1
@@ -44574,7 +44574,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -44604,7 +44604,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -44664,7 +44664,7 @@
               -0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -44724,7 +44724,7 @@
               -0.585,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -44754,7 +44754,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -44994,7 +44994,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -45084,7 +45084,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45414,7 +45414,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -45504,7 +45504,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45534,7 +45534,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -45654,7 +45654,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -45684,7 +45684,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -46914,7 +46914,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -46974,7 +46974,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -47004,7 +47004,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -47094,7 +47094,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47124,7 +47124,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47154,7 +47154,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47424,7 +47424,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -47454,7 +47454,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -47484,7 +47484,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -47604,7 +47604,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47634,7 +47634,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47664,7 +47664,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -47964,7 +47964,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -48024,7 +48024,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -48054,7 +48054,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -48144,7 +48144,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48174,7 +48174,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48204,7 +48204,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48354,7 +48354,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48384,7 +48384,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48594,7 +48594,7 @@
               -1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -1.0047858741932016,
               0.55
@@ -48654,7 +48654,7 @@
               -0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48684,7 +48684,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -48744,7 +48744,7 @@
               0.1,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.55,
               1
@@ -48894,7 +48894,7 @@
               0.3,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49224,7 +49224,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               0.2
@@ -49284,7 +49284,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -49314,7 +49314,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -49404,7 +49404,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49434,7 +49434,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49464,7 +49464,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49584,7 +49584,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -49614,7 +49614,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.45,
               -0.155
@@ -49734,7 +49734,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -49764,7 +49764,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -49794,7 +49794,7 @@
               0.5650000000000001,
               1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               -0.155,
               0.2
@@ -49914,7 +49914,7 @@
               -0.1,
               0.1
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49944,7 +49944,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -49974,7 +49974,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50304,7 +50304,7 @@
               0.1,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50724,7 +50724,7 @@
               0.1,
               0.3
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -50754,7 +50754,7 @@
               0.3,
               0.5650000000000001
             ],
-            "offset": 0,
+            "offset": 0.001,
             "temperature": [
               0.2,
               0.55
@@ -51415,6 +51415,114 @@
             "temperature": [
               0.55,
               1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:haze_mountain",
+          "parameters": {
+            "continentalness": [
+              0.3,
+              0.52
+            ],
+            "depth": 0.0,
+            "erosion": [
+              0.15,
+              0.3
+            ],
+            "humidity": [
+              0.1,
+              0.88
+            ],
+            "offset": 0.0,
+            "temperature": [
+              -0.155,
+              0.42
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:granite_cliffs",
+          "parameters": {
+            "continentalness": [
+              -0.1,
+              0.1
+            ],
+            "depth": 0.0,
+            "erosion": [
+              -1.0,
+              -0.2
+            ],
+            "humidity": [
+              0.09,
+              0.88
+            ],
+            "offset": 0.0,
+            "temperature": [
+              0.0,
+              0.42
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "biome": "guworld:yosemite_cliffs",
+          "parameters": {
+            "continentalness": [
+              0.03,
+              0.4
+            ],
+            "depth": 0.0,
+            "erosion": [
+              0.0,
+              0.3
+            ],
+            "humidity": [
+              0.09,
+              0.5
+            ],
+            "offset": 0.0,
+            "temperature": [
+              -0.45,
+              0.2
+            ],
+            "weirdness": [
+              -1.0,
+              -0.2
+            ]
+          }
+        },
+        {
+          "biome": "guworld:orchid_swamp",
+          "parameters": {
+            "continentalness": [
+              -0.1,
+              0.03
+            ],
+            "depth": 0.0,
+            "erosion": [
+              0.0,
+              0.3
+            ],
+            "humidity": [
+              0.5,
+              0.88
+            ],
+            "offset": 0.0,
+            "temperature": [
+              -0.45,
+              0.2
             ],
             "weirdness": [
               -1.0,
