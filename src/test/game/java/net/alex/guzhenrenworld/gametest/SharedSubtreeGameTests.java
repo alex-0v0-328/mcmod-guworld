@@ -1,7 +1,9 @@
 package net.alex.guzhenrenworld.gametest;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.terrain.Regions;
@@ -37,6 +39,8 @@ import org.jetbrains.annotations.NotNull;
  * <ul>
  *   <li>来由：{@code NoiseChunk} 对已映射的路由再 {@code mapAll} 一遍并按相等去重；原版 {@code Clamp} 等节点每次都新建，
  *       包装若只按身份认「子树没变」，第二遍会拿到新身份，最终密度的插值器建两份，第一份没人读却每个切片照填。</li>
+ *   <li>群系阶段 {@code cachedClimateSampler} 对六个气候参数各用一个新访问者再映射一遍：列缓存（{@code flat_cache}、
+ *       {@code cache_2d}）个数也须与剥掉包装的同结构路由相同。</li>
  * </ul>
  */
 
@@ -54,18 +58,36 @@ public final class SharedSubtreeGameTests {
         NoiseGeneratorSettings terrain = registries.registryOrThrow(Registries.NOISE_SETTINGS)
                 .getOrThrow(GuWorld.key(Registries.NOISE_SETTINGS, "terrain"));
         NoiseGeneratorSettings wired = Regions.getWired(terrain, Regions.CENTRAL);
-        NoiseGeneratorSettings plain = withRouter(wired, wired.noiseRouter().mapAll(new DensityFunction.Visitor() {
+        NoiseGeneratorSettings plain = strip(wired);
+        int shared = countInterpolators(helper, wired);
+        int stripped = countInterpolators(helper, plain);
+        helper.assertTrue(shared == stripped, "a noise chunk builds " + shared + " interpolators with shared subtrees "
+                + "and " + stripped + " without them");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty9x9x9")
+    public static void climateSamplerAddsNoDuplicateCaches(GameTestHelper helper) {
+        RegistryAccess registries = helper.getLevel().registryAccess();
+        NoiseGeneratorSettings terrain = registries.registryOrThrow(Registries.NOISE_SETTINGS)
+                .getOrThrow(GuWorld.key(Registries.NOISE_SETTINGS, "terrain"));
+        NoiseGeneratorSettings wired = Regions.getWired(terrain, Regions.CENTRAL);
+        NoiseGeneratorSettings plain = strip(wired);
+        int shared = countCaches(helper, wired);
+        int stripped = countCaches(helper, plain);
+        helper.assertTrue(shared == stripped, "a noise chunk and its climate sampler hold " + shared
+                + " column caches with shared subtrees and " + stripped + " without them");
+        helper.succeed();
+    }
+
+    private static NoiseGeneratorSettings strip(NoiseGeneratorSettings settings) {
+        return withRouter(settings, settings.noiseRouter().mapAll(new DensityFunction.Visitor() {
 
             @Override
             public @NotNull DensityFunction apply(@NotNull DensityFunction function) {
                 return function instanceof SharedSubtree shared ? shared.argument() : function;
             }
         }));
-        int shared = countInterpolators(helper, wired);
-        int stripped = countInterpolators(helper, plain);
-        helper.assertTrue(shared == stripped, "a noise chunk builds " + shared + " interpolators with shared subtrees "
-                + "and " + stripped + " without them");
-        helper.succeed();
     }
 
     @SuppressWarnings("deprecation")
@@ -77,16 +99,38 @@ public final class SharedSubtreeGameTests {
                 settings.useLegacyRandomSource());
     }
 
-    private static int countInterpolators(GameTestHelper helper, NoiseGeneratorSettings settings) {
+    private static int countCaches(GameTestHelper helper, NoiseGeneratorSettings settings) {
         RandomState random = RandomState.create(settings,
                 helper.getLevel().registryAccess().lookupOrThrow(Registries.NOISE), SEED);
+        NoiseChunk noise = createNoiseChunk(helper, settings, random);
+        try {
+            Method sampler = NoiseChunk.class.getDeclaredMethod("cachedClimateSampler", NoiseRouter.class, List.class);
+            sampler.setAccessible(true);
+            sampler.invoke(noise, random.router(), List.of());
+            Field field = NoiseChunk.class.getDeclaredField("wrapped");
+            field.setAccessible(true);
+            return (int) ((Map<?, ?>) field.get(noise)).values().stream().map(value -> value.getClass().getSimpleName())
+                    .filter(name -> name.equals("FlatCache") || name.equals("Cache2D")).count();
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException("cannot read the caches of a noise chunk", exception);
+        }
+    }
+
+    private static NoiseChunk createNoiseChunk(GameTestHelper helper, NoiseGeneratorSettings settings,
+            RandomState random) {
         Registry<Biome> biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
         ProtoChunk chunk = new ProtoChunk(new ChunkPos(0, 0), UpgradeData.EMPTY,
                 LevelHeightAccessor.create(settings.noiseSettings().minY(), settings.noiseSettings().height()), biomes,
                 null);
         Aquifer.FluidStatus water = new Aquifer.FluidStatus(settings.seaLevel(), Blocks.WATER.defaultBlockState());
-        NoiseChunk noise = NoiseChunk.forChunk(chunk, random, Beardifier.forStructuresInChunk(EMPTY, chunk.getPos()),
+        return NoiseChunk.forChunk(chunk, random, Beardifier.forStructuresInChunk(EMPTY, chunk.getPos()),
                 settings, (x, y, z) -> water, Blender.empty());
+    }
+
+    private static int countInterpolators(GameTestHelper helper, NoiseGeneratorSettings settings) {
+        RandomState random = RandomState.create(settings,
+                helper.getLevel().registryAccess().lookupOrThrow(Registries.NOISE), SEED);
+        NoiseChunk noise = createNoiseChunk(helper, settings, random);
         try {
             Field field = NoiseChunk.class.getDeclaredField("interpolators");
             field.setAccessible(true);

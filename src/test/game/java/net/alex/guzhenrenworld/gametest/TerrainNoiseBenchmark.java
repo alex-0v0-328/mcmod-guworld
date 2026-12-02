@@ -49,7 +49,8 @@ import org.slf4j.Logger;
  * <ul>
  *   <li>开关：JVM 参数 {@code -Dguworld.noiseBenchmark=true}；不设则不生成测试。</li>
  *   <li>测法：种子 12345，8×8 共 64 区块（间隔 64 区块），只调 {@code fillFromNoise}（无混合、无结构）；每种配置预热 2 轮、
- *       计时 3 轮，在 {@code check.log} 记每轮 ms/区块、最快一轮、{@code NoiseChunk.forChunk} 单独构建的 ms/区块、
+ *       计时 3 轮，在 {@code check.log} 记每轮 ms/区块、最快一轮、{@code NoiseChunk.forChunk} 单独构建的 ms/区块、群系阶段
+ *       （{@code createBiomes}，含建 {@code NoiseChunk} 与缓存气候取样器）ms/区块、
  *       气候取样器单点 µs（{@code /locate biome} 与群系源走它，2 万点）、{@code getBaseHeight} 单列 ms（64 列）与
  *       {@code WORLD_SURFACE_WG} 指纹（三轮指纹不一致才败）。</li>
  *   <li>配置：{@code vanilla}（原版 {@code minecraft:overworld} 噪声设置），再按 {@code terrain.Regions#ALL} 逐个维度
@@ -113,15 +114,30 @@ public final class TerrainNoiseBenchmark {
         }
         double build = build(random, biomes, settings);
         double climate = sampleClimate(random);
+        double biomeStage = createBiomes(generator, random, biomes, settings);
         double height = sampleHeight(generator, random, settings);
         LOGGER.info("terrain noise fill {}: {} chunks, ms per chunk {}, best {}, noise chunk build {} ms, "
-                        + "climate sample {} µs, base height {} ms, fingerprint {}", name, GRID * GRID,
+                        + "biomes {} ms, climate sample {} µs, base height {} ms, fingerprint {}", name, GRID * GRID,
                 Arrays.stream(millis).mapToObj("%.1f"::formatted).toList(),
                 "%.1f".formatted(Arrays.stream(millis).min().orElseThrow()), "%.2f".formatted(build),
-                "%.1f".formatted(climate), "%.2f".formatted(height), Long.toHexString(fingerprints[0]));
+                "%.2f".formatted(biomeStage), "%.1f".formatted(climate), "%.2f".formatted(height), Long.toHexString(fingerprints[0]));
         return Arrays.stream(fingerprints).allMatch(value -> value == fingerprints[0]);
     }
 
+
+    private static double createBiomes(NoiseBasedChunkGenerator generator, RandomState random,
+            Registry<Biome> biomes, NoiseGeneratorSettings settings) {
+        long elapsed = 0;
+        for (int round = 0; round < WARMUP_ROUNDS + ROUNDS; round++) {
+            for (int i = 0; i < GRID * GRID; i++) {
+                ProtoChunk chunk = createChunk(i, biomes, settings);
+                long started = System.nanoTime();
+                generator.createBiomes(random, Blender.empty(), EMPTY, chunk).join();
+                if (round >= WARMUP_ROUNDS) elapsed += System.nanoTime() - started;
+            }
+        }
+        return elapsed / 1e6 / (ROUNDS * GRID * GRID);
+    }
 
     private static double sampleClimate(RandomState random) {
         Climate.Sampler sampler = random.sampler();
