@@ -16,23 +16,18 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 /**
- * 六个地表维度的地形取值总表（中州、四域、狐仙福地）与接线入口：每域一段，旋钮在前、群系名单在后，增删群系改一行即可。
+ * 六个地表维度的地形取值总表（中州、四域、狐仙福地）与接线入口：每域一段，名单逐行一个群系 ID，增删群系改一行即可。
  * <ul>
- *   <li>名单逐行一个群系 ID（{@code guworld:} 是移植的 Terralith 群系与自制群系，{@code minecraft:} 是原版）；可选的 ID
- *       见 {@code src/ported/resources/data/guworld/worldgen/biome/} 与 {@code src/ported/biome_names.json}。名单只管
- *       四域与福地；中州照用整张 Terralith 表、只调旋钮（主世界没有边界，不能渐变）。</li>
- *   <li>五域的方向性（Alex 定：中州内陆平原，南疆山川连绵大江大河，东海越东海越多陆地越为岛，北原越北山越连绵越有雪，
- *       西漠越西越高越东沙漠越多）靠 {@link Region#withRamp} 的渐变加噪声倍率：倍率调小，该噪声的随机起伏让位给渐变
- *       （x 西 → 东，z 北 → 南）。</li>
+ *   <li>名单只管四域与福地：{@code guworld:} 是移植的 Terralith 群系与自制群系，{@code minecraft:} 是原版；可选的 ID 见
+ *       {@code src/ported/resources/data/guworld/worldgen/biome/} 与 {@code src/ported/biome_names.json}。</li>
  *   <li>{@link #createRandomState} 由 {@code mixin.ChunkMapMixin} 在原版建维度区块管理器时调用：先用
- *       {@link TerrainFunctions.Wiring} 把噪声路由里的旋钮换成本维度的常量（{@link #getWired}，每个维度一份新的噪声设置，
- *       六个维度共用的那份不动），再以世界种子异或 {@link Region#salt} 建 {@code RandomState}；结构放置仍用原世界种子
- *       （原版另传）；Mixin 随后把气候取样器换成按点记忆的版本（{@link ColumnMemo#getSampler}）。表外的维度原样建
- *       （宝黄天、下界、末地与别的模组维度）。</li>
- *   <li>Tectonic 的两处改动：雪线上抬 {@link #SNOW_LINE_LIFT} 格（{@code mixin.BiomeMixin} 与
- *       {@code mixin.FrozenTemperatureMixin}），群系拿不到维度，所以同 Tectonic 全局生效；海底神殿下沉
- *       {@link #MONUMENT_SINK} 格只限移植地形（{@link #isPorted}：生成器的噪声设置是 {@code guworld:terrain}），
- *       由 {@code mixin.OceanMonumentMixin} 设线程局部的 {@link #SINKING}、{@code mixin.StructurePieceMixin} 读。</li>
+ *       {@link TerrainFunctions.Wiring} 把噪声路由里的旋钮换成本维度的常量（{@link #getWired}，每个维度一份新的噪声
+ *       设置，六个维度共用的那份不动），再以世界种子异或 {@link Region#salt} 建 {@code RandomState}；结构放置仍用原
+ *       世界种子（原版另传）；Mixin 随后把气候取样器换成按点记忆的版本（{@link ColumnMemo#getSampler}）。
+ *       表外的维度原样建（宝黄天、下界、末地与别的模组维度）。</li>
+ *   <li>雪线上抬 {@link #SNOW_LINE_LIFT} 由 {@code mixin.BiomeMixin} 与 {@code mixin.FrozenTemperatureMixin} 读，全局
+ *       生效；海底神殿下沉 {@link #MONUMENT_SINK} 只限移植地形（{@link #isPorted}），由
+ *       {@code mixin.OceanMonumentMixin} 设线程局部的 {@link #SINKING}、{@code mixin.StructurePieceMixin} 读。</li>
  *   <li>⚠ 维度名（{@link Region#name}）与主模组 {@code ModDimensions} 的维度键路径一致，改名两仓齐改。</li>
  * </ul>
  */

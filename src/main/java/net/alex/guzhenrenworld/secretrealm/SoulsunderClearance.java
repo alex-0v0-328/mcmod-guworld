@@ -13,16 +13,15 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * 荡魂山的净空：山心 {@link SoulsunderMountain#CLEARANCE} 格内不生成别的地表结构（村庄、前哨站、废弃传送门等）。
+ * 荡魂山的净空：山心 {@link SoulsunderMountain#CLEARANCE} 格内不生成别的地表结构。
  * <ul>
  *   <li>由 {@code ChunkGeneratorMixin} 接入原版 {@code ChunkGenerator#tryGenerateStructure}：结构起点生成后、写进区块
- *       前，若它是 {@code SURFACE_STRUCTURES} 步、不是荡魂山、地形适配不是 {@code bury}，且起点边界框（胡须结构已外扩
- *       12 格）水平上进了山心净空圆，就当作无效起点丢掉，整座结构不生成。</li>
+ *       前判定，命中就当作无效起点丢掉，整座结构不生成；判定用的起点边界框已含胡须结构外扩的 12 格。</li>
  *   <li>⚠ 原版要塞也在 {@code SURFACE_STRUCTURES} 步（默认步），只靠 {@code bury} 埋进地下；按步拦会连要塞一起拦掉，所
  *       以埋地结构放行。</li>
  *   <li>山心从结构状态还原（{@link GentleSitePlacement#find}，与 {@link SoulsunderMountainStructure} 同约定，放置区块
- *       中心），只依赖世界种子与生成器，与区块生成顺序无关；不是福地生成器建的结构状态或该维度没有荡魂山结构集时，不拦。
- *       </li>
+ *       中心），只依赖世界种子与生成器，与区块生成顺序无关；不是福地生成器建的结构状态或该维度没有荡魂山结构集时
+ *       不拦。</li>
  *   <li>不用结构集的 {@code exclusion_zone}：它挂在被排斥的一方，要改写原版与其他模组的结构集，且每个放置只能排斥一个结
  *       构集（前哨站已占用，排斥村庄）。</li>
  *   <li>不影响要塞（埋地，且同心环已错开）与地下结构（矿井、古城、试炼密室、埋藏的宝藏、古迹废墟），它们照常可在山下生

@@ -2,7 +2,6 @@ package net.alex.guzhenrenworld.terrain;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
 import java.util.Set;
@@ -20,24 +19,21 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * 移植地形用到的自定义密度函数类型及其注册：旋钮三种、倒数与共享包装（{@link SharedSubtree}）。
+ * 移植地形用到的自定义密度函数类型及其注册：旋钮三种、渐变、倒数与共享包装（{@link SharedSubtree}）。
  * <ul>
  *   <li>旋钮取代 Tectonic 的配置函数（{@code tectonic:config_constant}、{@code config_noise}、{@code config_clamp}，
- *       移植脚本 {@code tools/port_terrain.py} 改名）：Tectonic 在解码时读全局配置，六个维度共用一份数据就只能有一套值；
- *       这里保留键，建维度的 {@code RandomState} 前由 {@link Regions#getWired} 用 {@link Wiring} 走一遍路由，按该维度的
- *       {@link Region} 换成常量。</li>
- *   <li>{@link Knob}（{@code guworld:knob}）换成常量；{@link KnobNoise}（{@code guworld:knob_noise}）换成原版
- *       {@code shifted_noise} 乘倍率加偏移；{@link KnobClamp}（{@code guworld:knob_clamp}）先换上下限再夹成原版
- *       {@code clamp}。别的访问者（没经 {@link Wiring}）取 Tectonic 默认值，同 Tectonic 本身。</li>
- *   <li>{@link Wiring} 带上 {@code RandomState} 时还给噪声接上该维度的实例（{@code RiverPlacements} 在放置时取样密度函数用），
- *       不带时只换旋钮（建 {@code RandomState} 之前）。</li>
+ *       移植脚本 {@code tools/port_terrain.py} 改名），只留键；建维度的 {@code RandomState} 前由
+ *       {@link Regions#getWired} 用 {@link Wiring} 走一遍路由，按该维度的 {@link Region} 换掉：{@link Knob} 换成常量，
+ *       {@link KnobNoise} 换成原版 {@code shifted_noise} 乘倍率加偏移，{@link KnobClamp} 夹成原版 {@code clamp}；别的
+ *       访问者（没经 {@link Wiring}）取 Tectonic 默认值，同 Tectonic 本身。</li>
+ *   <li>{@link Wiring} 带上 {@code RandomState} 时还给噪声接上该维度的实例（{@code RiverPlacements} 在放置时取样密度
+ *       函数用），不带时只换旋钮（建 {@code RandomState} 之前）。</li>
  *   <li>{@link Wiring} 顺带剥掉具名引用（{@code HolderHolder}，只转交；JFR 里自耗约 6%），并把取值区间收成一点的
- *       二元运算折成常数：开关旋钮为 0 时（如 {@code lava_tunnels}）整条
- *       {@code mul(开关, 分支)} 变常数，分支不再算；原版不折乘 0。只折二元运算，不碰标记（{@code beardifier} 的区间
- *       也是一点，折掉就没了结构地基）。</li>
- *   <li>{@link Ramp}（{@code guworld:ramp}）：沿 x 或 z 在疆域两端之间线性渐变的值；域里某个旋钮（或噪声偏移）设了渐变
- *       （{@code Region#ramps}）时接线换上它而不是常量，数据文件里不出现。</li>
- *   <li>{@link Invert}（{@code guworld:invert}）取倒数，照 Tectonic {@code tectonic:invert}，只用在洞穴深度截断。</li>
+ *       二元运算折成常数：开关旋钮为 0 时（如 {@code lava_tunnels}）整条 {@code mul(开关, 分支)} 变常数，分支不再算；
+ *       原版不折乘 0。只折二元运算，不碰标记（{@code beardifier} 的区间也是一点，折掉就没了结构地基）。</li>
+ *   <li>{@link Ramp}（{@code guworld:ramp}）只由接线换上（域里设了渐变的旋钮或噪声偏移，{@code Region#ramps}），数据
+ *       文件里不出现。</li>
+ *   <li>{@link Invert}（{@code guworld:invert}）照 Tectonic {@code tectonic:invert} 取倒数，只用在洞穴深度截断。</li>
  *   <li>⚠ 解码时的取值范围按默认值算；样条与二元运算在 {@code mapAll} 里按换上的常量重算，原版 {@code clamp} 的上下限是
  *       字段，所以 {@link KnobClamp} 必须先换上下限再建 {@code clamp}。</li>
  * </ul>

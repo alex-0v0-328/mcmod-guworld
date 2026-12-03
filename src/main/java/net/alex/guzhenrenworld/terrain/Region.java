@@ -11,28 +11,26 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 /**
- * 一个地表维度的地形取值：移植地形（Tectonic + Terralith，一份数据六个维度共用）在本维度里的旋钮、种子盐、群系名单与疆域。
+ * 一个地表维度的地形取值：移植地形（Tectonic + Terralith，一份数据六维共用）在本维度里的旋钮、种子盐、群系名单与疆域。
  * <ul>
- *   <li>旋钮（{@link #knobs}）：Tectonic 配置项，键同 Tectonic 3.0.28 {@code ConfigState.getValue}，移植数据里每个键只在
- *       一个 {@code guworld:__constants/*} 函数里出现（{@link TerrainFunctions.Knob}）；没写的键取 {@link #DEFAULTS}。</li>
- *   <li>噪声旋钮（{@link #noises}）：Tectonic {@code getNoiseState} 的 6 个噪声（大陆、岛屿、侵蚀、山脊、温度、湿度）的缩放、
- *       倍率与偏移（{@link TerrainFunctions.KnobNoise}）；没写的取 {@link #NOISE_DEFAULTS}。温度、湿度的偏移把整域的气候往
- *       一头推，群系表随之偏向热、冷、干、湿。</li>
- *   <li>渐变（{@link #ramps}）：键是旋钮键或噪声键，该旋钮的值（噪声则是偏移）不取常量，改为沿 x 或 z 从疆域一端的
- *       {@code from} 线性变到另一端的 {@code to}（x 轴西 → 东，z 轴北 → 南；疆域外夹在两端值），由
- *       {@link TerrainFunctions.Ramp} 算；一个域的方向性（东海越东海越多、北原越北越冷）靠它，只有带边界的域能用；
- *       {@code min_y}、{@code max_y} 不能渐变（它们是 {@link TerrainFunctions.KnobClamp} 的上下限，接线时折成常数）。</li>
+ *   <li>旋钮（{@link #knobs}）：Tectonic 配置项，键同 Tectonic 3.0.28 {@code ConfigState.getValue}，移植数据里每个
+ *       键只在一个 {@code guworld:__constants/*} 函数里出现（{@link TerrainFunctions.Knob}）；没写的键取
+ *       {@link #DEFAULTS}，照抄该版默认配置的实际取值（{@code getValue} 漏掉的 {@code spaghetti_enabled}
+ *       实际为 0）。</li>
+ *   <li>噪声旋钮（{@link #noises}）：Tectonic {@code getNoiseState} 的 6 个噪声（大陆、岛屿、侵蚀、山脊、温度、湿度）
+ *       的缩放、倍率与偏移（{@link TerrainFunctions.KnobNoise}）；没写的取 {@link #NOISE_DEFAULTS}。</li>
+ *   <li>渐变（{@link #ramps}）：键是旋钮键或噪声键，该值（噪声则是偏移）沿 x（西 → 东）或 z（北 → 南）从疆域一端
+ *       的 {@code from} 线性变到另一端的 {@code to}，疆域外夹在两端值（{@link TerrainFunctions.Ramp}）；只有带边界
+ *       的域能用，{@code min_y}、{@code max_y} 不能渐变（它们是 {@link TerrainFunctions.KnobClamp} 的上下限，接线时
+ *       折成常数）。</li>
  *   <li>{@link #title} 是维度的简体中文显示名，繁体由语言表生成器转换。</li>
- *   <li>种子盐（{@link #salt}）与世界种子异或后建本维度的 {@code RandomState}：同一世界种子下各域的噪声互不相同；由
- *       {@link #name} 定出（{@link #getSalt}），中州为 0。</li>
- *   <li>群系名单（{@link #roster}）：本维度生成的全部群系 ID；空表示照用整张 Terralith 表（中州）。名单外的表项由数据生成按
- *       洞穴、海、河、陆地四类换成同类名单内气候最近的群系（{@code datagen.RegionDimensions}）；{@link #fill} 非空时名单
- *       外的陆地只换成其中的群系（福地：名单外群系一律不添林子，Alex 定）。</li>
+ *   <li>种子盐（{@link #salt}）与世界种子异或后建本维度的 {@code RandomState}，由 {@link #name} 定出
+ *       （{@link #getSalt}），中州为 0。</li>
+ *   <li>群系名单（{@link #roster}）为空表示照用整张 Terralith 表（中州）；名单外表项的替换在
+ *       {@code datagen.RegionDimensions}，{@link #fill} 非空时名单外的陆地只换成其中的群系。</li>
  *   <li>疆域（{@link #halfSizeChunks}，0 为无界）与结构集白名单（{@link #structureSets}）写进本维度的生成器
  *       （{@code dimension.RegionGenerator}）；世界边界边长 {@link #borderSize}（0 为不设）由
  *       {@code dimension.RegionBorders} 施加。</li>
- *   <li>默认值照抄 Tectonic 3.0.28 默认配置的实际取值：{@code spaghetti_enabled} 在其 {@code getValue} 里漏了，实际为 0
- *       （意面洞关），这里照旧。</li>
  * </ul>
  */
 
