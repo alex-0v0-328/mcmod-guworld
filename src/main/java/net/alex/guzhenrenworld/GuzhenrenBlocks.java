@@ -24,6 +24,8 @@ public final class GuzhenrenBlocks {
             ResourceLocation.fromNamespaceAndPath("guzhenren", "spirit_spring"));
     public static final DeferredHolder<Block, Block> INTIMATE_GRASS = DeferredHolder.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("guzhenren", "intimate_grass"));
+    public static final DeferredHolder<Block, Block> BLUE_DEGREE_GRASS = DeferredHolder.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("guzhenren", "blue_degree_grass"));
     public static final DeferredHolder<Block, Block> SOULSUNDER_STONE = DeferredHolder.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("guzhenren", "soulsunder_stone"));
 

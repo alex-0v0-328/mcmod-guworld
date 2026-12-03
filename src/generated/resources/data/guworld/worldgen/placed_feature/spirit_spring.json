@@ -2,11 +2,25 @@
   "feature": "guworld:spirit_spring",
   "placement": [
     {
+      "type": "guworld:in_dimension",
+      "dimensions": [
+        "minecraft:overworld",
+        "guworld:southern_border",
+        "guworld:western_desert",
+        "guworld:eastern_sea",
+        "guworld:northern_plains"
+      ]
+    },
+    {
       "type": "minecraft:rarity_filter",
-      "chance": 300
+      "chance": 8
     },
     {
       "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
     },
     {
       "type": "minecraft:biome"

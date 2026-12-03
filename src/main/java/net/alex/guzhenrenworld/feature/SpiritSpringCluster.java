@@ -16,6 +16,8 @@ import org.jetbrains.annotations.Nullable;
  *   <li>由 {@link SpiritSpring} 定义配置与放置规则、{@link SpiritSpringRegistration} 注册地物实例；放置时调用
  *       {@link SpiritSpringGround#findSurfaceGround} 校验地面平整度，并通过 {@link SpiritSpringBasin#placeStructure} 构
  *       筑石盆。</li>
+ *   <li>先查格子账（{@link SpringCells}）：原点所在的格子已由别的区块出过泉就不放；找到锚点后记账，记不上（同格别的
+ *       区块抢先）也不放；原点区块自己重新生成时照放。</li>
  *   <li>首个锚点泉眼（{@link #findAnchorSpot}）优先检验地物原点列，未通过时在半径范围内随机尝试至多
  *       {@link #ANCHOR_SPOT_ATTEMPTS} 列，既提高自然生成命中率，也保证执行 {@code /place feature} 时能在附近找到合格地
  *       面。</li>
@@ -37,11 +39,16 @@ public class SpiritSpringCluster extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
+        return place(context.level(), context.origin(), context.random(),
+                SpringCells.of(context.level().getLevel()));
+    }
+
+    static boolean place(WorldGenLevel level, BlockPos origin, RandomSource random, SpringCells cells) {
+        long cell = SpringCells.getCell(origin);
+        long chunk = SpringCells.getChunk(origin);
+        if (cells.isTaken(cell, chunk)) return false;
         BlockPos anchor = findAnchorSpot(level, origin, random);
-        if (anchor == null) return false;
+        if (anchor == null || !cells.take(cell, chunk)) return false;
         int clusterSize = getClusterSize(random.nextInt(CLUSTER_ROLL_BOUND));
         SpiritSpringBasin.placeStructure(level, anchor);
         List<BlockPos> placed = new ArrayList<>();

@@ -2,17 +2,25 @@ package net.alex.guzhenrenworld.feature;
 
 import java.util.Arrays;
 import net.alex.guzhenrenworld.GuWorld;
+import net.alex.guzhenrenworld.GuzhenrenBlocks;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * 元泉[Spirit Spring]无需世界的数值检查。
+ * 元泉[Spirit Spring]的数值检查与格子账检查。
  * <ul>
  *   <li>{@link #basinLayersResolve}：两层石盆图层均 7×7，非保留符号皆解析为方块状态。</li>
  *   <li>{@link #clusterSizeFollowsWeights}：[0,100) 掷值按累积权重 50/20/15/10/5 定泉群大小。</li>
  *   <li>{@link #acceptedOffsetsKeepBasinsApart}：间距接受的成员偏移不让两石盆共用非保留格。</li>
+ *   <li>{@link #cellHoldsOneClusterAndItsChunkRegrows}：格子账（{@link SpringCells}）记着别的区块时地物不放、场地不动；
+ *       空账时放并记账；同一区块在重铺的平地上再放一次仍然放（崩溃后重新生成），换成邻区块就不放。用现建的账，不碰
+ *       世界存档里的那份。</li>
  *   <li>跑在本就加载注册表的 GameTest 服务端，免 JUnit 层为几毫秒检查再启动模组；放 {@code feature} 包读包私有表。</li>
  * </ul>
  */
@@ -20,6 +28,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(GuWorld.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class SpiritSpringGameTests {
+
+    private static final BlockPos SITE = new BlockPos(8, 1, 8);
+    private static final int FLOOR_RADIUS = 7;
+    private static final int CLEAR_HEIGHT = 6;
+    private static final int CHUNK = 16;
+    private static final long SEED = 20261203L;
 
     private SpiritSpringGameTests() {}
 
@@ -70,6 +84,48 @@ public final class SpiritSpringGameTests {
         }
         helper.assertTrue(accepted > 0, "the spacing accepts no member offset");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty17x9x17", skyAccess = true)
+    public static void cellHoldsOneClusterAndItsChunkRegrows(GameTestHelper helper) {
+        layFloor(helper);
+        ServerLevel level = helper.getLevel();
+        BlockPos origin = helper.absolutePos(SITE.above());
+        long cell = SpringCells.getCell(origin);
+        BlockPos beside = origin.offset(SpringCells.getCell(origin.offset(CHUNK, 0, 0)) == cell ? CHUNK : -CHUNK, 0, 0);
+        long neighbour = SpringCells.getChunk(beside);
+        SpringCells taken = new SpringCells();
+        taken.take(cell, neighbour);
+
+        helper.assertFalse(SpiritSpringCluster.place(level, origin, RandomSource.create(SEED), taken),
+                "a cell another chunk took grows a cluster");
+        helper.assertBlockPresent(Blocks.STONE, SITE);
+        helper.assertBlockPresent(Blocks.AIR, SITE.above());
+
+        SpringCells cells = new SpringCells();
+        helper.assertTrue(SpiritSpringCluster.place(level, origin, RandomSource.create(SEED), cells),
+                "a free cell grows no cluster on dry level ground");
+        helper.assertBlockPresent(GuzhenrenBlocks.SPIRIT_SPRING.get(), SITE.above());
+        helper.assertTrue(cells.isTaken(cell, neighbour), "a placed cluster leaves its cell open");
+
+        layFloor(helper);
+        helper.assertTrue(SpiritSpringCluster.place(level, origin, RandomSource.create(SEED), cells),
+                "the chunk that owns the cell cannot grow its cluster again");
+        layFloor(helper);
+        helper.assertFalse(SpiritSpringCluster.place(level, beside, RandomSource.create(SEED), cells),
+                "the neighbouring chunk grows a second cluster in the cell");
+        helper.succeed();
+    }
+
+    private static void layFloor(GameTestHelper helper) {
+        for (int offsetX = -FLOOR_RADIUS; offsetX <= FLOOR_RADIUS; offsetX++) {
+            for (int offsetZ = -FLOOR_RADIUS; offsetZ <= FLOOR_RADIUS; offsetZ++) {
+                helper.setBlock(SITE.offset(offsetX, 0, offsetZ), Blocks.STONE);
+                for (int offsetY = 1; offsetY <= CLEAR_HEIGHT; offsetY++) {
+                    helper.setBlock(SITE.offset(offsetX, offsetY, offsetZ), Blocks.AIR);
+                }
+            }
+        }
     }
 
     private static boolean hasSharedBasinCell(int offsetX, int offsetZ) {

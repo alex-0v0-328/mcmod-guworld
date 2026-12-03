@@ -1,6 +1,7 @@
 package net.alex.guzhenrenworld.gametest;
 
 import java.util.List;
+import java.util.stream.IntStream;
 import net.alex.guzhenrenworld.GuWorld;
 import net.alex.guzhenrenworld.GuzhenrenBlocks;
 import net.alex.guzhenrenworld.feature.SpiritSpringBasin;
@@ -17,7 +18,10 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -25,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * 元泉[Spirit Spring]世界生成运行时检查。{@link SpiritSpringBasin#placeStructure} 铺方解石池底与中心柱、清空一圈、放主
  * 模组元泉液体源，保留格不动；{@link SpiritSpringGround#findSurfaceGround} 接受干燥平地，拒绝与地面齐平的水、冰封水坑与
  * 石盆碰到的荡魂山石，15×15 内地面起伏 3 格接受、4 格拒绝；群系修改器把已放置地物挂到陆地群系
- * {@code TOP_LAYER_MODIFICATION} 步，不挂海洋。选址测试在 17×17 模板正中露天铺 15×15 石地板：平整检查读此范围高度图，模
+ * {@code TOP_LAYER_MODIFICATION} 步，不挂海洋，且先落到地表再查群系（地下是洞穴群系）。选址测试在 17×17 模板正中露天铺 15×15 石地板：平整检查读此范围高度图，模
  * 板更小则四周屏障墙会被当成地面。
  */
 
@@ -106,6 +110,12 @@ public final class WorldGameTests {
 
         helper.assertTrue(hasSpring(biomes.getHolderOrThrow(Biomes.PLAINS)), "plains lack the spring");
         helper.assertFalse(hasSpring(biomes.getHolderOrThrow(Biomes.OCEAN)), "the ocean carries the spring");
+        List<PlacementModifier> placement = helper.getLevel().registryAccess()
+                .registryOrThrow(Registries.PLACED_FEATURE).getOrThrow(SPIRIT_SPRING).placement();
+        int surface = IntStream.range(0, placement.size())
+                .filter(i -> placement.get(i) instanceof HeightmapPlacement).findFirst().orElse(placement.size());
+        helper.assertTrue(surface < placement.indexOf(BiomeFilter.biome()),
+                "the spring asks for its biome at the chunk floor, where the ported terrain has cave biomes");
         helper.succeed();
     }
 

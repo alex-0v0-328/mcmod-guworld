@@ -2,6 +2,17 @@
   "feature": "guworld:intimate_grass",
   "placement": [
     {
+      "type": "guworld:in_dimension",
+      "dimensions": [
+        "minecraft:overworld",
+        "guworld:southern_border",
+        "guworld:western_desert",
+        "guworld:eastern_sea",
+        "guworld:northern_plains",
+        "guworld:blissful_land_fox_immortal"
+      ]
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 120
     },

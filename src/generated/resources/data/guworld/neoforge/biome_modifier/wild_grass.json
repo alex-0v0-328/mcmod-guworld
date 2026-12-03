@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#guworld:wild_grass_generates",
+  "features": [
+    "guworld:intimate_grass",
+    "guworld:blue_degree_grass",
+    "guworld:blue_degree_grass_blissful_land"
+  ],
+  "step": "vegetal_decoration"
+}

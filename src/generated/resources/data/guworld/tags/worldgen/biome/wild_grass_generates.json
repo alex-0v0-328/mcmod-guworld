@@ -39,22 +39,6 @@
     "minecraft:snowy_beach",
     "minecraft:stony_shore",
     "minecraft:mushroom_fields",
-    "guworld:alpine_highlands",
-    "guworld:bamboo_sea",
-    "guworld:cloud_forest",
-    "guworld:emerald_peaks",
-    "guworld:forested_highlands",
-    "guworld:granite_cliffs",
-    "guworld:haze_mountain",
-    "guworld:highlands",
-    "guworld:jungle_mountains",
-    "guworld:orchid_swamp",
-    "guworld:painted_mountains",
-    "guworld:rocky_mountains",
-    "guworld:sakura_grove",
-    "guworld:stony_spires",
-    "guworld:tropical_jungle",
-    "guworld:yellowstone",
-    "guworld:yosemite_cliffs"
+    "#guworld:land"
   ]
 }
