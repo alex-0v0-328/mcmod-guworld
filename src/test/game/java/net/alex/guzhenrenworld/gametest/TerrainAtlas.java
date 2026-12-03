@@ -84,6 +84,8 @@ import org.slf4j.Logger;
  *       旋钮再出图，不动代码与数据；项写作 {@code 键=值}（旋钮或噪声偏移，该键原有的渐变随之去掉）、
  *       {@code 键@x=西..东}、{@code 键@z=北..南}（渐变）、{@code 键~缩放}（噪声缩放）、{@code 键*倍率}（噪声倍率）；
  *       群系名单仍是数据包里的。</li>
+ *   <li>局部（{@code -Dguworld.atlas.zoom=<域>:<x>,<z>[,<间距>];...}，出 {@code <域>-z<序号>-atlas.png}）：以该点为中心按
+ *       间距（默认 1 格）取同样大小的一幅，看单列现象（洞口、断崖）用。</li>
  *   <li>普查（{@code <域>-census.png}）：在陆地最多、不积雪的群系优先、离原点最近的一块上
  *       （{@value #WINDOWS}×{@value #WINDOWS} 个候选）把区块生成到完整状态，按地图色画俯视图，标出野生知心草、野生蓝度草、
  *       元泉，以及每个区块按元泉找点规则（{@link SpiritSpringGround}，原点列 + 32 次重试）能否落下泉眼（最外一圈区块
@@ -100,6 +102,7 @@ public final class TerrainAtlas {
     private static final String SWITCH = "guworld.atlas";
     private static final String CENSUS = "guworld.atlas.census";
     private static final String VARIANTS = "guworld.atlas.variants";
+    private static final String ZOOMS = "guworld.atlas.zoom";
     private static final String CENSUS_OF = "guworld.atlas.censusOf";
     private static final long SEED = 12345L;
     private static final int SIDE = 256;
@@ -185,7 +188,30 @@ public final class TerrainAtlas {
             tests.add(new TestFunction("atlas", "atlas_variant_" + (i + 1), GuWorld.MOD_ID + ":empty9x9x9", 400, 0,
                     true, helper -> drawVariant(helper, spec, file)));
         }
+        String[] zooms = System.getProperty(ZOOMS, "").split(";");
+        for (int i = 0; i < zooms.length && !zooms[i].isBlank(); i++) {
+            String spec = zooms[i].trim();
+            String file = spec.substring(0, spec.indexOf(':')) + "-z" + (i + 1);
+            tests.add(new TestFunction("atlas", "atlas_zoom_" + (i + 1), GuWorld.MOD_ID + ":empty9x9x9", 400, 0,
+                    true, helper -> drawZoom(helper, spec, file)));
+        }
         return tests;
+    }
+
+    private static void drawZoom(GameTestHelper helper, String spec, String file) {
+        String name = spec.substring(0, spec.indexOf(':'));
+        Region region = Regions.ALL.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
+        int[] numbers = Arrays.stream(spec.substring(spec.indexOf(':') + 1).split(","))
+                .mapToInt(part -> Integer.parseInt(part.trim())).toArray();
+        try {
+            Path directory = Files.createDirectories(Path.of(System.getProperty(SWITCH)));
+            Grid grid = Grid.of(helper, region, region, numbers[0], numbers[1], numbers.length > 2 ? numbers[2] : 1);
+            ImageIO.write(grid.render("中心 (%d, %d)，间距 %d 格".formatted(numbers[0], numbers[1], grid.spacing())),
+                    "png", directory.resolve(file + "-atlas.png").toFile());
+        } catch (IOException exception) {
+            throw new IllegalStateException("cannot write the atlas zoom " + spec, exception);
+        }
+        helper.succeed();
     }
 
     private static void drawVariant(GameTestHelper helper, String spec, String file) {
@@ -260,6 +286,11 @@ public final class TerrainAtlas {
     private record Grid(Region region, int spacing, int[] heights, List<Holder<Biome>> biomes) {
 
         static Grid of(GameTestHelper helper, Region region, Region base) {
+            int half = region.halfSizeChunks() > 0 ? region.halfSizeChunks() * 16 : HALF;
+            return of(helper, region, base, 0, 0, half * 2 / SIDE);
+        }
+
+        static Grid of(GameTestHelper helper, Region region, Region base, int centreX, int centreZ, int spacing) {
             RegistryAccess registries = helper.getLevel().registryAccess();
             NoiseBasedChunkGenerator generator = readGenerator(helper, base);
             NoiseGeneratorSettings settings = generator.generatorSettings().value();
@@ -267,13 +298,11 @@ public final class TerrainAtlas {
                     registries.lookupOrThrow(Registries.NOISE), SEED ^ region.salt());
             NoiseSettings noise = settings.noiseSettings();
             GroundHeights ground = new GroundHeights(random.router(), noise.minY(), noise.minY() + noise.height());
-            int half = region.halfSizeChunks() > 0 ? region.halfSizeChunks() * 16 : HALF;
-            int spacing = half * 2 / SIDE;
             int[] heights = IntStream.range(0, SIDE * SIDE).parallel()
-                    .map(i -> ground.sample(getX(spacing, i), getZ(spacing, i))).toArray();
+                    .map(i -> ground.sample(centreX + getX(spacing, i), centreZ + getZ(spacing, i))).toArray();
             List<Holder<Biome>> biomes = IntStream.range(0, SIDE * SIDE).mapToObj(i -> generator.getBiomeSource()
-                    .getNoiseBiome(QuartPos.fromBlock(getX(spacing, i)), QuartPos.fromBlock(heights[i]),
-                            QuartPos.fromBlock(getZ(spacing, i)), random.sampler())).toList();
+                    .getNoiseBiome(QuartPos.fromBlock(centreX + getX(spacing, i)), QuartPos.fromBlock(heights[i]),
+                            QuartPos.fromBlock(centreZ + getZ(spacing, i)), random.sampler())).toList();
             return new Grid(region, spacing, heights, biomes);
         }
 
