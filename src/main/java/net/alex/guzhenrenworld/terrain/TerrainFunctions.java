@@ -9,6 +9,7 @@ import java.util.Set;
 import net.alex.guzhenrenworld.GuWorld;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -34,6 +35,8 @@ import org.jetbrains.annotations.Nullable;
  *       二元运算折成常数：开关旋钮为 0 时（如 {@code lava_tunnels}）整条
  *       {@code mul(开关, 分支)} 变常数，分支不再算；原版不折乘 0。只折二元运算，不碰标记（{@code beardifier} 的区间
  *       也是一点，折掉就没了结构地基）。</li>
+ *   <li>{@link Ramp}（{@code guworld:ramp}）：沿 x 或 z 在疆域两端之间线性渐变的值；域里某个旋钮（或噪声偏移）设了渐变
+ *       （{@code Region#ramps}）时接线换上它而不是常量，数据文件里不出现。</li>
  *   <li>{@link Invert}（{@code guworld:invert}）取倒数，照 Tectonic {@code tectonic:invert}，只用在洞穴深度截断。</li>
  *   <li>⚠ 解码时的取值范围按默认值算；样条与二元运算在 {@code mapAll} 里按换上的常量重算，原版 {@code clamp} 的上下限是
  *       字段，所以 {@link KnobClamp} 必须先换上下限再建 {@code clamp}。</li>
@@ -51,11 +54,19 @@ public final class TerrainFunctions {
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob_noise"), () -> KnobNoise.CODEC.codec());
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob_clamp"), () -> KnobClamp.CODEC.codec());
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("invert"), () -> Invert.CODEC.codec());
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("ramp"), () -> Ramp.CODEC.codec());
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(SharedSubtree.ID), () -> SharedSubtree.MAP_CODEC);
     }
 
     private static Region getRegion(DensityFunction.Visitor visitor) {
         return visitor instanceof Wiring wiring ? wiring.region() : null;
+    }
+
+    private static DensityFunction getValue(Region region, String key, double constant) {
+        Region.Ramp ramp = region.ramps().get(key);
+        if (ramp == null) return DensityFunctions.constant(constant);
+        if (region.borderSize() <= 0) throw new IllegalStateException(region.name() + " has a ramp but no border");
+        return new Ramp(ramp.axis() == Region.Axis.X, ramp.from(), ramp.to(), region.borderSize() / 2);
     }
 
     //region Wiring [接线]
@@ -104,7 +115,8 @@ public final class TerrainFunctions {
         @Override
         public @NotNull DensityFunction mapAll(@NotNull Visitor visitor) {
             Region region = getRegion(visitor);
-            return visitor.apply(DensityFunctions.constant(region == null ? value : region.getKnob(key)));
+            return visitor.apply(region == null ? DensityFunctions.constant(value)
+                    : getValue(region, key, region.getKnob(key)));
         }
 
         @Override
@@ -137,10 +149,14 @@ public final class TerrainFunctions {
                         DensityFunction.HOLDER_HELPER_CODEC.fieldOf("shift_z").forGetter(KnobNoise::shiftZ))
                         .apply(instance, KnobNoise::new)));
 
-        private DensityFunction expand(Region.Noise state) {
+        private DensityFunction expand(Region.Noise state, DensityFunction offset) {
             return DensityFunctions.add(DensityFunctions.mul(
                     DensityFunctions.shiftedNoise2d(shiftX, shiftZ, state.scale(), noise.noiseData()),
-                    DensityFunctions.constant(state.multiplier())), DensityFunctions.constant(state.offset()));
+                    DensityFunctions.constant(state.multiplier())), offset);
+        }
+
+        private DensityFunction expand(Region.Noise state) {
+            return expand(state, DensityFunctions.constant(state.offset()));
         }
 
         @Override
@@ -156,7 +172,9 @@ public final class TerrainFunctions {
         @Override
         public @NotNull DensityFunction mapAll(@NotNull Visitor visitor) {
             Region region = getRegion(visitor);
-            return expand(region == null ? Region.getDefaultNoise(key) : region.getNoise(key)).mapAll(visitor);
+            if (region == null) return expand(Region.getDefaultNoise(key)).mapAll(visitor);
+            Region.Noise state = region.getNoise(key);
+            return expand(state, getValue(region, key, state.offset())).mapAll(visitor);
         }
 
         @Override
@@ -211,6 +229,42 @@ public final class TerrainFunctions {
         @Override
         public double maxValue() {
             return max.maxValue();
+        }
+
+        @Override
+        public @NotNull KeyDispatchDataCodec<? extends DensityFunction> codec() {
+            return CODEC;
+        }
+    }
+
+    //endregion
+
+    //region Ramp [渐变]
+
+    public record Ramp(boolean alongX, double from, double to, double half) implements DensityFunction.SimpleFunction {
+
+        static final KeyDispatchDataCodec<Ramp> CODEC = KeyDispatchDataCodec.of(RecordCodecBuilder.mapCodec(
+                instance -> instance.group(
+                        Codec.BOOL.fieldOf("along_x").forGetter(Ramp::alongX),
+                        Codec.DOUBLE.fieldOf("from").forGetter(Ramp::from),
+                        Codec.DOUBLE.fieldOf("to").forGetter(Ramp::to),
+                        Codec.DOUBLE.fieldOf("half").forGetter(Ramp::half))
+                        .apply(instance, Ramp::new)));
+
+        @Override
+        public double compute(@NotNull FunctionContext context) {
+            int coordinate = alongX ? context.blockX() : context.blockZ();
+            return Mth.lerp(Mth.clamp((coordinate + half) / (half * 2), 0.0, 1.0), from, to);
+        }
+
+        @Override
+        public double minValue() {
+            return Math.min(from, to);
+        }
+
+        @Override
+        public double maxValue() {
+            return Math.max(from, to);
         }
 
         @Override

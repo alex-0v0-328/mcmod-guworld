@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.IntToDoubleFunction;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import net.alex.guzhenrenworld.GuWorld;
@@ -50,13 +51,16 @@ import org.slf4j.Logger;
  *       （种子 {@value #SEED}），取 {@value #SIDE}×{@value #SIDE} 列（间距 {@value #SPACING} 格，以原点为中心）的地面高度
  *       （{@link GroundHeights} 最终密度扫描）与地面那格的群系。</li>
  *   <li>断言：群系全在名单内；地面在 y {@value #MIN_Y} 以上、离顶 {@value #TOP_MARGIN} 格以下（既无虚空洞也无实心到顶的列）；海平面以上的地面不出洞穴群系，水下地面至多 {@value #MAX_DROWNED_CAVES}（Tectonic 河谷切到
- *       深度场以下时谷底取到洞穴格，上游同样如此，种子 12345 下南疆、北原各 1/576 列）；四域与福地（东海除外）陆地列
- *       （地面不低于海平面）不少于 {@value #MIN_LAND}；东海水面在 {@value #MIN_SEA}–{@value #MAX_SEA} 之间（Alex 定的目标）；
+ *       深度场以下时谷底取到洞穴格，上游同样如此，种子 12345 下南疆、东海各 1/576 列）；四域与福地（东海除外）陆地列
+ *       （地面不低于海平面）不少于 {@value #MIN_LAND}；东海水面在 {@value #MIN_SEA}–{@value #MAX_SEA} 之间（Alex 定 67% 上下）；
  *       福地取全疆域（间距随疆域放大），草原（{@code BlissfulLandSite#PRAIRIE}）不少于 {@value #MIN_PRAIRIE}（草原地貌，
  *       Alex 定）；在 {@code check.log} 记陆地占比、高度十分位与前八群系占比。</li>
  *   <li>海底神殿只在移植地形下沉（{@code mixin.OceanMonumentMixin}）：生成器认法与神殿片底高。</li>
- *   <li>每域另有一条可达性检查（{@value #REACH_SIDE}×{@value #REACH_SIDE} 列，同范围加密）：名单里的地表群系（洞穴除外）
+ *   <li>每域另有一条可达性检查（{@value #REACH_SIDE}×{@value #REACH_SIDE} 列，铺满世界边界，方向渐变两端都取得到）：名单里的地表群系（洞穴除外）
  *       每个都要在地面出现过，否则是名单死条目（群系的行与该域实际取到的气候不相交）；记各群系占比。</li>
+ *   <li>方向性（Alex 定的五域设计，{@code Region#ramps}）：{@value #SIDE}×{@value #SIDE} 列铺满世界边界，按三等分比两端——
+ *       东海东段水面不少于 {@value #MIN_EAST_SEA} 且比西段多 {@value #LEAN} 以上；北原北段比南段冷 {@value #LEAN} 以上、
+ *       地面平均高 {@value #MIN_RISE} 格以上；西漠西段比东段高 {@value #MIN_RISE} 格以上、冷 {@value #LEAN} 以上。</li>
  *   <li>各域互不相同：同一批列（间距 {@value #SPACING} 格）两两比地面高度，相同的列不得超过 {@value #MAX_SAME}。</li>
  * </ul>
  */
@@ -73,10 +77,13 @@ public final class RegionGameTests {
     private static final double MIN_LAND = 0.7;
     private static final double MAX_SAME = 0.25;
     private static final double MIN_PRAIRIE = 0.5;
-    private static final double MIN_SEA = 0.75;
-    private static final double MAX_SEA = 0.88;
+    private static final double MIN_SEA = 0.6;
+    private static final double MAX_SEA = 0.75;
     private static final double MAX_DROWNED_CAVES = 0.01;
     private static final int REACH_SIDE = 96;
+    private static final double MIN_EAST_SEA = 0.9;
+    private static final double LEAN = 0.2;
+    private static final int MIN_RISE = 10;
     private static final int MIN_Y = -64;
     private static final int TOP_Y = 320;
     private static final int TOP_MARGIN = 16;
@@ -96,6 +103,8 @@ public final class RegionGameTests {
         }
         tests.add(new TestFunction("regions", "regions_differ", GuWorld.MOD_ID + ":empty9x9x9", 2400, 0, true,
                 RegionGameTests::checkDifferent));
+        tests.add(new TestFunction("regions", "regions_lean", GuWorld.MOD_ID + ":empty9x9x9", 2400, 0, true,
+                RegionGameTests::checkLean));
         return tests;
     }
 
@@ -144,14 +153,14 @@ public final class RegionGameTests {
     }
 
     private static void checkReach(GameTestHelper helper, Region region) {
-        Sample base = Sample.of(helper, region);
-        Sample sample = Sample.of(helper, region, REACH_SIDE, base.spacing() * SIDE / REACH_SIDE);
+        Sample sample = Sample.ofBorder(helper, region, REACH_SIDE);
         Map<ResourceLocation, Integer> counts = new HashMap<>();
         sample.biomes.forEach(biome -> counts.merge(biome.unwrapKey().orElseThrow().location(), 1, Integer::sum));
         List<ResourceLocation> missing = region.roster().stream().filter(biome -> !isCave(biome))
                 .filter(biome -> !counts.containsKey(biome)).toList();
+        long surface = region.roster().stream().filter(biome -> !isCave(biome)).count();
         LOGGER.info("region {} reach: {} of {} surface biomes seen, missing {}, shares {}", region.name(),
-                region.roster().size() - missing.size(), region.roster().size(), missing,
+                surface - missing.size(), surface, missing,
                 getTop(counts, sample.heights.length, counts.size()));
         LOGGER.info("region {} climate p5/p50/p95 at the ground: {}", region.name(), sample.getClimate());
         helper.assertTrue(missing.isEmpty(), region.name() + " never grows " + missing + " on the ground");
@@ -171,6 +180,37 @@ public final class RegionGameTests {
                         + samples.get(b).region.name() + " share " + share + " of their ground heights");
             }
         }
+        helper.succeed();
+    }
+
+    private static void checkLean(GameTestHelper helper) {
+        Sample sea = Sample.ofBorder(helper, Regions.EASTERN_SEA, SIDE);
+        double westSea = 1 - sea.getMean(true, 0, height -> height >= SEA_LEVEL ? 1 : 0);
+        double eastSea = 1 - sea.getMean(true, 2, height -> height >= SEA_LEVEL ? 1 : 0);
+        Sample plains = Sample.ofBorder(helper, Regions.NORTHERN_PLAINS, SIDE);
+        double northCold = plains.getMeanTemperature(false, 0);
+        double southCold = plains.getMeanTemperature(false, 2);
+        double northHigh = plains.getMean(false, 0, height -> height);
+        double southHigh = plains.getMean(false, 2, height -> height);
+        Sample desert = Sample.ofBorder(helper, Regions.WESTERN_DESERT, SIDE);
+        double westHigh = desert.getMean(true, 0, height -> height);
+        double eastHigh = desert.getMean(true, 2, height -> height);
+        double westHot = desert.getMeanTemperature(true, 0);
+        double eastHot = desert.getMeanTemperature(true, 2);
+        LOGGER.info("regions lean: eastern sea west/east sea {}/{}, northern plains north/south temperature {}/{} "
+                        + "ground {}/{}, western desert west/east ground {}/{} temperature {}/{}",
+                "%.2f".formatted(westSea), "%.2f".formatted(eastSea), "%.2f".formatted(northCold),
+                "%.2f".formatted(southCold), "%.0f".formatted(northHigh), "%.0f".formatted(southHigh),
+                "%.0f".formatted(westHigh), "%.0f".formatted(eastHigh), "%.2f".formatted(westHot),
+                "%.2f".formatted(eastHot));
+        helper.assertTrue(eastSea >= MIN_EAST_SEA && westSea <= eastSea - LEAN,
+                "the eastern sea is " + westSea + " sea in the west and " + eastSea + " in the east");
+        helper.assertTrue(northCold <= southCold - LEAN && northHigh >= southHigh + MIN_RISE,
+                "the northern plains are " + northCold + " warm and " + northHigh + " high in the north, "
+                        + southCold + " and " + southHigh + " in the south");
+        helper.assertTrue(westHigh >= eastHigh + MIN_RISE && westHot <= eastHot - LEAN,
+                "the western desert is " + westHigh + " high and " + westHot + " warm in the west, " + eastHigh
+                        + " and " + eastHot + " in the east");
         helper.succeed();
     }
 
@@ -214,11 +254,15 @@ public final class RegionGameTests {
     }
 
     private record Sample(Region region, int side, int spacing, int[] heights, List<Holder<Biome>> biomes,
-            String climate) {
+            String climate, double[] temperatures) {
 
         static Sample of(GameTestHelper helper, Region region) {
             int spacing = region.halfSizeChunks() > 0 ? region.halfSizeChunks() * 2 * 16 / SIDE : SPACING;
             return of(helper, region, SIDE, spacing);
+        }
+
+        static Sample ofBorder(GameTestHelper helper, Region region, int side) {
+            return of(helper, region, side, region.borderSize() > 0 ? (int) region.borderSize() / side : SPACING);
         }
 
         static Sample of(GameTestHelper helper, Region region, int side, int spacing) {
@@ -236,7 +280,8 @@ public final class RegionGameTests {
             List<Climate.TargetPoint> points = IntStream.range(0, side * side).mapToObj(i -> random.sampler()
                     .sample(QuartPos.fromBlock(getX(side, spacing, i)), QuartPos.fromBlock(heights[i]),
                             QuartPos.fromBlock(getZ(side, spacing, i)))).toList();
-            return new Sample(region, side, spacing, heights, biomes, getPercentiles(points));
+            return new Sample(region, side, spacing, heights, biomes, getPercentiles(points), points.stream()
+                    .mapToDouble(point -> Climate.unquantizeCoord(point.temperature())).toArray());
         }
 
         private static String getPercentiles(List<Climate.TargetPoint> points) {
@@ -256,6 +301,16 @@ public final class RegionGameTests {
                         values[values.length / 2], values[values.length * 19 / 20])).append("; ");
             }
             return text.toString();
+        }
+
+        double getMean(boolean alongX, int third, IntToDoubleFunction value) {
+            return IntStream.range(0, heights.length).filter(i -> (alongX ? i % side : i / side) * 3 / side == third)
+                    .mapToDouble(i -> value.applyAsDouble(heights[i])).average().orElseThrow();
+        }
+
+        double getMeanTemperature(boolean alongX, int third) {
+            return IntStream.range(0, heights.length).filter(i -> (alongX ? i % side : i / side) * 3 / side == third)
+                    .mapToDouble(i -> temperatures[i]).average().orElseThrow();
         }
 
         String getClimate() {

@@ -31,8 +31,8 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
  *   <li>所有翻译键均通过 {@link #getLanguageKey} 由对应的 {@link ResourceKey} 动态派生，不使用硬编码字符串，避免资源改
  *       名后残留悬空翻译键。</li>
  *   <li>移植群系的名字取 Terralith 自带简体译名（{@code src/ported/biome_names.json}），四域名单里的由 Alex 定的名字
- *       （{@link #NAMED}，旧四域定下的）覆盖之；{@code alpine_highlands} 南疆定「高山草甸」、北原定「高寒高地」，现两域
- *       共用一个群系，暂取前者，待 Alex 定。</li>
+ *       （{@link #NAMED}，旧四域定下的）覆盖之；{@code alpine_highlands} 南疆、北原共用一个群系，都叫「高山草甸」
+ *       （Alex 定）。</li>
  *   <li>{@link #addDimensionName} 同时写出原版维度名与 Traveler's Titles 标题，{@link #addTitleColor} 按该模组约定写出
  *       不带 {@code #} 的 6 位小写十六进制颜色值；{@link #addBiomes} 按顺序写出自建群系（宝黄天、竹海）的
  *       译名，宝黄天（{@link TreasureYellowHeaven}）的唯一群系直接沿用维度名称。</li>

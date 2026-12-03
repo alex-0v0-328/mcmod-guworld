@@ -25,6 +25,8 @@ import net.minecraft.resources.ResourceLocation;
  *       自制群系的行在 {@link #EXTRA_ROWS}（扩展口：新群系 = 群系 JSON + 这里一行气候区间 + 名单一行）。带 {@code region}
  *       的行只进该域的表：名单里有几个 Terralith 群系的行落在该域取不到的气候里（侵蚀 ≥ 0.565、大陆性 ≤ −0.11 或 ≥ 0.62、
  *       西漠湿度 ≥ 0.1），永远生成不出来，各补一行挪进该域地面实际取到的范围（见 {@code RegionGameTests} 的可达性检查）。</li>
+ *   <li>同一域里两个不同群系的扩展行不得共占气候（{@link #shares}，数据生成时报错）：两行打平时多噪声取上一次查到的那行，
+ *       同一种子的结果随生成顺序变；不带 {@code region} 的扩展行只进名单里有该群系的域。</li>
  *   <li>扩展行在自己的范围内优先：表里每处气候都有行覆盖，点落在几行内时多噪声取哪行是任意的，新加的行争不过；所以本域表里
  *       与扩展行（群系在名单内）重叠的其他行 {@code offset} 记 {@value #YIELD}，重叠区内扩展行胜出，别处几乎不变。</li>
  *   <li>四类（{@link Category}）：洞穴 = 每一行深度下限都大于 {@value #CAVE_DEPTH} 的群系；海、河按 ID 名单
@@ -56,7 +58,7 @@ public final class BiomeTable {
              "continentalness": [-0.11, 0.55], "erosion": [-0.375, 0.05], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
             """
             {"region": "southern_border", "biome": "guworld:haze_mountain", "parameters": {"temperature": [-0.155, 0.42], "humidity": [0.1, 0.88],
-             "continentalness": [0.3, 0.52], "erosion": [0.15, 0.3], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+             "continentalness": [0.3, 0.52], "erosion": [0.15, 0.3], "weirdness": [-0.2, 1.0], "depth": 0.0, "offset": 0.0}}""",
             """
             {"region": "southern_border", "biome": "guworld:granite_cliffs", "parameters": {"temperature": [0.0, 0.42], "humidity": [0.09, 0.88],
              "continentalness": [-0.1, 0.1], "erosion": [-1.0, -0.2], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
@@ -67,17 +69,32 @@ public final class BiomeTable {
             {"region": "southern_border", "biome": "guworld:orchid_swamp", "parameters": {"temperature": [-0.45, 0.2], "humidity": [0.5, 0.88],
              "continentalness": [-0.1, 0.03], "erosion": [0.0, 0.3], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
             """
-            {"region": "western_desert", "biome": "guworld:red_oasis", "parameters": {"temperature": [0.55, 1.31], "humidity": [-0.35, 1.0],
-             "continentalness": [0.4, 0.52], "erosion": [-0.2225, 0.05], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            {"region": "western_desert", "biome": "guworld:red_oasis", "parameters": {"temperature": [0.2, 0.55], "humidity": [-1.0, 1.0],
+             "continentalness": [-0.2, 1.0], "erosion": [-1.0, 1.0], "weirdness": [-0.05, 0.05], "depth": 0.0, "offset": 0.0}}""",
             """
-            {"region": "western_desert", "biome": "guworld:desert_oasis", "parameters": {"temperature": [0.55, 1.31], "humidity": [-0.35, 1.0],
-             "continentalness": [-0.09, 0.03], "erosion": [0.05, 0.5], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            {"region": "western_desert", "biome": "guworld:desert_oasis", "parameters": {"temperature": [0.55, 1.31], "humidity": [-1.0, 1.0],
+             "continentalness": [-0.2, 1.0], "erosion": [-1.0, 1.0], "weirdness": [-0.05, 0.05], "depth": 0.0, "offset": 0.0}}""",
             """
             {"region": "western_desert", "biome": "guworld:desert_spires", "parameters": {"temperature": [0.55, 1.31], "humidity": [-1.0, 1.0],
-             "continentalness": [0.03, 0.3], "erosion": [0.35, 0.5], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+             "continentalness": [0.03, 0.3], "erosion": [0.35, 0.5], "weirdness": [-1.0, -0.05], "depth": 0.0, "offset": 0.0}}""",
             """
-            {"region": "western_desert", "biome": "guworld:bryce_canyon", "parameters": {"temperature": [0.55, 1.31], "humidity": [-0.6, -0.35],
-             "continentalness": [0.03, 0.52], "erosion": [-1.0, -0.45], "weirdness": [-1.0, -0.3], "depth": 0.0, "offset": 0.0}}""",
+            {"region": "western_desert", "biome": "guworld:desert_spires", "parameters": {"temperature": [0.55, 1.31], "humidity": [-1.0, 1.0],
+             "continentalness": [0.03, 0.3], "erosion": [0.35, 0.5], "weirdness": [0.05, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "western_desert", "biome": "guworld:bryce_canyon", "parameters": {"temperature": [0.55, 1.31], "humidity": [-1.0, -0.2],
+             "continentalness": [0.03, 0.52], "erosion": [-1.0, -0.45], "weirdness": [-1.0, -0.05], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "western_desert", "biome": "guworld:bryce_canyon", "parameters": {"temperature": [0.55, 1.31], "humidity": [-1.0, -0.2],
+             "continentalness": [0.03, 0.52], "erosion": [-1.0, -0.45], "weirdness": [0.05, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "southern_border", "biome": "guworld:cloud_forest", "parameters": {"temperature": [-0.45, -0.1], "humidity": [0.5, 1.0],
+             "continentalness": [0.3, 0.52], "erosion": [-0.2, 0.15], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "southern_border", "biome": "guworld:bamboo_sea", "parameters": {"temperature": [-0.05, 0.45], "humidity": [0.3, 0.56],
+             "continentalness": [0.03, 0.5], "erosion": [-0.2, 0.15], "weirdness": [-0.2, 1.0], "depth": 0.0, "offset": 0.0}}""",
+            """
+            {"region": "northern_plains", "biome": "guworld:glacial_chasm", "parameters": {"temperature": [-1.4, -1.05], "humidity": [-1.0, 1.0],
+             "continentalness": [0.03, 1.0], "erosion": [-0.42, -0.34], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""",
             """
             {"region": "northern_plains", "biome": "guworld:frozen_cliffs", "parameters": {"temperature": [-1.4, -0.45], "humidity": [-1.0, 1.0],
              "continentalness": [-0.09, 0.0], "erosion": [-1.0, -0.375], "weirdness": [-1.0, 1.0], "depth": 0.0, "offset": 0.0}}""");
@@ -149,9 +166,17 @@ public final class BiomeTable {
                 && roster.contains(getBiome(row))).toList();
         Set<String> seen = new LinkedHashSet<>();
         JsonArray mapped = new JsonArray();
+        for (int i = 0; i < claims.size(); i++) {
+            for (JsonObject other : claims.subList(i + 1, claims.size())) {
+                if (!getBiome(claims.get(i)).equals(getBiome(other)) && shares(claims.get(i), other)) {
+                    throw new IllegalStateException(region.name() + " rows of " + getBiome(claims.get(i)) + " and "
+                            + getBiome(other) + " share climate; which one grows there would depend on query order");
+                }
+            }
+        }
         for (JsonObject row : rows) {
             ResourceLocation biome = getBiome(row);
-            if (!isActive(row, region)) continue;
+            if (!isActive(row, region) || row.has(EXTRA) && !roster.contains(biome)) continue;
             ResourceLocation kept = roster.contains(biome) ? biome
                     : replacements.computeIfAbsent(biome, key -> getNearest(key, getCategory(key) == Category.LAND
                             && !region.fill().isEmpty() ? Set.copyOf(region.fill()) : roster));
@@ -177,6 +202,18 @@ public final class BiomeTable {
 
     private static boolean isActive(JsonObject row, Region region) {
         return !row.has("region") || row.get("region").getAsString().equals(region.name());
+    }
+
+    private static boolean shares(JsonObject first, JsonObject second) {
+        for (String parameter : PARAMETERS) {
+            JsonElement one = first.getAsJsonObject("parameters").get(parameter);
+            JsonElement two = second.getAsJsonObject("parameters").get(parameter);
+            double low = Math.max(getLow(one), getLow(two));
+            double high = Math.min(getHigh(one), getHigh(two));
+            boolean points = getLow(one) == getHigh(one) && getLow(two) == getHigh(two);
+            if (high < low || high == low && !points) return false;
+        }
+        return true;
     }
 
     private static boolean overlaps(JsonObject claim, JsonObject row) {

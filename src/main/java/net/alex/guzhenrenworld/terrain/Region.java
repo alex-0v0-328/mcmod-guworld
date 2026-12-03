@@ -18,6 +18,10 @@ import net.minecraft.world.level.Level;
  *   <li>噪声旋钮（{@link #noises}）：Tectonic {@code getNoiseState} 的 6 个噪声（大陆、岛屿、侵蚀、山脊、温度、湿度）的缩放、
  *       倍率与偏移（{@link TerrainFunctions.KnobNoise}）；没写的取 {@link #NOISE_DEFAULTS}。温度、湿度的偏移把整域的气候往
  *       一头推，群系表随之偏向热、冷、干、湿。</li>
+ *   <li>渐变（{@link #ramps}）：键是旋钮键或噪声键，该旋钮的值（噪声则是偏移）不取常量，改为沿 x 或 z 从疆域一端的
+ *       {@code from} 线性变到另一端的 {@code to}（x 轴西 → 东，z 轴北 → 南；疆域外夹在两端值），由
+ *       {@link TerrainFunctions.Ramp} 算；一个域的方向性（东海越东海越多、北原越北越冷）靠它，只有带边界的域能用；
+ *       {@code min_y}、{@code max_y} 不能渐变（它们是 {@link TerrainFunctions.KnobClamp} 的上下限，接线时折成常数）。</li>
  *   <li>{@link #title} 是维度的简体中文显示名，繁体由语言表生成器转换。</li>
  *   <li>种子盐（{@link #salt}）与世界种子异或后建本维度的 {@code RandomState}：同一世界种子下各域的噪声互不相同；由
  *       {@link #name} 定出（{@link #getSalt}），中州为 0。</li>
@@ -33,8 +37,8 @@ import net.minecraft.world.level.Level;
  */
 
 public record Region(String name, String title, ResourceKey<Level> level, long salt, Map<String, Double> knobs,
-        Map<String, Noise> noises, List<ResourceLocation> roster, List<ResourceLocation> fill, int halfSizeChunks,
-        List<ResourceLocation> structureSets, double borderSize) {
+        Map<String, Noise> noises, Map<String, Ramp> ramps, List<ResourceLocation> roster,
+        List<ResourceLocation> fill, int halfSizeChunks, List<ResourceLocation> structureSets, double borderSize) {
 
     public static final Map<String, Double> DEFAULTS = Map.ofEntries(
             Map.entry("vertical_scale", 1.125), Map.entry("elevation_boost", 0.0),
@@ -47,6 +51,7 @@ public record Region(String name, String title, ResourceKey<Level> level, long s
             Map.entry("cheese_enabled", 1.0), Map.entry("cheese_additive", 0.27),
             Map.entry("noodle_enabled", 1.0), Map.entry("noodle_additive", -0.075),
             Map.entry("spaghetti_enabled", 0.0));
+    private static final List<String> CLAMP_BOUNDS = List.of("min_y", "max_y");
     public static final Map<String, Noise> NOISE_DEFAULTS = Map.of(
             "continents", new Noise(0.13), "island", new Noise(0.11), "erosion", new Noise(0.25),
             "ridge", new Noise(0.25), "temperature", new Noise(0.25), "vegetation", new Noise(0.25));
@@ -54,6 +59,12 @@ public record Region(String name, String title, ResourceKey<Level> level, long s
     public Region {
         knobs = getChecked(knobs, DEFAULTS);
         noises = getChecked(noises, NOISE_DEFAULTS);
+        for (String key : ramps.keySet()) {
+            if (!DEFAULTS.containsKey(key) && !NOISE_DEFAULTS.containsKey(key) || CLAMP_BOUNDS.contains(key)) {
+                throw new IllegalArgumentException("no ramp on the terrain knob " + key);
+            }
+        }
+        ramps = Map.copyOf(ramps);
         roster = List.copyOf(roster);
         fill = List.copyOf(fill);
         structureSets = List.copyOf(structureSets);
@@ -61,40 +72,52 @@ public record Region(String name, String title, ResourceKey<Level> level, long s
 
     public static Region of(String name, String title, List<String> roster) {
         return new Region(name, title, GuWorld.key(Registries.DIMENSION, name), getSalt(name), Map.of(), Map.of(),
-                roster.stream().map(ResourceLocation::parse).toList(), List.of(), 0, List.of(), 0.0);
+                Map.of(), roster.stream().map(ResourceLocation::parse).toList(), List.of(), 0, List.of(), 0.0);
     }
 
     public static Region central() {
-        return new Region("central", "中州", Level.OVERWORLD, 0L, Map.of(), Map.of(), List.of(), List.of(), 0, List.of(),
-                0.0);
+        return new Region("central", "中州", Level.OVERWORLD, 0L, Map.of(), Map.of(), Map.of(), List.of(), List.of(), 0,
+                List.of(), 0.0);
     }
 
     public Region withKnob(String key, double value) {
         Map<String, Double> changed = new HashMap<>(knobs);
         changed.put(key, value);
-        return new Region(name, title, level, salt, changed, noises, roster, fill, halfSizeChunks, structureSets,
-                borderSize);
+        return new Region(name, title, level, salt, changed, noises, ramps, roster, fill, halfSizeChunks,
+                structureSets, borderSize);
+    }
+
+    public Region withRamp(String key, Axis axis, double from, double to) {
+        Map<String, Ramp> changed = new HashMap<>(ramps);
+        changed.put(key, new Ramp(axis, from, to));
+        return new Region(name, title, level, salt, knobs, noises, changed, roster, fill, halfSizeChunks,
+                structureSets, borderSize);
     }
 
     public Region withNoise(String key, double scale, double offset) {
+        return withNoise(key, scale, 1.0, offset);
+    }
+
+    public Region withNoise(String key, double scale, double multiplier, double offset) {
         Map<String, Noise> changed = new HashMap<>(noises);
-        changed.put(key, new Noise(scale, 1.0, offset));
-        return new Region(name, title, level, salt, knobs, changed, roster, fill, halfSizeChunks, structureSets,
-                borderSize);
+        changed.put(key, new Noise(scale, multiplier, offset));
+        return new Region(name, title, level, salt, knobs, changed, ramps, roster, fill, halfSizeChunks,
+                structureSets, borderSize);
     }
 
     public Region withBounds(int halfSizeChunks, List<String> structureSets) {
-        return new Region(name, title, level, salt, knobs, noises, roster, fill, halfSizeChunks,
+        return new Region(name, title, level, salt, knobs, noises, ramps, roster, fill, halfSizeChunks,
                 structureSets.stream().map(ResourceLocation::parse).toList(), halfSizeChunks * 2 * 16.0);
     }
 
     public Region withFill(List<String> biomes) {
-        return new Region(name, title, level, salt, knobs, noises, roster,
+        return new Region(name, title, level, salt, knobs, noises, ramps, roster,
                 biomes.stream().map(ResourceLocation::parse).toList(), halfSizeChunks, structureSets, borderSize);
     }
 
     public Region withBorder(double size) {
-        return new Region(name, title, level, salt, knobs, noises, roster, fill, halfSizeChunks, structureSets, size);
+        return new Region(name, title, level, salt, knobs, noises, ramps, roster, fill, halfSizeChunks,
+                structureSets, size);
     }
 
     public double getKnob(String key) {
@@ -130,6 +153,10 @@ public record Region(String name, String title, ResourceKey<Level> level, long s
         }
         return Map.copyOf(values);
     }
+
+    public enum Axis { X, Z }
+
+    public record Ramp(Axis axis, double from, double to) {}
 
     public record Noise(double scale, double multiplier, double offset) {
 

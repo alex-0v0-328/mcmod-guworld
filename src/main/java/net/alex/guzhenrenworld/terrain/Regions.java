@@ -20,7 +20,10 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  * <ul>
  *   <li>名单逐行一个群系 ID（{@code guworld:} 是移植的 Terralith 群系与自制群系，{@code minecraft:} 是原版）；可选的 ID
  *       见 {@code src/ported/resources/data/guworld/worldgen/biome/} 与 {@code src/ported/biome_names.json}。名单只管
- *       四域与福地；中州照用整张 Terralith 表。</li>
+ *       四域与福地；中州照用整张 Terralith 表、只调旋钮（主世界没有边界，不能渐变）。</li>
+ *   <li>五域的方向性（Alex 定：中州内陆平原，南疆山川连绵大江大河，东海越东海越多陆地越为岛，北原越北山越连绵越有雪，
+ *       西漠越西越高越东沙漠越多）靠 {@link Region#withRamp} 的渐变加噪声倍率：倍率调小，该噪声的随机起伏让位给渐变
+ *       （x 西 → 东，z 北 → 南）。</li>
  *   <li>{@link #createRandomState} 由 {@code mixin.ChunkMapMixin} 在原版建维度区块管理器时调用：先用
  *       {@link TerrainFunctions.Wiring} 把噪声路由里的旋钮换成本维度的常量（{@link #getWired}，每个维度一份新的噪声设置，
  *       六个维度共用的那份不动），再以世界种子异或 {@link Region#salt} 建 {@code RandomState}；结构放置仍用原世界种子
@@ -43,14 +46,17 @@ public final class Regions {
     private static final ResourceKey<NoiseGeneratorSettings> TERRAIN =
             ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.fromNamespaceAndPath("guworld", "terrain"));
     public static final double REGION_BORDER = 8192.0;
-    public static final Region CENTRAL = Region.central();
+    public static final Region CENTRAL = Region.central()
+            .withKnob("ocean_offset", -0.1)
+            .withKnob("vertical_scale", 0.6)
+            .withNoise("erosion", 0.25, 0.5, 0.75)
+            .withNoise("temperature", 0.25, 0.6, 0.0);
 
     //region Southern Border [南疆]
 
     public static final Region SOUTHERN_BORDER = Region.of("southern_border", "南疆", List.of(
                     "guworld:haze_mountain",
                     "guworld:cloud_forest",
-                    "guworld:rocky_mountains",
                     "guworld:emerald_peaks",
                     "guworld:jungle_mountains",
                     "guworld:painted_mountains",
@@ -61,16 +67,21 @@ public final class Regions {
                     "guworld:highlands",
                     "guworld:forested_highlands",
                     "guworld:tropical_jungle",
+                    "guworld:rocky_jungle",
                     "guworld:sakura_grove",
                     "guworld:orchid_swamp",
-                    "guworld:yellowstone",
                     "guworld:bamboo_sea",
                     "minecraft:plains",
                     "minecraft:river",
                     "minecraft:lush_caves",
                     "minecraft:dripstone_caves"))
             .withKnob("ocean_offset", -0.1)
+            .withNoise("erosion", 0.25, 0.6, -0.2)
+            .withNoise("ridge", 0.15, 0.55, 0.0)
             .withNoise("vegetation", 0.25, 0.3)
+            .withFill(List.of("guworld:jungle_mountains", "guworld:haze_mountain", "guworld:cloud_forest",
+                    "guworld:stony_spires", "guworld:forested_highlands", "guworld:tropical_jungle",
+                    "guworld:rocky_jungle", "guworld:painted_mountains", "minecraft:plains"))
             .withBorder(REGION_BORDER);
 
     //endregion
@@ -84,23 +95,32 @@ public final class Regions {
                     "guworld:red_oasis",
                     "guworld:desert_spires",
                     "guworld:gravel_desert",
-                    "guworld:lush_desert",
                     "guworld:sandstone_valley",
                     "guworld:arid_highlands",
                     "guworld:white_mesa",
                     "guworld:bryce_canyon",
                     "guworld:hot_shrubland",
                     "guworld:brushland",
+                    "guworld:steppe",
+                    "guworld:cold_shrubland",
+                    "guworld:rocky_mountains",
+                    "guworld:scarlet_mountains",
+                    "guworld:snowy_badlands",
                     "minecraft:desert",
                     "minecraft:badlands",
                     "minecraft:eroded_badlands",
-                    "minecraft:wooded_badlands",
                     "minecraft:dripstone_caves"))
-            .withKnob("ocean_offset", -0.1)
-            .withKnob("vertical_scale", 0.9)
-            .withNoise("temperature", 0.25, 0.6)
+            .withNoise("temperature", 0.25, 0.4, 0.0)
+            .withNoise("erosion", 0.25, 0.6, 0.0)
+            .withNoise("ridge", 0.25, 1.6, 0.0)
             .withNoise("vegetation", 0.25, -0.4)
-            .withBorder(REGION_BORDER);
+            .withFill(List.of("minecraft:desert", "guworld:ancient_sands", "guworld:gravel_desert",
+                    "guworld:cold_shrubland", "guworld:steppe"))
+            .withBorder(REGION_BORDER)
+            .withRamp("ocean_offset", Region.Axis.X, 0.3, -0.1)
+            .withRamp("vertical_scale", Region.Axis.X, 1.4, 0.8)
+            .withRamp("erosion", Region.Axis.X, -0.5, 0.45)
+            .withRamp("temperature", Region.Axis.X, -0.6, 1.2);
 
     //endregion
 
@@ -116,6 +136,12 @@ public final class Regions {
                     "minecraft:stony_shore",
                     "guworld:gravel_beach",
                     "minecraft:jungle",
+                    "guworld:tropical_jungle",
+                    "guworld:rocky_jungle",
+                    "minecraft:bamboo_jungle",
+                    "minecraft:forest",
+                    "minecraft:plains",
+                    "minecraft:mangrove_swamp",
                     "guworld:mirage_isles",
                     "guworld:volcanic_peaks",
                     "guworld:volcanic_crater",
@@ -123,10 +149,11 @@ public final class Regions {
                     "guworld:white_cliffs",
                     "minecraft:river",
                     "minecraft:lush_caves"))
-            .withKnob("ocean_offset", -1.18)
             .withKnob("vertical_scale", 0.9)
             .withNoise("temperature", 0.25, 0.3)
-            .withBorder(REGION_BORDER);
+            .withBorder(REGION_BORDER)
+            .withRamp("ocean_offset", Region.Axis.X, -0.7, -1.3)
+            .withRamp("island", Region.Axis.X, 0.0, 0.25);
 
     //endregion
 
@@ -145,16 +172,21 @@ public final class Regions {
                     "guworld:frozen_cliffs",
                     "guworld:glacial_chasm",
                     "guworld:alpine_highlands",
+                    "guworld:siberian_grove",
+                    "minecraft:plains",
                     "minecraft:snowy_plains",
-                    "minecraft:ice_spikes",
                     "minecraft:snowy_taiga",
                     "minecraft:frozen_river",
                     "guworld:cave/frostfire_caves",
                     "minecraft:dripstone_caves"))
             .withKnob("ocean_offset", -0.1)
-            .withKnob("vertical_scale", 0.7)
-            .withNoise("temperature", 0.25, -0.6)
-            .withBorder(REGION_BORDER);
+            .withNoise("temperature", 0.25, 0.3, 0.0)
+            .withNoise("erosion", 0.25, 0.25, 0.0)
+            .withBorder(REGION_BORDER)
+            .withRamp("vertical_scale", Region.Axis.Z, 0.9, 0.6)
+            .withRamp("erosion", Region.Axis.Z, 0.05, 0.75)
+            .withRamp("temperature", Region.Axis.Z, -1.2, 0.1)
+            .withRamp("vegetation", Region.Axis.Z, 0.2, -0.4);
 
     //endregion
 

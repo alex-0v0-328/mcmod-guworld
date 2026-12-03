@@ -186,7 +186,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -1.2,
@@ -456,7 +456,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -1.2,
@@ -666,7 +666,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -1.2,
@@ -1536,7 +1536,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1686,7 +1686,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1716,7 +1716,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1866,7 +1866,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1896,7 +1896,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -1926,7 +1926,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2076,7 +2076,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2106,7 +2106,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2136,7 +2136,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2196,7 +2196,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2256,7 +2256,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -2286,7 +2286,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3006,7 +3006,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3036,7 +3036,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3156,7 +3156,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3306,7 +3306,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3336,7 +3336,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3426,7 +3426,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3456,7 +3456,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3516,7 +3516,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3546,7 +3546,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3576,7 +3576,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3636,7 +3636,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3666,7 +3666,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3696,7 +3696,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3936,7 +3936,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3966,7 +3966,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -3996,7 +3996,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4056,7 +4056,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4086,7 +4086,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4116,7 +4116,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4236,7 +4236,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4296,7 +4296,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4326,7 +4326,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4356,7 +4356,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4386,7 +4386,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4446,7 +4446,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4506,7 +4506,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4536,7 +4536,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4566,7 +4566,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -5226,7 +5226,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5256,7 +5256,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5376,7 +5376,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5676,7 +5676,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5796,7 +5796,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5826,7 +5826,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6186,7 +6186,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6606,7 +6606,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6636,7 +6636,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6666,7 +6666,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6696,7 +6696,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6726,7 +6726,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6756,7 +6756,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -6876,7 +6876,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7296,7 +7296,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7326,7 +7326,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7476,7 +7476,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7596,7 +7596,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7686,7 +7686,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "guworld:wintry_lowlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7716,7 +7716,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -8106,7 +8106,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -8166,7 +8166,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -8286,7 +8286,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "guworld:wintry_lowlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -8316,7 +8316,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -8406,7 +8406,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "guworld:wintry_lowlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -8496,7 +8496,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "guworld:wintry_lowlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -8796,7 +8796,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9006,7 +9006,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9066,7 +9066,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9096,7 +9096,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9216,7 +9216,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9276,7 +9276,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9306,7 +9306,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:alpine_highlands",
           "parameters": {
             "continentalness": [
               0.62,
@@ -9576,7 +9576,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -9726,7 +9726,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -9756,7 +9756,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -9906,7 +9906,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -9936,7 +9936,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -9966,7 +9966,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10086,7 +10086,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10116,7 +10116,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10146,7 +10146,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10206,7 +10206,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10236,7 +10236,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10266,7 +10266,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10506,7 +10506,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10536,7 +10536,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10566,7 +10566,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10626,7 +10626,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10656,7 +10656,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10686,7 +10686,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10806,7 +10806,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10866,7 +10866,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10896,7 +10896,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10926,7 +10926,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10956,7 +10956,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -10986,7 +10986,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11016,7 +11016,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11166,7 +11166,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11196,7 +11196,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11226,7 +11226,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11316,7 +11316,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11346,7 +11346,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11376,7 +11376,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11406,7 +11406,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11436,7 +11436,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11466,7 +11466,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -11496,7 +11496,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -12816,7 +12816,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -13086,7 +13086,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -13146,7 +13146,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -13206,7 +13206,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -13236,7 +13236,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14136,7 +14136,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14166,7 +14166,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14316,7 +14316,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14346,7 +14346,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14376,7 +14376,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14496,7 +14496,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14826,7 +14826,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -15606,7 +15606,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -15636,7 +15636,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -15756,7 +15756,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -15786,7 +15786,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -15816,7 +15816,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -16806,7 +16806,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -16866,7 +16866,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -17646,7 +17646,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -17766,7 +17766,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -17796,7 +17796,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -17826,7 +17826,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -17916,7 +17916,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -17946,7 +17946,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -18006,7 +18006,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -18036,7 +18036,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -18066,7 +18066,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -19026,7 +19026,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -19056,7 +19056,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -19206,7 +19206,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -19236,7 +19236,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -19266,7 +19266,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -20256,7 +20256,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -20316,7 +20316,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -20706,7 +20706,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -20736,7 +20736,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -20796,7 +20796,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -20826,7 +20826,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -20856,7 +20856,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -21276,7 +21276,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -21306,7 +21306,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -21456,7 +21456,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -21486,7 +21486,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -21696,7 +21696,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -21816,7 +21816,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -22626,7 +22626,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -22656,7 +22656,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -23226,7 +23226,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -23256,7 +23256,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -23406,7 +23406,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -23436,7 +23436,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -24246,7 +24246,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -24306,7 +24306,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -24336,7 +24336,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -24426,7 +24426,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -24756,7 +24756,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -24906,7 +24906,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -25326,7 +25326,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -25686,7 +25686,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -26256,7 +26256,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -26496,7 +26496,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -26556,7 +26556,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -26586,7 +26586,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -26976,7 +26976,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27006,7 +27006,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27036,7 +27036,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27066,7 +27066,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27096,7 +27096,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27216,7 +27216,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27426,7 +27426,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27456,7 +27456,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27666,7 +27666,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -27846,7 +27846,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -27876,7 +27876,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -27996,7 +27996,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28326,7 +28326,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28596,7 +28596,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28626,7 +28626,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28686,7 +28686,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28716,7 +28716,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28746,7 +28746,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28896,7 +28896,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28956,7 +28956,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -28986,7 +28986,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -29046,7 +29046,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -29076,7 +29076,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -29106,7 +29106,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -29136,7 +29136,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -29166,7 +29166,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29196,7 +29196,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29286,7 +29286,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29616,7 +29616,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29676,7 +29676,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29856,7 +29856,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -29976,7 +29976,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30066,7 +30066,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30156,7 +30156,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30186,7 +30186,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30246,7 +30246,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30306,7 +30306,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30336,7 +30336,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30426,7 +30426,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30456,7 +30456,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30486,7 +30486,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30516,7 +30516,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30606,7 +30606,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30876,7 +30876,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -30996,7 +30996,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -31176,7 +31176,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31206,7 +31206,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31266,7 +31266,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31296,7 +31296,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31386,7 +31386,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31716,7 +31716,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31836,7 +31836,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -31986,7 +31986,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32016,7 +32016,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32376,7 +32376,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32406,7 +32406,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32436,7 +32436,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32466,7 +32466,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32496,7 +32496,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32616,7 +32616,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32856,7 +32856,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32886,7 +32886,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32976,7 +32976,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33096,7 +33096,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33156,7 +33156,7 @@
           }
         },
         {
-          "biome": "guworld:glacial_chasm",
+          "biome": "guworld:wintry_lowlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33186,7 +33186,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -33396,7 +33396,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -33456,7 +33456,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -33786,7 +33786,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.3,
@@ -34026,7 +34026,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -34116,7 +34116,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -34416,7 +34416,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -34566,7 +34566,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -34866,7 +34866,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -34896,7 +34896,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -35016,7 +35016,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -35106,7 +35106,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.62,
@@ -35166,7 +35166,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -35316,7 +35316,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.745,
@@ -35376,7 +35376,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.745,
@@ -35436,7 +35436,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.745,
@@ -35496,7 +35496,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.745,
@@ -35856,7 +35856,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -36006,7 +36006,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -36306,7 +36306,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -36456,7 +36456,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -36576,7 +36576,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36606,7 +36606,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36636,7 +36636,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36666,7 +36666,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36756,7 +36756,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36846,7 +36846,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36876,7 +36876,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -36936,7 +36936,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37026,7 +37026,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37056,7 +37056,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37086,7 +37086,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37206,7 +37206,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37236,7 +37236,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37266,7 +37266,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37296,7 +37296,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37386,7 +37386,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37656,7 +37656,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37686,7 +37686,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37716,7 +37716,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37746,7 +37746,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37836,7 +37836,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -37986,7 +37986,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38016,7 +38016,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38076,7 +38076,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38136,7 +38136,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38166,7 +38166,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38196,7 +38196,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38316,7 +38316,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38346,7 +38346,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38466,7 +38466,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38496,7 +38496,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38526,7 +38526,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -38826,7 +38826,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -39006,7 +39006,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -39216,7 +39216,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -39366,7 +39366,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -39396,7 +39396,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -39546,7 +39546,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -39936,7 +39936,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -40056,7 +40056,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -40836,7 +40836,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -40926,7 +40926,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41016,7 +41016,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41046,7 +41046,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41106,7 +41106,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41196,7 +41196,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41226,7 +41226,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41256,7 +41256,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41376,7 +41376,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41406,7 +41406,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41436,7 +41436,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41466,7 +41466,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41556,7 +41556,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41826,7 +41826,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41886,7 +41886,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41946,7 +41946,7 @@
           }
         },
         {
-          "biome": "guworld:steppe",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41976,7 +41976,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -42216,7 +42216,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42246,7 +42246,7 @@
           }
         },
         {
-          "biome": "guworld:wintry_forest",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42276,7 +42276,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42306,7 +42306,7 @@
           }
         },
         {
-          "biome": "guworld:wintry_forest",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42336,7 +42336,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42426,7 +42426,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42456,7 +42456,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42546,7 +42546,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42576,7 +42576,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42936,7 +42936,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -43116,7 +43116,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -43206,7 +43206,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -43236,7 +43236,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -43296,7 +43296,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -43356,7 +43356,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43386,7 +43386,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43446,7 +43446,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43536,7 +43536,7 @@
           }
         },
         {
-          "biome": "guworld:wintry_forest",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43626,7 +43626,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43656,7 +43656,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43986,7 +43986,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -44076,7 +44076,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -44166,7 +44166,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -44376,7 +44376,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44406,7 +44406,7 @@
           }
         },
         {
-          "biome": "guworld:wintry_forest",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44436,7 +44436,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44466,7 +44466,7 @@
           }
         },
         {
-          "biome": "guworld:wintry_forest",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44496,7 +44496,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44586,7 +44586,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44616,7 +44616,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44706,7 +44706,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -44736,7 +44736,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -45126,7 +45126,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.03,
@@ -45366,7 +45366,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -45456,7 +45456,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -45696,7 +45696,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -45726,7 +45726,7 @@
           }
         },
         {
-          "biome": "guworld:snowy_shield",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -45756,7 +45756,7 @@
           }
         },
         {
-          "biome": "guworld:ice_marsh",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -45846,7 +45846,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -45936,7 +45936,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46086,7 +46086,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46116,7 +46116,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46176,7 +46176,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46236,7 +46236,7 @@
           }
         },
         {
-          "biome": "guworld:cold_shrubland",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46266,7 +46266,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46296,7 +46296,7 @@
           }
         },
         {
-          "biome": "guworld:shield",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46416,7 +46416,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46446,7 +46446,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46566,7 +46566,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46596,7 +46596,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -46866,7 +46866,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47076,7 +47076,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47376,7 +47376,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47406,7 +47406,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47556,7 +47556,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47586,7 +47586,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -47916,7 +47916,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -48126,7 +48126,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -48306,7 +48306,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.3,
@@ -48696,7 +48696,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -48726,7 +48726,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -48906,7 +48906,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -49176,7 +49176,7 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -49386,7 +49386,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -49686,7 +49686,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -49716,7 +49716,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.03,
@@ -49866,7 +49866,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -49896,7 +49896,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.03,
@@ -50346,7 +50346,7 @@
           }
         },
         {
-          "biome": "minecraft:ice_spikes",
+          "biome": "guworld:cold_shrubland",
           "parameters": {
             "continentalness": [
               0.3,
@@ -50586,7 +50586,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -50676,7 +50676,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.3,
@@ -50886,7 +50886,7 @@
           }
         },
         {
-          "biome": "minecraft:snowy_taiga",
+          "biome": "guworld:siberian_grove",
           "parameters": {
             "continentalness": [
               0.62,
@@ -50946,7 +50946,7 @@
           }
         },
         {
-          "biome": "guworld:alpine_highlands",
+          "biome": "minecraft:plains",
           "parameters": {
             "continentalness": [
               0.62,
@@ -51396,25 +51396,25 @@
           }
         },
         {
-          "biome": "guworld:birch_taiga",
+          "biome": "guworld:glacial_chasm",
           "parameters": {
             "continentalness": [
-              -0.11,
-              0.55
+              0.03,
+              1.0
             ],
             "depth": 0.0,
             "erosion": [
-              -0.375,
-              0.05
+              -0.42,
+              -0.34
             ],
             "humidity": [
-              0.3,
+              -1.0,
               1.0
             ],
             "offset": 0.0,
             "temperature": [
-              0.55,
-              1.0
+              -1.4,
+              -1.05
             ],
             "weirdness": [
               -1.0,
