@@ -20,13 +20,8 @@ import net.minecraft.world.level.levelgen.RandomState;
  * 狐仙福地荡魂山的落位：在原点 ±{@link #REACH_CHUNKS} 区块内挑一处草原上的缓地作山心区块，并给出山底高度；只依赖世界种
  * 子与生成器，由 {@link net.alex.guzhenrenworld.dimension.RegionGenerator#getSite} 按维度记忆。
  * <ul>
- *   <li>地面取刻河前最终密度自顶向下扫描的高度（{@link GroundHeights}）；全部取样落在间距 {@link #LATTICE} 格、对准区块
+ *   <li>地面取最终密度自顶向下扫描的高度（{@link GroundHeights}）；全部取样落在间距 {@link #LATTICE} 格、对准区块
  *       中心的格点上，相邻候选共用，并行取；每列另取地面那一格的群系。</li>
- *   <li>地面低于海平面的格点算有水（含水层与湖都只在那里放水，溪流另由水系禁区绕开山心）。</li>
- *   <li>全不合格（{@link #isGentle} 为假）时依次比有水格点数、被俯视的格数、山底超限格数、起伏、离原点距离，取最不差
- *       的。</li>
- *   <li>⚠ 地面不经水系雕刻：雕刻要等水系建图（新档几十秒），而水系禁区反过来以本落位为心，见
- *       {@link net.alex.guzhenrenworld.dimension.RegionGenerator}。</li>
  * </ul>
  */
 

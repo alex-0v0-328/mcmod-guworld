@@ -35,14 +35,13 @@ import org.slf4j.Logger;
  *   <li>山体只用荡魂山石（主模组「移山」只搬山石），山底以下的地基归原版地形；矮于 {@link #FOLLOW} 格的山脚列，列底按
  *       权重 w（按山形高度从山核的 0 平滑升到最外缘的 1）从山底向写入前的 {@code OCEAN_FLOOR} 地面移 w 份。</li>
  *   <li>地基：结构设 {@code beard_thin}，每块结构片经 NeoForge 的 {@link PieceBeardifierModifier} 只交出本区块山核列的
- *       水平范围、底在山底 y，原版 {@code Beardifier} 在噪声阶段把山核下的地形抬到山底；没有山核列的结构片不改地形。胡
- *       须框若铺满山脚，会把整圈地面压成山底高度的平台（Alex 反馈的「一层一层的底座」之一），所以只铺山核。</li>
+ *       水平范围、底在山底 y，原版 {@code Beardifier} 在噪声阶段把山核下的地形抬到山底；没有山核列的结构片不改地
+ *       形。</li>
  *   <li>⚠ 胡须核按 {@code exp(-d²/16)} 衰减，只能填平山底下约 6 格内的落差；列底以下更深的空隙从列底往下补
  *       {@code minecraft:stone}，穿过空气、流体、可替换方块和树叶，直到碰到别的实心方块或世界底部；补石顶总被山石盖着。
  *       段底不为 0 的列是山形自带的悬挑，不补。</li>
  *   <li>列顶不低于写入前的地面（原地面更高时整列上移到齐平，只在原地形高出山底 {@link #FOLLOW} 格以上时发生）；列顶以上
- *       到写入前的 {@code WORLD_SURFACE} 高度清空：非流体方块清成空气，含流体的方块换成其流体本身（流体源保留），所以泡
- *       在水下的山脚仍在水里，不挖出气泡。</li>
+ *       到写入前的 {@code WORLD_SURFACE} 高度清空。</li>
  *   <li>写入走 {@link ChunkAccess#setBlockState}（装饰阶段为 {@code ProtoChunk}）：只更新区块高度图，不经
  *       {@code WorldGenRegion} 的邻块与方块实体逻辑，也不排光照更新，光照在其后的 {@code INITIALIZE_LIGHT} 阶段
  *       整区块一次算出（山石不透光，主模组定 lightBlock 15）；被覆盖方块带的方块实体同时移除，免得转正式区块时留下对

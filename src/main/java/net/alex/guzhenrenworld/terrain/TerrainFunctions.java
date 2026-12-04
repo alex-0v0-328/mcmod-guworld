@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
  *       访问者（没经 {@link Wiring}）取 Tectonic 默认值，同 Tectonic 本身。</li>
  *   <li>{@link Wiring} 带上 {@code RandomState} 时还给噪声接上该维度的实例（{@code RiverPlacements} 在放置时取样密度
  *       函数用），不带时只换旋钮（建 {@code RandomState} 之前）。</li>
- *   <li>{@link Wiring} 顺带剥掉具名引用（{@code HolderHolder}，只转交；JFR 里自耗约 6%），并把取值区间收成一点的
+ *   <li>{@link Wiring} 顺带剥掉具名引用（{@code HolderHolder}，只转交），并把取值区间收成一点的
  *       二元运算折成常数：开关旋钮为 0 时（如 {@code lava_tunnels}）整条 {@code mul(开关, 分支)} 变常数，分支不再算；
  *       原版不折乘 0。只折二元运算，不碰标记（{@code beardifier} 的区间也是一点，折掉就没了结构地基）。</li>
  *   <li>{@link Ramp}（{@code guworld:ramp}）只由接线换上（域里设了渐变的旋钮或噪声偏移，{@code Region#ramps}），数据

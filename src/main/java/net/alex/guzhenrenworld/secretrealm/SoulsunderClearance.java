@@ -22,12 +22,6 @@ import org.jetbrains.annotations.Nullable;
  *   <li>山心从结构状态还原（{@link GentleSitePlacement#find}，与 {@link SoulsunderMountainStructure} 同约定，放置区块
  *       中心），只依赖世界种子与生成器，与区块生成顺序无关；不是福地生成器建的结构状态或该维度没有荡魂山结构集时
  *       不拦。</li>
- *   <li>不用结构集的 {@code exclusion_zone}：它挂在被排斥的一方，要改写原版与其他模组的结构集，且每个放置只能排斥一个结
- *       构集（前哨站已占用，排斥村庄）。</li>
- *   <li>不影响要塞（埋地，且同心环已错开）与地下结构（矿井、古城、试炼密室、埋藏的宝藏、古迹废墟），它们照常可在山下生
- *       成；主模组的地表结构与海洋地表结构（沉船、海底废墟、海底神殿）同样受净空约束。</li>
- *   <li>已知不修：{@code /locate structure} 与探险地图走原版跳过结构检查的路径（只看放置与群系，不生成起点），绕过本规
- *       则，可能报出净空圆里实际不生成的村庄；只影响显示。</li>
  *   <li>⚠ 结构状态经 {@link #STATE} 从 {@code createStructures} 传到 {@code tryGenerateStructure}：后者的参数里没有
  *       它；区块生成在多线程上并行，故用线程局部变量。</li>
  * </ul>
