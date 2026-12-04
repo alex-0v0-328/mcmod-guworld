@@ -14,9 +14,12 @@ import net.minecraft.world.level.biome.Biome;
  *       Terralith 写的这些标签里，由那套修改器覆盖，本枚举只给自制群系（竹海）分类；四域与福地挡原版结构靠生成器的
  *       结构集白名单，不靠群系标签。</li>
  *   <li>自制群系归入本枚举的 5 类气候，由 {@link net.alex.guzhenrenworld.datagen.BiomeTagsProvider} 汇总写出
- *       为{@code guworld:farmersdelight/<climate>} 群系标签；
- *       {@code data/guworld/neoforge/biome_modifier/farmersdelight/} 下的手写群系修改器通过 {@code neoforge:conditions}
- *       仅在安装农夫乐事时加载，将对应作物丛注入这些标签。</li>
+ *       为{@code guworld:farmersdelight/<climate>} 群系标签；{@code data/guworld/neoforge/biome_modifier/} 下与农夫乐事
+ *       自带修改器同名的手写修改器（如 {@code wild_rice}）通过 {@code neoforge:conditions} 仅在安装农夫乐事时加载，将
+ *       对应作物丛注入这些标签。</li>
+ *   <li>⚠ 修改器必须与农夫乐事自带的同路径：群系修改器按路径排序依次追加地物，同一作物丛由两份路径不同的修改器追加时，
+ *       夹在中间的修改器（如 {@code wild_grass}）在两类群系里与它先后相反，同一维度内成环，生成地物即崩
+ *       （{@code Feature order cycle found}）。</li>
  *   <li>5 类气候分别对应不同野生作物：{@link #HOT} 产番茄（干热）、{@link #WET} 产水稻（湿润）、{@link #BEACH} 产卷心菜
  *       与甜菜根（海岸）、{@link #TEMPERATE} 产胡萝卜与洋葱（温带）、{@link #COLD} 产马铃薯（寒冷）。</li>
  *   <li>群系划分统一依据群系 JSON 的温度与降水量：温带为温度 0.4–0.9；寒冷为温度 0.1–0.3；干热为温度 ≥ 1.0 且降水量
