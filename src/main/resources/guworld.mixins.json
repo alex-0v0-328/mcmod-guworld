@@ -7,9 +7,9 @@
     "BiomeMixin",
     "ChunkGeneratorMixin",
     "ChunkMapMixin",
+    "ClimateSamplerMixin",
     "FrozenTemperatureMixin",
     "OceanMonumentMixin",
-    "RandomStateAccessor",
     "StructurePieceMixin"
   ],
   "injectors": {

@@ -16,12 +16,14 @@ import org.jetbrains.annotations.NotNull;
  * <ul>
  *   <li>{@link #memoizer}：按值去重的访问者（路由是共享子树的有向图，不去重则每处引用各得一份记忆）。列记忆（{@code false}）
  *       给按列扫描地面用（{@code dimension.blissfulland.GroundHeights}）；点记忆（{@code true}）给气候取样器用。</li>
- *   <li>{@link #getSampler}：给 {@code RandomState} 换上的按点记忆气候取样器。 {@code RandomState} 的气候取样器换成按点记忆原版取样器剥掉缓存标记，六个气候参数共用
- *       的子树（Tectonic 的大陆、侵蚀、样条链）每个参数各算一遍；{@code /locate biome}、出生点、结构群系判断都走它。
- *       区块生成填群系用 {@code NoiseChunk} 自带的缓存取样器，不受影响。</li>
+ *   <li>{@link #memoizeSampler}：把 {@code RandomState} 气候取样器的六个参数就地换成按点记忆的。原版取样器剥掉缓存标记，
+ *       六个气候参数共用的子树（Tectonic 的大陆、侵蚀、样条链）每个参数各算一遍；{@code /locate biome}、出生点、结构群系
+ *       判断都走它。区块生成填群系用 {@code NoiseChunk} 自带的缓存取样器，不受影响。</li>
  *   <li>⚠ {@link Memo} 带可变的上次坐标：每个线程一棵记忆树（{@link ThreadLocal}），六个参数共用这一棵。</li>
- *   <li>⚠ 取样器字段是 {@code final}，经 {@code mixin.RandomStateAccessor} 写入，只在 {@code mixin.ChunkMapMixin} 建好
- *       {@code RandomState}、交给维度之前写一次。</li>
+ *   <li>⚠ 只换参数、不换取样器实例：别的模组在 {@code RandomState} 构造尾往取样器上挂状态（Forgified Fabric API 的
+ *       种子，{@code NoiseChunk} 构造时读），换实例即丢，生成第一个区块就空指针。</li>
+ *   <li>⚠ 参数字段是记录的 {@code final} 字段，经 {@code mixin.ClimateSamplerMixin}（实现 {@link SamplerHook}）写入，只在
+ *       {@code mixin.ChunkMapMixin} 建好 {@code RandomState}、交给维度之前写一次。</li>
  * </ul>
  */
 
@@ -39,7 +41,7 @@ public final class ColumnMemo {
         return function -> shared.computeIfAbsent(function, key -> memoize(key, point));
     }
 
-    public static Climate.Sampler getSampler(RandomState random) {
+    public static void memoizeSampler(RandomState random) {
         NoiseRouter router = random.router();
         ThreadLocal<DensityFunction[]> local = ThreadLocal.withInitial(() -> {
             DensityFunction.Visitor visitor = memoizer(true);
@@ -47,11 +49,11 @@ public final class ColumnMemo {
                     router.continents().mapAll(visitor), router.erosion().mapAll(visitor),
                     router.depth().mapAll(visitor), router.ridges().mapAll(visitor)};
         });
-        Climate.Sampler original = random.sampler();
-        return new Climate.Sampler(new Parameter(local, 0, original.temperature()),
-                new Parameter(local, 1, original.humidity()), new Parameter(local, 2, original.continentalness()),
-                new Parameter(local, 3, original.erosion()), new Parameter(local, 4, original.depth()),
-                new Parameter(local, 5, original.weirdness()), original.spawnTarget());
+        Climate.Sampler sampler = random.sampler();
+        ((SamplerHook) (Object) sampler).guworld$setParameters(new Parameter(local, 0, sampler.temperature()),
+                new Parameter(local, 1, sampler.humidity()), new Parameter(local, 2, sampler.continentalness()),
+                new Parameter(local, 3, sampler.erosion()), new Parameter(local, 4, sampler.depth()),
+                new Parameter(local, 5, sampler.weirdness()));
     }
 
     private static DensityFunction memoize(DensityFunction function, boolean point) {
@@ -60,6 +62,17 @@ public final class ColumnMemo {
         if (marker.codec() == CACHE_2D) return new Memo(marker.wrapped(), point ? Memo.Kind.POINT : Memo.Kind.COLUMN);
         return function;
     }
+
+    //region Sampler hook [取样器挂钩]
+
+    public interface SamplerHook {
+
+        void guworld$setParameters(DensityFunction temperature, DensityFunction humidity,
+                DensityFunction continentalness, DensityFunction erosion, DensityFunction depth,
+                DensityFunction weirdness);
+    }
+
+    //endregion
 
     //region Thread-local parameter [按线程的气候参数]
 

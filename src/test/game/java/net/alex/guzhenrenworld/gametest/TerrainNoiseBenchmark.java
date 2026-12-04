@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
 import net.alex.guzhenrenworld.GuWorld;
-import net.alex.guzhenrenworld.mixin.RandomStateAccessor;
 import net.alex.guzhenrenworld.terrain.ColumnMemo;
 import net.alex.guzhenrenworld.terrain.Region;
 import net.alex.guzhenrenworld.terrain.Regions;
@@ -91,7 +90,7 @@ public final class TerrainNoiseBenchmark {
         boolean stable = run(helper, "vanilla", vanilla, RandomState.create(vanilla, noises, SEED));
         for (Region region : Regions.ALL) {
             RandomState random = Regions.createRandomState(region.level(), terrain, noises, SEED);
-            ((RandomStateAccessor) (Object) random).guworld$setSampler(ColumnMemo.getSampler(random));
+            ColumnMemo.memoizeSampler(random);
             stable &= run(helper, region.name(), terrain, random);
         }
         helper.assertTrue(stable, "a configuration filled different surfaces in different rounds");

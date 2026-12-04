@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  *   <li>{@link #createRandomState} 由 {@code mixin.ChunkMapMixin} 在原版建维度区块管理器时调用：先用
  *       {@link TerrainFunctions.Wiring} 把噪声路由里的旋钮换成本维度的常量（{@link #getWired}，每个维度一份新的噪声
  *       设置，六个维度共用的那份不动），再以世界种子异或 {@link Region#salt} 建 {@code RandomState}；结构放置仍用原
- *       世界种子（原版另传）；Mixin 随后把气候取样器换成按点记忆的版本（{@link ColumnMemo#getSampler}）。
+ *       世界种子（原版另传）；Mixin 随后把气候取样器的参数就地换成按点记忆的（{@link ColumnMemo#memoizeSampler}）。
  *       表外的维度原样建（宝黄天、下界、末地与别的模组维度）。</li>
  *   <li>雪线上抬 {@link #SNOW_LINE_LIFT} 由 {@code mixin.BiomeMixin} 与 {@code mixin.FrozenTemperatureMixin} 读，全局
  *       生效；海底神殿下沉 {@link #MONUMENT_SINK} 只限移植地形（{@link #isPorted}），由
