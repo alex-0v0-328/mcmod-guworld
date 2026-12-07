@@ -7,7 +7,7 @@
     },
     "target": {
       "Name": "minecraft:basalt",
-      "Properites": {
+      "Properties": {
         "axis": "y"
       }
     }

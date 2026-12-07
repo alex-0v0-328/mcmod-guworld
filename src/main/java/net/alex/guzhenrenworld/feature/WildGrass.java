@@ -88,10 +88,6 @@ public enum WildGrass {
         return block.get();
     }
 
-    public List<Region> regions() {
-        return regions;
-    }
-
     public static void registerConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         BlockPredicate onGrass = BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
                 BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK));

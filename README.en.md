@@ -4,7 +4,7 @@
 
 The companion world mod for [Guzhenren](https://github.com/alex-0v0-328/mcmod-guzhenren), providing all dimensions, terrain generation, biomes, and natural structures. Must be installed together with Guzhenren.
 
-> Currently in development. Gameplay mechanics and balance are not yet final; this document covers project structure, environment requirements, and dependencies only.
+> Still in development. Gameplay mechanics and balance are not yet final; this document covers project structure, environment requirements, and dependencies only.
 
 This is a translation of [README.md](README.md); where the versions differ, the Simplified Chinese one prevails.
 

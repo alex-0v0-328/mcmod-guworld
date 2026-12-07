@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.Shadow;
  */
 
 @Mixin(Climate.Sampler.class)
+@SuppressWarnings("unused")
 public abstract class ClimateSamplerMixin implements ColumnMemo.SamplerHook {
 
     @Shadow @Final @Mutable private DensityFunction temperature;

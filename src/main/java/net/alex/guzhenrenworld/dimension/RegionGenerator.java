@@ -132,7 +132,7 @@ public final class RegionGenerator extends NoiseBasedChunkGenerator {
             Util.backgroundExecutor().execute(() -> getSite(random));
         }
         return ChunkGeneratorStructureState.createForFlat(random, seed, getBiomeSource(), lookup.listElements()
-                .filter(set -> structureSets.contains(set.key().location())).map(set -> (Holder<StructureSet>) set));
+                .filter(set -> structureSets.contains(set.key().location())).map(set -> set));
     }
 
     public BlissfulLandSite getSite(RandomState random) {

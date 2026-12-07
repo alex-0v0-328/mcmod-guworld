@@ -46,11 +46,11 @@ public final class TerrainFunctions {
 
     @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
-        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob"), () -> Knob.CODEC.codec());
-        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob_noise"), () -> KnobNoise.CODEC.codec());
-        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob_clamp"), () -> KnobClamp.CODEC.codec());
-        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("invert"), () -> Invert.CODEC.codec());
-        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("ramp"), () -> Ramp.CODEC.codec());
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob"), Knob.CODEC::codec);
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob_noise"), KnobNoise.CODEC::codec);
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("knob_clamp"), KnobClamp.CODEC::codec);
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("invert"), Invert.CODEC::codec);
+        event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id("ramp"), Ramp.CODEC::codec);
         event.register(Registries.DENSITY_FUNCTION_TYPE, GuWorld.id(SharedSubtree.ID), () -> SharedSubtree.MAP_CODEC);
     }
 

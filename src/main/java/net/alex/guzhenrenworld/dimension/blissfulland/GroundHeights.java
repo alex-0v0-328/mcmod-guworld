@@ -28,10 +28,6 @@ public final class GroundHeights {
         return scan.sample(GroundHeights::isSolid, terrain.get(), x, z);
     }
 
-    public int sample(int x, int z, int guess) {
-        return sample(terrain.get(), x, z, guess);
-    }
-
     public int sample(DensityFunction density, int x, int z, int guess) {
         return scan.sample(GroundHeights::isSolid, density, x, z, guess);
     }
